@@ -11,19 +11,21 @@ Chart weeks through 2026-12-19.
 | credits multi artist | 1,207 | 1,207 |
 | billed names | 3,371 | 3,371 |
 | artist ids | 3,288 | 3,288 |
-| artists with link | 1,278 | 1,278 |
-| links | 1,738 | 1,738 |
-| collaborative songs | 1,517 | 1,517 |
-| components | 268 | 268 |
+| artists with link | 1,097 | 1,097 |
+| links | 1,646 | 1,646 |
+| collaborative songs | 1,312 | 1,312 |
+| components | 178 | 178 |
 | largest component | 631 | 631 |
-| two artist components | 209 | 209 |
-| links only own band | 141 | 141 |
-| links first before 1990 | 281 | 281 |
-| links first from 2000 | 1,280 | 1,280 |
+| two artist components | 120 | 120 |
+| links only own band | 49 | 49 |
+| islands dropped single credit | 90 | 90 |
+| artists dropped in islands | 181 | 181 |
+| links first before 1990 | 195 | 195 |
+| links first from 2000 | 1,277 | 1,277 |
 
-**Credit sources:** ai adjudicated 185, ai x2 443, ai x2 + seed 720, override 5, rule 2,393
+**Credit sources:** ai adjudicated 183, ai x2 443, ai x2 + seed 719, override 8, rule 2,393
 
-**Roles on collaborative songs:** backing act 52, co-lead 454, featured 993, lead 1,449, own band 329, producer/DJ 105
+**Roles on collaborative songs:** backing act 52, co-lead 454, featured 992, lead 1,245, own band 124, producer/DJ 104
 
 **Most collaborators:** Lil Wayne 59, Drake 48, Nicki Minaj 42, Kanye West 38, Justin Bieber 32, Jay-Z 28, Kendrick Lamar 26, Travis Scott 25, Chris Brown 24, Diddy 24, Ludacris 23, Future 21, Post Malone 21, T-Pain 21, Cardi B 20, Rihanna 20, DJ Khaled 18, Eminem 17, Lil' Kim 16, R. Kelly 16, Usher 16, 21 Savage 15, Akon 15, Bruno Mars 15, Lil Baby 15
 

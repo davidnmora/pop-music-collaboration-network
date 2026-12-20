@@ -97,6 +97,8 @@ def build(n=None):
         "largest_component": sizes[0] if sizes else 0,
         "two_artist_components": sum(1 for s in sizes if s == 2),
         "links_only_own_band": own_band_only,
+        "islands_dropped_single_credit": int(len(pd.read_csv(config.WORK / "dropped_islands.csv"))),
+        "artists_dropped_in_islands": int(pd.read_csv(config.WORK / "dropped_islands.csv")["artists"].sum()),
         "links_first_before_1990": sum(1 for d in first_link_date if d < "1990"),
         "links_first_from_2000": sum(1 for d in first_link_date if d >= "2000"),
     }

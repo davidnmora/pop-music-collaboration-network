@@ -3,12 +3,12 @@
 The source of truth for what is done and what is next. To continue in a fresh session, read this
 file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit at the end of each stage.
 
-**Now:** stage 1 done. Waiting on David's answers to the doubtful list below; then stage 2.
+**Now:** stage 1 done and David's review applied. Next: stage 2.
 
 | Stage | State | Result |
 |---|---|---|
 | 0. Plan and repo | done | PLAN.md signed off 2026-12-20 |
-| 1. Correct graph | done 2026-12-20 | Top 20: 1,278 artists, 1,738 links, 1,517 collaborative songs. See `data/build/report.md` |
+| 1. Correct graph | done 2026-12-20 | Top 20: 1,097 artists, 1,646 links, 1,312 collaborative songs. See `data/build/report.md` |
 | 2. Working prototype | not started | |
 | 3. Smooth motion | not started | |
 | 4. Membership | not started | |
@@ -42,20 +42,19 @@ file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit
   settled by hand.
 - The 100 most connected artists were checked against their collaborator lists. Fixes: "Or" credits, two roles,
   display name "Kanye West" (passes preferred "Ye").
-- Graph: 268 components, largest 631; 209 two-artist components; 141 links come only from a person billed with their own band.
+- Graph before David's review: 268 components, largest 631; 209 two-artist components. After it: see the table above.
 
-## For David: doubtful items
+## David's review of stage 1 (2026-12-20)
 
-1. **Leader + own band islands.** 141 links are only a person and their own band ("Gerry" – "The Pacemakers"), making up
-   most of the 209 two-artist islands. This follows decision 1. Keep them, or hide own-band-only pairs in the view?
-2. Disco Tex & The Sex-O-Lettes Featuring Sir Monti Rock III: Disco Tex is his alter ego. Currently merged into one
-   artist, so no self-link.
-3. Dr. Hook And The Medicine Show: kept as one act (Dr. Hook is the band's name, not a person). Split?
-4. Moby, and Justice (on "Flower In A Hurricane"): tagged producer/DJ. Lead instead?
-5. David Seville / The Chipmunks: merged as one act (Ross Bagdasarian voiced both). Keep apart?
-6. Timbaland is tagged as a performer (lead/featured), per the split rules; the top-100 check suggested producer/DJ.
-
-All doubtful items are also in `data/curated/doubtful_credits.csv` and `doubtful_aliases.csv`.
+- Groups whose links all come from one billing of a person with their own band ("Gerry And The Pacemakers") are
+  dropped from the graph: 90 groups, 181 artists (`data/work/dropped_islands.csv`). One-off duets between independent
+  acts ("Brandy & Monica") stay. Dropping every single-credit group would remove 448 artists; David to confirm the narrower rule.
+- Same artist under two names is always merged (Disco Tex / Sir Monti Rock III, David Seville / The Chipmunks,
+  Dr. Hook And The Medicine Show / Dr. Hook).
+- Split a leader from their band only where it connects to something; the island rule above does this.
+- Moby and Justice are performers (lead). Timbaland's role is set per credit: producer/DJ on "Apologize"
+  (Timbaland Featuring OneRepublic), performer where he raps or sings.
+- The chart-data faults also affect pop-lyrics and love-song-labels: see `../pop-lyrics/CHART_DATA_PLAN.md`.
 
 ## Notes for the next session
 

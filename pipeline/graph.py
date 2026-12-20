@@ -28,6 +28,39 @@ def load_artist_table(ids):
     return table.reindex(sorted(ids))
 
 
+def drop_single_credit_islands(links, songs, song_by_id):
+    """Drop every connected group whose links all come from one billing of a person with their own band, such as
+    "Gerry And The Pacemakers": splitting that credit made the group, and it connects to nothing else
+    (David, 2026-12-20). One-off duets between independent acts ("Brandy & Monica") are kept.
+    The dropped groups are written to data/work/dropped_islands.csv for the report."""
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for a, b in links:
+        parent[find(a)] = find(b)
+    credits_of = {}
+    for (a, b), ids in links.items():
+        credits_of.setdefault(find(a), set()).update(song_by_id[s]["credit"] for s in ids)
+    own_band_credits = {s["credit"] for s in songs if any(a["role"] == "own band" for a in s["artists"])}
+    dropped_roots = {
+        root for root, credits in credits_of.items() if len(credits) == 1 and credits <= own_band_credits
+    }
+    dropped = [(root, next(iter(credits_of[root]))) for root in sorted(dropped_roots)]
+    pd.DataFrame(
+        [(credit, len([x for x in parent if find(x) == root])) for root, credit in dropped],
+        columns=["credit", "artists"],
+    ).sort_values("credit").to_csv(config.WORK / "dropped_islands.csv", index=False)
+    kept_links = {key: ids for key, ids in links.items() if find(key[0]) not in dropped_roots}
+    kept_song_ids = {s for ids in kept_links.values() for s in ids}
+    return kept_links, [s for s in songs if s["id"] in kept_song_ids]
+
+
 def build(n=None):
     n = n or config.top_n()
     rows = pd.read_csv(config.WORK / f"credit_artists_top{n}.csv", keep_default_na=False)
@@ -69,6 +102,8 @@ def build(n=None):
         for key in sorted(pairs):
             links.setdefault(key, []).append(song.song_key)
 
+    song_by_id = {s["id"]: s for s in songs}
+    links, songs = drop_single_credit_islands(links, songs, song_by_id)
     song_by_id = {s["id"]: s for s in songs}
     collaborators, artist_songs = {}, {}
     for (a, b), ids in links.items():

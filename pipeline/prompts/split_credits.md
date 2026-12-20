@@ -48,7 +48,7 @@ Give each artist exactly one role:
 - `producer/DJ`: an act principally known as a producer or DJ whose records are sung or rapped by others, such as
   DJ Khaled, Metro Boomin, Mustard, Mike WiLL Made-It, David Guetta, Calvin Harris, Marshmello, Kygo, Zedd, Avicii,
   Diplo. Use it whatever their position in the credit. An act that is mainly a vocalist or rapper on its records
-  (Timbaland, Pharrell, Swizz Beatz, The Chainsmokers) gets `lead`, `co-lead` or `featured` as billed.
+  (Moby, Justice, Pharrell, Swizz Beatz, The Chainsmokers; Timbaland when he raps or sings) gets `lead`, `co-lead` or `featured` as billed.
 
 A single act gets `lead`. If the first-billed act is a producer/DJ, it gets `producer/DJ` and no one is `lead`.
 
