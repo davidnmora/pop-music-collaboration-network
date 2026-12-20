@@ -61,6 +61,15 @@ def drop_single_credit_islands(links, songs, song_by_id):
     return kept_links, [s for s in songs if s["id"] in kept_song_ids]
 
 
+def billed_names(artist_id, song_ids, song_by_id):
+    counts = {}
+    for sid in song_ids:
+        for a in song_by_id[sid]["artists"]:
+            if a["id"] == artist_id:
+                counts[a["billed"]] = counts.get(a["billed"], 0) + 1
+    return sorted(counts, key=lambda name: (-counts[name], name))
+
+
 def build(n=None):
     n = n or config.top_n()
     rows = pd.read_csv(config.WORK / f"credit_artists_top{n}.csv", keep_default_na=False)
@@ -78,6 +87,8 @@ def build(n=None):
     # One artist once per credit, in billing order, keeping the first role.
     rows = rows.sort_values(["credit", "position"]).drop_duplicates(["credit", "artist_id"])
     by_credit = {credit: list(zip(g["artist_id"], g["role"])) for credit, g in rows.groupby("credit", sort=True)}
+    # The name each artist was billed under on each credit, shown with the song for context.
+    billed_as = {(c, a): name for c, a, name in zip(rows["credit"], rows["artist_id"], rows["artist"])}
 
     songs, links = [], {}
     for song in pd.read_csv(catalog_path(n), keep_default_na=False).sort_values(["debut_date", "song_key"]).itertuples(index=False):
@@ -93,7 +104,7 @@ def build(n=None):
             "peak": int(song.peak),
             "weeks": int(song.weeks_on_chart),
             "weeksTopN": int(song.weeks_in_top_n),
-            "artists": [{"id": a, "role": r} for a, r in artists],
+            "artists": [{"id": a, "role": r, "billed": billed_as[(song.credit, a)]} for a, r in artists],
         })
         if " Or " in song.credit and song.credit not in version_groups:
             sys.exit(f"credit lists alternate versions but has no `groups` override: {song.credit!r}")
@@ -120,6 +131,8 @@ def build(n=None):
         nodes.append({
             "id": artist_id,
             "name": display.get(artist_id, artist_id),
+            # Every name billed on this artist's collaborative songs, most used first.
+            "billedNames": billed_names(artist_id, artist_songs[artist_id], song_by_id),
             "type": info.get("type") if isinstance(info.get("type"), str) and info.get("type") else "unknown",
             "gender": info.get("gender") if isinstance(info.get("gender"), str) and info.get("gender") else "unknown",
             "firstCollab": dates[0],

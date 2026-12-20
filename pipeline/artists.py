@@ -35,7 +35,7 @@ DOUBTFUL_PATH = config.CURATED / "doubtful_aliases.csv"
 def slug(name):
     text = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
     text = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-    return text or "artist-" + squash(json.dumps(name))[:12]
+    return text or "artist-" + "-".join(f"{ord(c):x}" for c in name.strip())
 
 
 def billed_names(n):
@@ -107,6 +107,8 @@ def write_artist_table(rows):
         if kind in ("individual", "group"):
             seed_type.setdefault(performer, set()).add(kind)
     existing = pd.read_csv(ARTISTS_PATH, keep_default_na=False) if ARTISTS_PATH.exists() else None
+    if existing is not None:  # drop ids that no longer exist, e.g. after a wrong merge is undone
+        existing = existing.loc[existing["artist_id"].isin(set(aliases["artist_id"]))]
     known = set(existing["artist_id"]) if existing is not None else set()
     new = []
     for artist_id, group in rows.groupby("artist_id"):
@@ -192,7 +194,8 @@ def review(n=None):
     # Rule: same squashed form.
     by_squash = {}
     for name in queue:
-        by_squash.setdefault(squash(name), []).append(name)
+        if squash(name):  # names with no letters or digits ("?", "¥$") are never merged by rule
+            by_squash.setdefault(squash(name), []).append(name)
     for same in by_squash.values():
         for other in same[1:]:
             groups.union(other, same[0])

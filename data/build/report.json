@@ -8,17 +8,17 @@
     "credits": 3746,
     "credits_multi_artist": 1207,
     "billed_names": 3371,
-    "artist_ids": 3288,
-    "artists_with_link": 1097,
-    "links": 1646,
-    "collaborative_songs": 1312,
+    "artist_ids": 3289,
+    "artists_with_link": 1096,
+    "links": 1645,
+    "collaborative_songs": 1311,
     "components": 178,
-    "largest_component": 631,
+    "largest_component": 630,
     "two_artist_components": 120,
-    "links_only_own_band": 49,
-    "islands_dropped_single_credit": 90,
-    "artists_dropped_in_islands": 181,
-    "links_first_before_1990": 195,
+    "links_only_own_band": 48,
+    "islands_dropped_single_credit": 91,
+    "artists_dropped_in_islands": 183,
+    "links_first_before_1990": 194,
     "links_first_from_2000": 1277
   },
   "credit_sources": {
@@ -32,8 +32,8 @@
     "backing act": 52,
     "co-lead": 454,
     "featured": 992,
-    "lead": 1245,
-    "own band": 124,
+    "lead": 1244,
+    "own band": 123,
     "producer/DJ": 104
   },
   "most_connected": [
@@ -139,6 +139,10 @@
     ]
   ],
   "near_duplicate_names": [
+    [
+      "?",
+      "¥$"
+    ],
     [
       "America",
       "The Americans"

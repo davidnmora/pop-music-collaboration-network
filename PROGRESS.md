@@ -8,7 +8,7 @@ file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit
 | Stage | State | Result |
 |---|---|---|
 | 0. Plan and repo | done | PLAN.md signed off 2026-12-20 |
-| 1. Correct graph | done 2026-12-20 | Top 20: 1,097 artists, 1,646 links, 1,312 collaborative songs. See `data/build/report.md` |
+| 1. Correct graph | done 2026-12-20 | Top 20: 1,096 artists, 1,645 links, 1,311 collaborative songs. See `data/build/report.md` |
 | 2. Working prototype | not started | |
 | 3. Smooth motion | not started | |
 | 4. Membership | not started | |
@@ -50,7 +50,8 @@ file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit
   dropped from the graph: 90 groups, 181 artists (`data/work/dropped_islands.csv`). One-off duets between independent
   acts ("Brandy & Monica") stay. Dropping every single-credit group would remove 448 artists; David to confirm the narrower rule.
 - Same artist under two names is always merged (Disco Tex / Sir Monti Rock III, David Seville / The Chipmunks,
-  Dr. Hook And The Medicine Show / Dr. Hook).
+  Dr. Hook And The Medicine Show / Dr. Hook). One id per artist; each song keeps the name it was billed under
+  (`billed`), and each node lists all its billed names (`billedNames`), so the site can show them in context.
 - Split a leader from their band only where it connects to something; the island rule above does this.
 - Moby and Justice are performers (lead). Timbaland's role is set per credit: producer/DJ on "Apologize"
   (Timbaland Featuring OneRepublic), performer where he raps or sings.
@@ -58,9 +59,9 @@ file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit
 
 ## Notes for the next session
 
-- Stage 2 reads `web/public/data/graph.json`: `nodes` (id, name, type, gender, firstCollab, lastCollab, collaborators,
+- Stage 2 reads `web/public/data/graph.json`: `nodes` (id, name, billedNames, type, gender, firstCollab, lastCollab, collaborators,
   collabSongs), `links` (source, target, songs), `membership` (empty until stage 4), `songs` (id, title, credit, debut,
-  firstTopN, peak, weeks, weeksTopN, artists with role). Type comes from the seed table where known; gender is `unknown`.
+  firstTopN, peak, weeks, weeksTopN, artists with id, role and the name billed on that song). Type comes from the seed table where known; gender is `unknown`.
 - If a later chart download adds new names, the alias step checks them only by rule unless the alias passes are rerun
   (`data/work/queue/aliases.jsonl` holds the full list).
 - Python is the system 3.9 in `.venv`; no Node code yet.
