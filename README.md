@@ -16,6 +16,26 @@ grows over time. Artists are nodes and collaborations are links.
 | [hot100](https://github.com/davidnmora/hot100) | **Upstream.** Weekly chart and `song_id`, pinned by `HOT100_VERSION` in `pipeline/config.py`; downloaded, so no sibling folder is needed. Songs are keyed by its `song_id`, so the graph joins with pop-lyrics and love-song-labels. |
 | [love-song-labels](https://github.com/davidnmora/love-song-labels), [billboard-lyric-exploration](https://github.com/davidnmora/billboard-lyric-exploration) | **Upstream, snapshots only.** `make seed` copies older credit splits and the gender table into `data/seed/`; the build reads only those copies. |
 
+## Run the app locally
+
+The graph and its layout (`web/public/data/graph.json`, `layout.json`) are committed, so the site runs without
+Python or a rebuild. Needs Node 20 or later.
+
+```
+cd web
+npm ci                # once: install packages
+npm run dev           # start the site, then open the address it prints (http://localhost:5173 by default)
+```
+
+From the repo root, `make dev` does the same once packages are installed. If port 5173 is taken, Vite picks the next
+free port and prints it. Stop the server with Ctrl+C.
+
+To try a production build: `npm run build` writes static files to `web/dist`, and `npm run preview` serves them
+(http://localhost:4173). After `make graph` changes the data, reload the page to see it.
+
+In the app: press space or ▶ to play, drag the timeline handles to pick an era, search for artists, click stars to
+select them, and use **Members** to show or hide group membership.
+
 ## Rebuild the graph
 
 Needs Python 3.9 or later and Node 20 or later.

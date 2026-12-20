@@ -3,14 +3,14 @@
 The source of truth for what is done and what is next. To continue in a fresh session, read this
 file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit at the end of each stage.
 
-**Now:** stage 3 done; 12 doubtful membership links await David (`data/curated/doubtful_membership.csv`). Next: stage 4 (smooth motion).
+**Now:** stage 3 done; 11 doubtful membership links await David (`data/curated/doubtful_membership.csv`; Kandi Girl settled). Next: stage 4 (smooth motion).
 
 | Stage | State | Result |
 |---|---|---|
 | 0. Plan and repo | done | PLAN.md signed off 2026-12-20 |
 | 1. Correct graph | done 2026-12-20 | Top 20: 1,096 artists, 1,645 links, 1,311 collaborative songs. See `data/build/report.md` |
 | 2. Working prototype | done 2026-12-20 | `make dev`: static layout, canvas renderer, era selector, play, search |
-| 3. Membership | done 2026-12-20 | 152 membership links (95 also in Wikidata); dotted tethers with a Members switch; gentle pull in the layout |
+| 3. Membership | done 2026-12-20 | 153 membership links (95 also in Wikidata); dotted tethers with a Members switch; gentle pull in the layout |
 | 4. Smooth motion | not started | |
 | 5. Gender | not started | |
 | 6. Polish and release | not started | |
@@ -106,8 +106,8 @@ file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit
 - Site: faint dotted sea-green tethers when both artists are in the era; a Members switch; selecting or hovering an
   artist lights their groups or members; the tooltip lists them.
 - Doubtful, for David: the seven Artists For Puerto Rico singers (kept as members of the charity ensemble), Jonathan
-  Groff in Glee Cast and Mase in The Family (kept), Project Pat in Three 6 Mafia, Kandi Girl in Xscape and Bill Minkin
-  in Senator Bobby (not kept).
+  Groff in Glee Cast and Mase in The Family (kept), Project Pat in Three 6 Mafia and Bill Minkin in Senator Bobby (not kept).
+- 2026-12-20, David: Kandi Girl is Kandi Burruss, so she is a member of Xscape (`member` override, 1991–).
 
 ## Notes for the next session
 
