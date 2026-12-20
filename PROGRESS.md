@@ -3,7 +3,7 @@
 The source of truth for what is done and what is next. To continue in a fresh session, read this
 file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit at the end of each stage.
 
-**Now:** stage 2 done; waiting for David's review of the prototype (`make dev`). Next: stage 3.
+**Now:** stage 2 done and reviewed by David. Next: stage 3.
 
 | Stage | State | Result |
 |---|---|---|
@@ -35,6 +35,11 @@ file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit
 - 2026-12-20: chart data from the shared `davidnmora/hot100` repo, pinned at `v2026.12.19`; songs keyed by its `song_id`
   (replaces `song_key`). Ties are kept as published. The old two-source download and repair are gone.
 
+- 2026-12-20: David approved the stage 2 prototype. Stage 3 must keep the single precomputed layout (every artist
+  in its final place from the start) as an option alongside the yearly keyframes, e.g. a "Fixed / Moving" switch.
+- 2026-12-20: islands are dropped only when they come from one billing of a person with their own band (181 artists);
+  other one-credit islands such as one-off duets (126 islands, 267 artists) stay.
+
 ## Stage 1 results
 
 - Pipeline: `make graph TOP_N=20` (charts → catalog → credits → artists → graph.json → report). Rebuild is byte-identical
@@ -51,7 +56,7 @@ file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit
 
 - Groups whose links all come from one billing of a person with their own band ("Gerry And The Pacemakers") are
   dropped from the graph: 90 groups, 181 artists (`data/work/dropped_islands.csv`). One-off duets between independent
-  acts ("Brandy & Monica") stay. Dropping every single-credit group would remove 448 artists; David to confirm the narrower rule.
+  acts ("Brandy & Monica") stay. Dropping every single-credit group would remove 448 artists; David confirmed the narrower rule on 2026-12-20.
 - Same artist under two names is always merged (Disco Tex / Sir Monti Rock III, David Seville / The Chipmunks,
   Dr. Hook And The Medicine Show / Dr. Hook). One id per artist; each song keeps the name it was billed under
   (`billed`), and each node lists all its billed names (`billedNames`), so the site can show them in context.
@@ -84,6 +89,6 @@ file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit
 - If a later chart download adds new names, the alias step checks them only by rule unless the alias passes are rerun
   (`data/work/queue/aliases.jsonl` holds the full list).
 - Python is the system 3.9 in `.venv`. Node 20 in `web/` (TypeScript pinned to 5 for svelte-check).
-- Stage 3 replaces `layout.json` with yearly keyframes (PLAN calls it `layout.bin`). Keep the renderer's
+- Stage 3 adds yearly keyframes (PLAN calls them `layout.bin`) and keeps `layout.json` as the fixed option. Keep the renderer's
   `FrameState` interface; positions are read from `node.x/y` today, so interpolation can set those per frame.
 - Hold `GNode` objects in `$state.raw`, not `$state`: deep proxies break `Set`/`Map` lookups by node.

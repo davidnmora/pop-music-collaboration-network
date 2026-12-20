@@ -167,6 +167,7 @@ The site is Svelte 5, TypeScript and Vite, built to static files.
 3. A new artist appears beside an existing collaborator. A new link with no link to the rest appears in open space near its final place.
 4. Small separate groups sit around the main cluster like outlying islands, so they don't drift off.
 5. The site interpolates between keyframes along a smooth curve.
+6. The single final layout stays available as a switch: every artist already in its final place, appearing there.
 
 **Positions depend only on the end of the selected era.** Moving the start changes what is visible but moves nothing, and the
 same date always looks the same.
