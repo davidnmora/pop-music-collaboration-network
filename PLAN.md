@@ -6,6 +6,9 @@ beautiful to watch grow.
 - **Pipeline:** one command rebuilds the graph from chart data for any Top N. Starts with Top 20.
 - **Visualization:** a static site with an era selector, play, artist search and gender filter.
 
+**Priorities (David, 2026-12-20):** a correctly parsed graph matters most. Get to a working prototype quickly.
+Membership and gender are nice to have and come last.
+
 ## Decisions
 
 Signed off by David on 2026-12-20.
@@ -68,8 +71,8 @@ Known faults in the old data, to fix rather than inherit:
 ```
 make graph TOP_N=20
 
- charts ──> catalog ──> credits ──> artists ──> graph ──> membership ──> gender ──> layout ──> web data
-                           │            │                         │             │
+ charts ──> catalog ──> credits ──> artists ──> graph ──> layout ──> web data ──> later: membership, gender
+                           │            │                                                       │         │
                            └── review queue: unresolved items, filled by AI, checked, then committed
 ```
 
@@ -87,12 +90,12 @@ Python for data steps and Node for layout. Raw downloads and intermediate files 
 4. **Artists.** Map every spelling to one artist id, using the merge sheet plus new aliases. Report names
    that differ only by case, punctuation, "The", or one or two letters. "P. Diddy" and "Puff Daddy" are one person.
 5. **Graph.** Make a link for every two artists on a credit, then drop artists with no link.
-6. **Membership.** For the artists that remain, look up which groups they belong to, with years, in Wikidata
-   (`member of` and `has part`). AI fills gaps under the same review rules. Keep only links where both sides are in the graph.
-7. **Gender.** Label only the artists that remain. Use seed data first, then Wikidata, then AI for the rest.
-   Record the source of each label.
-8. **Layout.** Compute positions through time (see below).
-9. **Web data.** Write the files the site loads, plus a build report comparing counts with the last build.
+6. **Layout.** Compute positions through time (see below).
+7. **Web data.** Write the files the site loads, plus a build report comparing counts with the last build.
+8. **Membership** (added in stage 4). For the artists that remain, look up which groups they belong to, with years, in Wikidata
+   (`member of` and `has part`). AI fills gaps under the same review rules. Keep only links where both nodes are in the graph.
+9. **Gender** (added in stage 5). Label only the artists that remain. Use seed data first, then Wikidata, then AI for the rest.
+   Record the source of each label. Until then every node is `unknown` and the gender filter is hidden.
 
 ### AI steps
 
@@ -206,15 +209,14 @@ Each stage fits in one fresh session and ends with a commit, a push and an updat
 
 | Stage | Work | Done when |
 |---|---|---|
-| **1. Charts to catalog** | Repo scaffold, downloads, seed snapshots, catalog for any N | Top 20 count matches `pop-lyrics` (8,586) or every difference is explained; N of 10 and 40 also run |
-| **2. Credits to artists** | Splits, roles, aliases, first AI queue and its review | Every credit resolves; the 100 most connected artists are checked by hand; short list sent to David |
-| **3. Graph, membership and gender** | Links, dropping unconnected artists, membership, gender labels, build report | Every node has a gender or `unknown`, with a source; a rebuild gives identical files with no AI calls |
-| **4. Layout through time** | Final layout, yearly keyframes, movement check, simple preview page | Movement targets met; David likes the preview |
-| **5. Rendering** | Canvas renderer: nodes, links, glow, labels, pan and zoom, driven by a date | Any date draws correctly; smooth motion (60 frames per second) on David's laptop |
-| **6. Interaction** | Era selector, play, search, gender filter, detail panel, shareable URL | Every item under "Interaction" works, checked in a real browser |
-| **7. Polish and release** | Opening sequence, phone layout, keyboard and screen reader support, about page, GitHub Pages | Live site checked on desktop and phone; README explains a rebuild |
+| **1. Correct graph** | Repo scaffold, chart downloads, seed snapshots, catalog for any N, credit splits and roles, aliases, links, dropping unconnected artists, AI queue and its review, build report | Every credit resolves; every multi-artist credit is checked by two independent passes; the 100 most connected artists are checked by hand; a rebuild gives identical files with no AI calls; short list of doubtful credits sent to David |
+| **2. Working prototype** | One static layout of the whole graph, canvas renderer with pan, zoom and hover, era selector, play, search | David can open it locally, pick an era, press play and find artists. Nodes may still jump during play |
+| **3. Smooth motion** | Yearly keyframe layouts, movement check, interpolation, nodes and links that bloom in | Movement targets met; David likes the motion |
+| **4. Membership** | Membership links from Wikidata and AI review, drawn as dotted links with an on/off switch | The 50 most connected groups are checked by hand |
+| **5. Gender** | Gender labels with sources, colour by gender, gender filter | Every node has a gender or `unknown`, with a source where required |
+| **6. Polish and release** | Look as described above, labels, detail panel, shareable URL, opening sequence, phone layout, keyboard and screen reader support, about page, GitHub Pages | Live site checked on desktop and phone; README explains a rebuild |
 
-Stages run in order. David's review is needed after 2 (uncertain credits), 4 (shape and motion) and 6 (look and feel).
+Stages run in order. David's review is needed after 1 (doubtful credits), 2 (prototype) and 3 (motion).
 
 To start one: *"Read PROGRESS.md and PLAN.md, then do stage N."*
 
