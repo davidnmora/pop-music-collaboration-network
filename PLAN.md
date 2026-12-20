@@ -10,7 +10,7 @@ beautiful to watch grow.
 
 Signed off by David on 2026-12-20.
 
-1. **Every shared billing is a collaboration, at the finest level.** "Paul McCartney And Wings" is an link
+1. **Every shared billing is a collaboration, at the finest level.** "Paul McCartney And Wings" is a link
    between Paul McCartney and Wings, with the role "own band". Combining acts can come later.
 2. **Group membership is a second kind of link.** Paul McCartney is linked to The Beatles and to Wings as a
    member, with years where known. A membership link only joins two artists already in the graph; it never
@@ -86,7 +86,7 @@ Python for data steps and Node for layout. Raw downloads and intermediate files 
    Lookup order: hand overrides, seed tables, then committed AI results. Plain solo names pass through by rule.
 4. **Artists.** Map every spelling to one artist id, using the merge sheet plus new aliases. Report names
    that differ only by case, punctuation, "The", or one or two letters. "P. Diddy" and "Puff Daddy" are one person.
-5. **Graph.** Make an link for every two artists on a credit, then drop artists with no link.
+5. **Graph.** Make a link for every two artists on a credit, then drop artists with no link.
 6. **Membership.** For the artists that remain, look up which groups they belong to, with years, in Wikidata
    (`member of` and `has part`). AI fills gaps under the same review rules. Keep only links where both sides are in the graph.
 7. **Gender.** Label only the artists that remain. Use seed data first, then Wikidata, then AI for the rest.
