@@ -1,0 +1,474 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import { select } from 'd3-selection';
+  import 'd3-transition';
+  import { zoom as d3zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
+  import { quadtree, type Quadtree } from 'd3-quadtree';
+  import { loadGraph, other, type GLink, type GNode, type Graph, type Song } from './lib/data';
+  import { eraView, histogram, type EraView } from './lib/era';
+  import { Renderer, distToLink, nodeRadius, type Transform } from './lib/renderer';
+  import Timeline from './lib/Timeline.svelte';
+  import Search from './lib/Search.svelte';
+
+  let graph = $state.raw<Graph | null>(null);
+  let start = $state(1958);
+  let end = $state(2027);
+  let playing = $state(false);
+  let mode = $state<'grow' | 'drift'>('grow');
+  let speed = $state(1);
+  let selected = $state.raw<GNode[]>([]);
+  let hoverNode = $state.raw<GNode | null>(null);
+  let hoverLink = $state.raw<GLink | null>(null);
+  let pointer = $state({ x: 0, y: 0 });
+  let ticker = $state<{ song: Song; key: number }[]>([]);
+
+  let canvas: HTMLCanvasElement;
+  let width = $state(0);
+  let height = $state(0);
+  let renderer: Renderer;
+  let transform: Transform = { k: 1, x: 0, y: 0 };
+  let zoomBehavior: ZoomBehavior<HTMLCanvasElement, unknown>;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const view = $derived<EraView | null>(graph ? eraView(graph, start, end) : null);
+  const hist = $derived(graph ? histogram(graph) : []);
+  const tree = $derived<Quadtree<GNode> | null>(
+    view ? quadtree<GNode>().x((n) => n.x).y((n) => n.y).addAll(view.nodes) : null,
+  );
+
+  // What stays lit: selected artists and their in-era collaborators, or the hovered artist's.
+  const focus = $derived(hoverNode && !selected.includes(hoverNode) ? [...selected, hoverNode] : selected);
+  const lit = $derived.by(() => {
+    if (!view || focus.length === 0) return null;
+    const s = new Set<GNode>(focus);
+    for (const n of focus) for (const l of n.links) if (view.linkSongs.has(l)) s.add(other(l, n));
+    return s;
+  });
+  const strong = $derived.by(() => {
+    if (!view || focus.length === 0) return null;
+    const s = new Set<GLink>();
+    const f = new Set(focus);
+    const between = selected.length >= 2;
+    for (const n of focus)
+      for (const l of n.links)
+        if (view.linkSongs.has(l) && (!between || (f.has(l.source) && f.has(l.target)) || n === hoverNode)) s.add(l);
+    return s;
+  });
+  const betweenLinks = $derived.by(() => {
+    if (!view || selected.length < 2) return [];
+    const f = new Set(selected);
+    return view.links.filter((l) => f.has(l.source) && f.has(l.target));
+  });
+
+  const yearLabel = $derived(
+    Math.floor(start) === Math.ceil(end) - 1 ? `${Math.floor(start)}` : `${Math.floor(start)}–${Math.ceil(end) - 1}`,
+  );
+
+  let frameRequested = false;
+  function requestDraw() {
+    if (frameRequested || !renderer || !view) return;
+    frameRequested = true;
+    requestAnimationFrame(() => {
+      frameRequested = false;
+      if (!view) return;
+      renderer.draw({
+        width,
+        height,
+        dpr: devicePixelRatio || 1,
+        transform,
+        view,
+        lit,
+        strong,
+        selected: new Set(selected),
+        hoverNode,
+        hoverLink,
+        flare: playing && !reducedMotion,
+      });
+    });
+  }
+
+  $effect(() => {
+    // Redraw whenever anything drawn changes.
+    void [view, lit, strong, hoverNode, hoverLink, width, height, selected, playing];
+    requestDraw();
+  });
+
+  function fit(g: Graph) {
+    const k = Math.min(width / (g.size.width + 80), (height - 140) / (g.size.height + 80));
+    return zoomIdentity.translate(width / 2, (height - 90) / 2).scale(k);
+  }
+
+  function resetView() {
+    if (graph) select(canvas).transition().duration(600).call(zoomBehavior.transform, fit(graph));
+  }
+
+  onMount(() => {
+    renderer = new Renderer(canvas);
+    zoomBehavior = d3zoom<HTMLCanvasElement, unknown>()
+      .scaleExtent([0.2, 16])
+      .on('zoom', (e) => {
+        transform = { k: e.transform.k, x: e.transform.x, y: e.transform.y };
+        requestDraw();
+      });
+    select(canvas).call(zoomBehavior).on('dblclick.zoom', null);
+    loadGraph().then((g) => {
+      graph = g;
+      start = g.minYear;
+      end = g.maxYear;
+      select(canvas).call(zoomBehavior.transform, fit(g));
+    });
+  });
+
+  // Play: Grow advances the end; Drift slides the whole window.
+  let last = 0;
+  let raf = 0;
+  function tick(now: number) {
+    if (!playing || !graph) return;
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    const prevEnd = end;
+    const step = dt * speed;
+    if (end + step >= graph.maxYear) {
+      if (mode === 'drift') start = graph.maxYear - (end - start);
+      end = graph.maxYear;
+      playing = false;
+    } else {
+      end += step;
+      if (mode === 'drift') start += step;
+    }
+    passBy(prevEnd, end);
+    raf = requestAnimationFrame(tick);
+  }
+
+  let tickerKey = 0;
+  function passBy(from: number, to: number) {
+    if (!graph) return;
+    const fresh = graph.songs.filter((s) => s.t >= from && s.t < to);
+    if (!fresh.length) return;
+    ticker = [...ticker, ...fresh.map((song) => ({ song, key: tickerKey++ }))].slice(-5);
+  }
+
+  function togglePlay() {
+    if (!graph) return;
+    if (playing) {
+      playing = false;
+      return;
+    }
+    if (end >= graph.maxYear - 0.01) {
+      // Start over from the beginning of the current window.
+      const w = end - start;
+      if (mode === 'grow') end = Math.min(graph.maxYear, start + 1);
+      else {
+        start = graph.minYear;
+        end = Math.min(graph.maxYear, start + Math.max(1, Math.min(w, 10)));
+      }
+    }
+    ticker = [];
+    playing = true;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  }
+
+  function pause() {
+    playing = false;
+    cancelAnimationFrame(raf);
+  }
+
+  // Hover and click.
+  function pick(e: PointerEvent | MouseEvent): { node: GNode | null; link: GLink | null } {
+    if (!tree || !view) return { node: null, link: null };
+    const rect = canvas.getBoundingClientRect();
+    const px = e.clientX - rect.left;
+    const py = e.clientY - rect.top;
+    const lx = (px - transform.x) / transform.k;
+    const ly = (py - transform.y) / transform.k;
+    const near = tree.find(lx, ly, 30 / transform.k);
+    if (near) {
+      const r = nodeRadius(view.degree.get(near)!, transform.k);
+      const d = Math.hypot(near.x * transform.k + transform.x - px, near.y * transform.k + transform.y - py);
+      if (d <= Math.max(8, r + 4)) return { node: near, link: null };
+    }
+    let best: GLink | null = null;
+    let bestD = 5;
+    for (const l of view.links) {
+      if (lit && !(strong?.has(l) || (lit.has(l.source) && lit.has(l.target)))) continue;
+      const d = distToLink(l, px, py, transform);
+      if (d < bestD) {
+        bestD = d;
+        best = l;
+      }
+    }
+    return { node: null, link: best };
+  }
+
+  function onMove(e: PointerEvent) {
+    if (e.buttons) return;
+    const hit = pick(e);
+    hoverNode = hit.node;
+    hoverLink = hit.link;
+    pointer = { x: e.clientX, y: e.clientY };
+  }
+
+  function onClick(e: MouseEvent) {
+    const { node } = pick(e);
+    if (!node) return;
+    selected = selected.includes(node) ? selected.filter((n) => n !== node) : [...selected, node];
+  }
+
+  function onKey(e: KeyboardEvent) {
+    if (e.target instanceof HTMLInputElement) return;
+    if (e.key === ' ') {
+      e.preventDefault();
+      togglePlay();
+    }
+  }
+
+  const year = (t: number) => Math.floor(t);
+  const hoverInfo = $derived.by(() => {
+    if (!view) return null;
+    if (hoverNode) {
+      const ls = hoverNode.links.filter((l) => view.linkSongs.has(l));
+      const names = ls
+        .map((l) => other(l, hoverNode!))
+        .sort((a, b) => (view.degree.get(b) ?? 0) - (view.degree.get(a) ?? 0))
+        .map((n) => n.name);
+      return { kind: 'node' as const, node: hoverNode, names };
+    }
+    if (hoverLink) {
+      const songs = hoverLink.songs.filter((s) => s.t >= start && s.t < end);
+      return { kind: 'link' as const, link: hoverLink, songs };
+    }
+    return null;
+  });
+</script>
+
+<svelte:window onkeydown={onKey} />
+
+<main bind:clientWidth={width} bind:clientHeight={height}>
+  <canvas
+    bind:this={canvas}
+    style="width:{width}px;height:{height}px"
+    class={{ pointer: hoverNode }}
+    onpointermove={onMove}
+    onpointerleave={() => {
+      hoverNode = null;
+      hoverLink = null;
+    }}
+    onclick={onClick}
+  ></canvas>
+
+  <header>
+    <h1>Hot 100 Constellations</h1>
+    <p class="sub">
+      Who shared a billing on a Billboard Top {graph?.meta.topN ?? 20} hit{#if view}: {view.nodes.length} artists,
+        {view.links.length} collaborations in this era{/if}
+    </p>
+    {#if graph}
+      <Search nodes={graph.nodes} bind:selected />
+    {/if}
+  </header>
+
+  <div class="year" aria-live="polite">{yearLabel}</div>
+
+  {#if ticker.length && playing}
+    <ol class="ticker">
+      {#each ticker as { song, key } (key)}
+        <li>{song.title} <span>· {song.credit} · {year(song.t)}</span></li>
+      {/each}
+    </ol>
+  {/if}
+
+  {#if betweenLinks.length}
+    <aside class="between">
+      <h2>Between selected artists</h2>
+      <ul>
+        {#each betweenLinks as l (l.source.id + l.target.id)}
+          <li>
+            <strong>{l.source.name} × {l.target.name}</strong>
+            {#each l.songs.filter((s) => s.t >= start && s.t < end) as s (s.id)}
+              <div class="song">{s.title} <span>{year(s.t)} · #{s.peak}</span></div>
+            {/each}
+          </li>
+        {/each}
+      </ul>
+    </aside>
+  {/if}
+
+  {#if hoverInfo}
+    <div class="tip" style="left:{pointer.x + 14}px;top:{pointer.y + 14}px">
+      {#if hoverInfo.kind === 'node'}
+        <strong>{hoverInfo.node.name}</strong>
+        <div class="meta">{hoverInfo.names.length} collaborator{hoverInfo.names.length === 1 ? '' : 's'} in this era</div>
+        <div class="names">{hoverInfo.names.slice(0, 8).join(', ')}{hoverInfo.names.length > 8 ? ', …' : ''}</div>
+      {:else}
+        <strong>{hoverInfo.link.source.name} × {hoverInfo.link.target.name}</strong>
+        {#each hoverInfo.songs.slice(0, 6) as s (s.id)}
+          <div class="song">{s.title} <span>· {s.credit} · {year(s.t)} · peak #{s.peak}</span></div>
+        {/each}
+      {/if}
+    </div>
+  {/if}
+
+  <footer>
+    <div class="controls">
+      <button class="play" onclick={togglePlay} aria-label={playing ? 'Pause' : 'Play'}>{playing ? '❚❚' : '▶'}</button>
+      <div class="group" role="group" aria-label="Play mode">
+        <button aria-pressed={mode === 'grow'} onclick={() => (mode = 'grow')} title="Keep the start, advance the end">Grow</button>
+        <button aria-pressed={mode === 'drift'} onclick={() => (mode = 'drift')} title="Slide a fixed-width window">Drift</button>
+      </div>
+      <div class="group" role="group" aria-label="Speed">
+        {#each [0.5, 1, 2, 4] as s (s)}
+          <button aria-pressed={speed === s} onclick={() => (speed = s)}>{s}×</button>
+        {/each}
+      </div>
+      <button onclick={resetView}>Reset view</button>
+      <span class="hint">Drag to pan, scroll to zoom, click an artist to select</span>
+    </div>
+    {#if graph}
+      <Timeline minYear={graph.minYear} maxYear={graph.maxYear} {hist} bind:start bind:end ontouch={pause} />
+    {/if}
+  </footer>
+</main>
+
+<style>
+  main {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    cursor: grab;
+  }
+  canvas.pointer {
+    cursor: pointer;
+  }
+  header {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    pointer-events: none;
+  }
+  header :global(.search) {
+    pointer-events: auto;
+  }
+  h1 {
+    margin: 0;
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    font-weight: 400;
+    font-size: 28px;
+    letter-spacing: 0.01em;
+  }
+  .sub {
+    margin: 2px 0 10px;
+    color: var(--dim);
+    font-size: 13px;
+  }
+  .year {
+    position: absolute;
+    right: 24px;
+    top: 10px;
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    font-size: 56px;
+    color: rgba(243, 236, 220, 0.85);
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .ticker {
+    position: absolute;
+    right: 24px;
+    top: 86px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: right;
+    font-size: 13px;
+    pointer-events: none;
+  }
+  .ticker li {
+    animation: in 0.4s ease-out;
+    opacity: 0.85;
+  }
+  .ticker li span {
+    color: var(--dim);
+  }
+  @keyframes in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  .between {
+    position: absolute;
+    left: 20px;
+    top: 150px;
+    max-height: calc(100% - 300px);
+    overflow: auto;
+    width: 320px;
+    padding: 10px 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .between h2 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .between ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .between li {
+    margin-bottom: 8px;
+  }
+  .song span {
+    color: var(--dim);
+  }
+  .tip {
+    position: fixed;
+    max-width: 340px;
+    padding: 8px 10px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 13px;
+    pointer-events: none;
+    backdrop-filter: blur(6px);
+  }
+  .tip .meta,
+  .tip .names {
+    color: var(--dim);
+  }
+  footer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 8px 20px 10px;
+    background: linear-gradient(to top, rgba(3, 4, 10, 0.95), rgba(3, 4, 10, 0.6) 70%, transparent);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+  }
+  .play {
+    width: 40px;
+    height: 32px;
+  }
+  .group {
+    display: flex;
+    gap: 2px;
+  }
+  .hint {
+    color: var(--dim);
+    margin-left: auto;
+  }
+</style>

@@ -1,0 +1,19 @@
+:root {
+  --bg: #05070f;
+  --ink: #e8e6f0;
+  --dim: #8a8fa8;
+  --line: rgba(200, 210, 255, 0.14);
+  --accent: #f3c46b;
+  --panel: rgba(10, 14, 30, 0.82);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+html, body, #app { margin: 0; height: 100%; overflow: hidden; }
+button {
+  font: inherit; color: var(--ink); background: rgba(255,255,255,0.06);
+  border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer;
+}
+button:hover { background: rgba(255,255,255,0.12); }
+button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }

@@ -3,7 +3,7 @@
 Who has shared a credit on a Billboard hit, from 1958 to today, drawn as a constellation that
 grows over time. Artists are nodes and collaborations are links.
 
-**Status:** the graph pipeline is built (stage 1). The visualization comes next. The design is in
+**Status:** the graph pipeline (stage 1) and a working prototype of the site (stage 2) are built. The design is in
 [PLAN.md](PLAN.md); current state is in [PROGRESS.md](PROGRESS.md).
 
 - `pipeline/`: a repeatable pipeline from Hot 100 chart data to a collaboration graph, for any Top N.
@@ -11,11 +11,13 @@ grows over time. Artists are nodes and collaborations are links.
 
 ## Rebuild the graph
 
-Needs Python 3.9 or later.
+Needs Python 3.9 or later and Node 20 or later.
 
 ```
 make setup            # once: virtual environment and packages
-make graph TOP_N=20   # download charts, rebuild, write graph.json and the build report
+make graph TOP_N=20   # download charts, rebuild, write graph.json, layout.json and the build report
+make dev              # open the site locally (http://localhost:5173)
+make site             # build the static site to web/dist
 ```
 
 `make graph` makes no AI calls. It reads the committed tables in `data/curated/` and writes

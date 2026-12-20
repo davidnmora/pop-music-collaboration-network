@@ -3,13 +3,13 @@
 The source of truth for what is done and what is next. To continue in a fresh session, read this
 file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit at the end of each stage.
 
-**Now:** stage 1 done and David's review applied. Next: stage 2.
+**Now:** stage 2 done; waiting for David's review of the prototype (`make dev`). Next: stage 3.
 
 | Stage | State | Result |
 |---|---|---|
 | 0. Plan and repo | done | PLAN.md signed off 2026-12-20 |
 | 1. Correct graph | done 2026-12-20 | Top 20: 1,096 artists, 1,645 links, 1,311 collaborative songs. See `data/build/report.md` |
-| 2. Working prototype | not started | |
+| 2. Working prototype | done 2026-12-20 | `make dev`: static layout, canvas renderer, era selector, play, search |
 | 3. Smooth motion | not started | |
 | 4. Membership | not started | |
 | 5. Gender | not started | |
@@ -57,6 +57,22 @@ file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit
   (Timbaland Featuring OneRepublic), performer where he raps or sings.
 - The chart-data faults also affect pop-lyrics and love-song-labels: see `../pop-lyrics/CHART_DATA_PLAN.md`.
 
+## Stage 2 results
+
+- `web/scripts/layout.mjs` (run by `make layout`, part of `make graph`): one d3-force layout of the whole graph,
+  deterministic, written to `web/public/data/layout.json` (`{ width, height, positions: { id: [x, y] } }`). Small
+  components get a stronger pull to the centre, so they sit as islands around the main cluster.
+- Site: Svelte 5 + TypeScript + Vite in `web/`. `src/lib/data.ts` loads both files and turns dates into fractional
+  years; `src/lib/era.ts` works out what is present in an era `[start, end)` (a link shows if any of its songs debuts
+  inside it); `src/lib/renderer.ts` draws one `FrameState` on a canvas (threads, glowing stars, rings for groups,
+  non-overlapping labels); `Timeline.svelte` is the two-handle era selector over a histogram of new collaborations per
+  year (drag handles or the middle, click to move the nearer handle, arrow keys, shift for 5 years);
+  `Search.svelte` gives chips; `App.svelte` holds state, d3-zoom, quadtree hover, play.
+- Play: space or the button. Grow advances the end, Drift slides the window; 0.5×–4×. New links and arrivals flare
+  during play only; song titles pass by top right. Touching the timeline pauses.
+- Selecting artists (search or click) lights them and their in-era collaborators; with two or more, the links
+  between them are drawn gold and listed in a panel. Hover a star for its collaborators, a thread for its songs.
+
 ## Notes for the next session
 
 - Stage 2 reads `web/public/data/graph.json`: `nodes` (id, name, billedNames, type, gender, firstCollab, lastCollab, collaborators,
@@ -64,4 +80,7 @@ file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit
   firstTopN, peak, weeks, weeksTopN, artists with id, role and the name billed on that song). Type comes from the seed table where known; gender is `unknown`.
 - If a later chart download adds new names, the alias step checks them only by rule unless the alias passes are rerun
   (`data/work/queue/aliases.jsonl` holds the full list).
-- Python is the system 3.9 in `.venv`; no Node code yet.
+- Python is the system 3.9 in `.venv`. Node 20 in `web/` (TypeScript pinned to 5 for svelte-check).
+- Stage 3 replaces `layout.json` with yearly keyframes (PLAN calls it `layout.bin`). Keep the renderer's
+  `FrameState` interface; positions are read from `node.x/y` today, so interpolation can set those per frame.
+- Hold `GNode` objects in `$state.raw`, not `$state`: deep proxies break `Set`/`Map` lookups by node.
