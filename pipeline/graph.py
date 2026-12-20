@@ -15,6 +15,7 @@ import pandas as pd
 from pipeline import config
 from pipeline.catalog import catalog_path
 from pipeline.credits import load_overrides
+from pipeline.membership import load_membership
 
 ARTISTS_PATH = config.CURATED / "artists.csv"
 
@@ -152,12 +153,13 @@ def build(n=None):
         },
         "nodes": nodes,
         "links": link_list,
-        "membership": [],
+        "membership": load_membership({n["id"] for n in nodes}),
         "songs": songs,
     }
     config.WEB_DATA.mkdir(parents=True, exist_ok=True)
     (config.WEB_DATA / "graph.json").write_text(json.dumps(graph, ensure_ascii=False, separators=(",", ":")) + "\n")
-    print(f"graph top {n}: {len(nodes)} artists, {len(link_list)} links, {len(songs)} collaborative songs")
+    print(f"graph top {n}: {len(nodes)} artists, {len(link_list)} links, {len(songs)} collaborative songs, "
+          f"{len(graph['membership'])} membership links")
     return graph
 
 

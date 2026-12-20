@@ -29,6 +29,8 @@ export interface GNode {
   x: number;
   y: number;
   links: GLink[];
+  /** Membership links where this artist is the member or the group. */
+  members: GMember[];
   /** Lower-cased names for search. */
   search: string;
 }
@@ -45,9 +47,18 @@ export interface GLink {
   cy: number;
 }
 
+/** A member of a group: drawn as a faint tether, never counted as a collaboration. */
+export interface GMember {
+  member: GNode;
+  group: GNode;
+  start?: number;
+  end?: number;
+}
+
 export interface Graph {
   nodes: GNode[];
   links: GLink[];
+  membership: GMember[];
   songs: Song[];
   nodeById: Map<string, GNode>;
   minYear: number;
@@ -84,6 +95,7 @@ export async function loadGraph(): Promise<Graph> {
       x,
       y,
       links: [],
+      members: [],
       search: [n.name, ...n.billedNames].join(' | ').toLowerCase(),
     };
     nodeById.set(n.id, node);
@@ -111,10 +123,20 @@ export async function loadGraph(): Promise<Graph> {
     return link;
   });
 
+  const membership: GMember[] = (g.membership ?? []).map(
+    (m: { member: string; group: string; start?: number; end?: number }) => {
+      const gm: GMember = { ...m, member: nodeById.get(m.member)!, group: nodeById.get(m.group)! };
+      gm.member.members.push(gm);
+      gm.group.members.push(gm);
+      return gm;
+    },
+  );
+
   const times = links.map((l) => l.first);
   return {
     nodes,
     links,
+    membership,
     songs,
     nodeById,
     minYear: Math.floor(Math.min(...times)),

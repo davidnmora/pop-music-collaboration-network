@@ -1,6 +1,6 @@
 // Canvas 2D renderer. Everything it needs arrives in one FrameState, so another renderer
 // (WebGL, say) can replace it behind the same draw() call.
-import type { GLink, GNode } from './data';
+import type { GLink, GMember, GNode } from './data';
 import { linkStartIn, type EraView } from './era';
 
 export interface Transform {
@@ -22,6 +22,8 @@ export interface FrameState {
   selected: Set<GNode>;
   hoverNode: GNode | null;
   hoverLink: GLink | null;
+  /** Membership tethers to draw (both artists present in the era), or empty when switched off. */
+  members: GMember[];
   /** Flare new arrivals (during play, unless the visitor asks for less motion). */
   flare: boolean;
 }
@@ -93,6 +95,21 @@ export class Renderer {
       ctx.quadraticCurveTo(sx(l.cx), sy(l.cy), sx(l.target.x), sy(l.target.y));
       ctx.stroke();
     }
+
+    // Membership: faint dotted tethers, under the stars.
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([1.5, 3.5]);
+    ctx.lineWidth = 1;
+    for (const m of f.members) {
+      let a = 0.4;
+      if (f.lit && !(f.lit.has(m.member) && f.lit.has(m.group))) a *= 0.2;
+      ctx.strokeStyle = `rgba(150,230,215,${a})`;
+      ctx.beginPath();
+      ctx.moveTo(sx(m.member.x), sy(m.member.y));
+      ctx.lineTo(sx(m.group.x), sy(m.group.y));
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
 
     // Nodes: stars with a glow and a bright core; groups as rings.
     for (const node of view.nodes) {

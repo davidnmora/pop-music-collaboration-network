@@ -20,6 +20,8 @@ Chart weeks through 2026-12-19.
 | links only own band | 48 | 48 |
 | islands dropped single credit | 91 | 91 |
 | artists dropped in islands | 183 | 183 |
+| membership links | 152 | 152 |
+| components with membership | 161 | 161 |
 | links first before 1990 | 194 | 194 |
 | links first from 2000 | 1,277 | 1,277 |
 

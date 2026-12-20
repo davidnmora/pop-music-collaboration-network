@@ -14,3 +14,7 @@ credit,Dead Or Alive,Dead Or Alive:lead,a band name
 credit,Moby Featuring Gwen Stefani,Moby:lead|Gwen Stefani:featured,Moby performs on his records (David's review)
 credit,"Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",Justice:lead|Tame Impala:co-lead|SZA:co-lead|King Gizzard & The Lizard Wizard:co-lead,first-billed performing act (David's review)
 credit,Timbaland Featuring OneRepublic,Timbaland:producer/DJ|OneRepublic:featured,Timbaland produced Apologize and does not perform on it; on his other credits he raps or sings (David's review)
+member,the-raiders>paul-revere,drop,reversed: Paul Revere is a member of The Raiders (stage 3 check)
+member,mark-lindsay>paul-revere,drop,Paul Revere is a person; Mark Lindsay is linked to The Raiders (stage 3 check)
+member,cult-jam>lisa-lisa,drop,reversed: Lisa Lisa is a member of Cult Jam (stage 3 check)
+member,dee-dee-ford>don-gardner,drop,Don Gardner is a person billed in a duo with Dee Dee Ford (stage 3 check)

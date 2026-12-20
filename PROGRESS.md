@@ -3,14 +3,14 @@
 The source of truth for what is done and what is next. To continue in a fresh session, read this
 file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit at the end of each stage.
 
-**Now:** stage 2 done and reviewed by David. Next: stage 3 (membership).
+**Now:** stage 3 done; 12 doubtful membership links await David (`data/curated/doubtful_membership.csv`). Next: stage 4 (smooth motion).
 
 | Stage | State | Result |
 |---|---|---|
 | 0. Plan and repo | done | PLAN.md signed off 2026-12-20 |
 | 1. Correct graph | done 2026-12-20 | Top 20: 1,096 artists, 1,645 links, 1,311 collaborative songs. See `data/build/report.md` |
 | 2. Working prototype | done 2026-12-20 | `make dev`: static layout, canvas renderer, era selector, play, search |
-| 3. Membership | not started | |
+| 3. Membership | done 2026-12-20 | 152 membership links (95 also in Wikidata); dotted tethers with a Members switch; gentle pull in the layout |
 | 4. Smooth motion | not started | |
 | 5. Gender | not started | |
 | 6. Polish and release | not started | |
@@ -85,14 +85,39 @@ file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit
 - Selecting artists (search or click) lights them and their in-era collaborators; with two or more, the links
   between them are drawn gold and listed in a panel. Hover a star for its collaborators, a thread for its songs.
 
+## Stage 3 results
+
+- `pipeline/membership.py`, run by hand (`make membership-wikidata`, then `make review-membership`); `make graph` only
+  reads the committed tables and stops if the graph gains an artist missing from `membership_scope.csv`.
+- Wikidata: 1,026 of 1,096 artists matched (873 by exact English label or alias, the rest by search, music acts only),
+  `data/curated/wikidata_ids.csv`. 100 `member of` / `has part` / `part of` claims between graph artists
+  (`membership_wikidata.csv`). The API refuses generic user agents; the script sends a descriptive one with no personal details.
+- Agents: 464 acts not known to be a single person, two independent Sonnet passes (`pipeline/prompts/membership.md`),
+  138 links agreed, 34 disputes settled by an Opus adjudicator (17 kept). 5 Wikidata claims rejected by both passes
+  (Mick Jagger / The All Stars, Prince / The Family, Tyler, The Creator / ¥$: wrong-entity matches or not members).
+- Hand check of the 50 most connected groups: four links dropped by `member` overrides (both passes had The Raiders
+  and Mark Lindsay inside the person Paul Revere, Cult Jam inside Lisa Lisa, Dee Dee Ford inside Don Gardner). The
+  prompt now says the act in the batch is always the group. Most groups with no members are correct: their members are
+  never billed separately (Imagine Dragons, 112, OutKast).
+- Graph: `membership` holds `{member, group, start?, end?}`. Membership joins 17 collaboration components (178 → 161).
+- Layout: membership is a link force of strength 0.08, or 0.5 when it joins two separate collaboration components, so
+  islands sit by their group (Nick Jonas, Joe Jonas beside Jonas Brothers). Inside the main cluster collaborations win,
+  so some tethers stay long (Young Money, G-Unit).
+- Site: faint dotted sea-green tethers when both artists are in the era; a Members switch; selecting or hovering an
+  artist lights their groups or members; the tooltip lists them.
+- Doubtful, for David: the seven Artists For Puerto Rico singers (kept as members of the charity ensemble), Jonathan
+  Groff in Glee Cast and Mase in The Family (kept), Project Pat in Three 6 Mafia, Kandi Girl in Xscape and Bill Minkin
+  in Senator Bobby (not kept).
+
 ## Notes for the next session
 
 - Stage 2 reads `web/public/data/graph.json`: `nodes` (id, name, billedNames, type, gender, firstCollab, lastCollab, collaborators,
-  collabSongs), `links` (source, target, songs), `membership` (empty until stage 3), `songs` (id, title, credit, debut,
+  collabSongs), `links` (source, target, songs), `membership` (member, group, start, end), `songs` (id, title, credit, debut,
   firstTopN, peak, weeks, weeksTopN, artists with id, role and the name billed on that song). Type comes from the seed table where known; gender is `unknown`.
 - If a later chart download adds new names, the alias step checks them only by rule unless the alias passes are rerun
   (`data/work/queue/aliases.jsonl` holds the full list).
 - Python is the system 3.9 in `.venv`. Node 20 in `web/` (TypeScript pinned to 5 for svelte-check).
+- Stage 4: reuse the membership force from `web/scripts/layout.mjs` (bridge vs gentle strength) in each keyframe.
 - Stage 4 adds yearly keyframes (PLAN calls them `layout.bin`) and keeps `layout.json` as the fixed option. Keep the renderer's
   `FrameState` interface; positions are read from `node.x/y` today, so interpolation can set those per frame.
 - Hold `GNode` objects in `$state.raw`, not `$state`: deep proxies break `Set`/`Map` lookups by node.

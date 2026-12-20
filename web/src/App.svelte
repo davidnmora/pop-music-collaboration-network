@@ -4,7 +4,7 @@
   import 'd3-transition';
   import { zoom as d3zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
   import { quadtree, type Quadtree } from 'd3-quadtree';
-  import { loadGraph, other, type GLink, type GNode, type Graph, type Song } from './lib/data';
+  import { loadGraph, other, type GLink, type GMember, type GNode, type Graph, type Song } from './lib/data';
   import { eraView, histogram, type EraView } from './lib/era';
   import { Renderer, distToLink, nodeRadius, type Transform } from './lib/renderer';
   import Timeline from './lib/Timeline.svelte';
@@ -16,6 +16,7 @@
   let playing = $state(false);
   let mode = $state<'grow' | 'drift'>('grow');
   let speed = $state(1);
+  let showMembers = $state(true);
   let selected = $state.raw<GNode[]>([]);
   let hoverNode = $state.raw<GNode | null>(null);
   let hoverLink = $state.raw<GLink | null>(null);
@@ -36,12 +37,21 @@
     view ? quadtree<GNode>().x((n) => n.x).y((n) => n.y).addAll(view.nodes) : null,
   );
 
+  // Membership tethers between artists present in the era.
+  const members = $derived<GMember[]>(
+    graph && view && showMembers
+      ? graph.membership.filter((m) => view.degree.has(m.member) && view.degree.has(m.group))
+      : [],
+  );
+  const shownMembers = $derived(new Set(members));
+
   // What stays lit: selected artists and their in-era collaborators, or the hovered artist's.
   const focus = $derived(hoverNode && !selected.includes(hoverNode) ? [...selected, hoverNode] : selected);
   const lit = $derived.by(() => {
     if (!view || focus.length === 0) return null;
     const s = new Set<GNode>(focus);
     for (const n of focus) for (const l of n.links) if (view.linkSongs.has(l)) s.add(other(l, n));
+    for (const n of focus) for (const m of n.members) if (shownMembers.has(m)) s.add(m.member === n ? m.group : m.member);
     return s;
   });
   const strong = $derived.by(() => {
@@ -82,6 +92,7 @@
         selected: new Set(selected),
         hoverNode,
         hoverLink,
+        members,
         flare: playing && !reducedMotion,
       });
     });
@@ -89,7 +100,7 @@
 
   $effect(() => {
     // Redraw whenever anything drawn changes.
-    void [view, lit, strong, hoverNode, hoverLink, width, height, selected, playing];
+    void [view, lit, strong, hoverNode, hoverLink, width, height, selected, playing, members];
     requestDraw();
   });
 
@@ -232,7 +243,10 @@
         .map((l) => other(l, hoverNode!))
         .sort((a, b) => (view.degree.get(b) ?? 0) - (view.degree.get(a) ?? 0))
         .map((n) => n.name);
-      return { kind: 'node' as const, node: hoverNode, names };
+      const ms = hoverNode.members.filter((m) => shownMembers.has(m));
+      const groups = ms.filter((m) => m.member === hoverNode).map((m) => m.group.name);
+      const memberNames = ms.filter((m) => m.group === hoverNode).map((m) => m.member.name);
+      return { kind: 'node' as const, node: hoverNode, names, groups, memberNames };
     }
     if (hoverLink) {
       const songs = hoverLink.songs.filter((s) => s.t >= start && s.t < end);
@@ -300,6 +314,12 @@
         <strong>{hoverInfo.node.name}</strong>
         <div class="meta">{hoverInfo.names.length} collaborator{hoverInfo.names.length === 1 ? '' : 's'} in this era</div>
         <div class="names">{hoverInfo.names.slice(0, 8).join(', ')}{hoverInfo.names.length > 8 ? ', …' : ''}</div>
+        {#if hoverInfo.memberNames.length}
+          <div class="member">Members: {hoverInfo.memberNames.join(', ')}</div>
+        {/if}
+        {#if hoverInfo.groups.length}
+          <div class="member">Member of {hoverInfo.groups.join(', ')}</div>
+        {/if}
       {:else}
         <strong>{hoverInfo.link.source.name} × {hoverInfo.link.target.name}</strong>
         {#each hoverInfo.songs.slice(0, 6) as s (s.id)}
@@ -321,6 +341,11 @@
           <button aria-pressed={speed === s} onclick={() => (speed = s)}>{s}×</button>
         {/each}
       </div>
+      <button
+        aria-pressed={showMembers}
+        onclick={() => (showMembers = !showMembers)}
+        title="Show dotted tethers between groups and their members (not collaborations)">Members</button
+      >
       <button onclick={resetView}>Reset view</button>
       <span class="hint">Drag to pan, scroll to zoom, click an artist to select</span>
     </div>
@@ -444,6 +469,10 @@
   .tip .meta,
   .tip .names {
     color: var(--dim);
+  }
+  .tip .member {
+    margin-top: 4px;
+    color: rgb(150, 230, 215);
   }
   footer {
     position: absolute;

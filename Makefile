@@ -2,7 +2,7 @@ TOP_N ?= 20
 PY := .venv/bin/python -W ignore
 export TOP_N
 
-.PHONY: graph setup seed charts catalog credits review-credits artists review-aliases web-data layout report check-rebuild clean-work site dev
+.PHONY: graph setup seed charts catalog credits review-credits artists review-aliases membership-wikidata review-membership web-data layout report check-rebuild clean-work site dev
 
 ## Rebuild the graph for TOP_N from chart data and the committed curated tables. No AI calls.
 graph: charts catalog credits artists web-data layout report
@@ -32,6 +32,13 @@ artists:
 
 review-aliases:
 	$(PY) -m pipeline.artists review
+
+## Stage 3: refresh Wikidata membership claims and the agent queue (network; run by hand when artists change).
+membership-wikidata:
+	$(PY) -m pipeline.membership wikidata
+
+review-membership:
+	$(PY) -m pipeline.membership review
 
 web-data:
 	$(PY) -m pipeline.graph

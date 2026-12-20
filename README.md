@@ -3,7 +3,7 @@
 Who has shared a credit on a Billboard hit, from 1958 to today, drawn as a constellation that
 grows over time. Artists are nodes and collaborations are links.
 
-**Status:** the graph pipeline (stage 1) and a working prototype of the site (stage 2) are built. The design is in
+**Status:** the graph pipeline (stage 1), a working prototype of the site (stage 2) and group membership (stage 3) are built. The design is in
 [PLAN.md](PLAN.md); current state is in [PROGRESS.md](PROGRESS.md).
 
 - `pipeline/`: a repeatable pipeline from Hot 100 chart data to a collaboration graph, for any Top N.
@@ -39,9 +39,14 @@ If new chart weeks bring credits or names the curated tables don't cover, the bu
 2. Billed names without an artist id go to `data/work/queue/aliases.jsonl`, answered the same way with
    `pipeline/prompts/aliases.md`, then `make review-aliases`.
 
+3. Membership (which artists belong to which groups) is refreshed by hand when artists change: `make membership-wikidata`
+   fetches Wikidata claims and writes `data/work/queue/membership.jsonl`; two agents answer it with
+   `pipeline/prompts/membership.md`, joined into `data/curated/ai/membership_pass{1,2}.jsonl`; `make review-membership`
+   accepts agreements and sends disputes to `pipeline/prompts/adjudicate_membership.md`.
+
 Hand corrections go in `data/curated/overrides.csv` and always win. Kinds: `credit` (a split, `Name:role|Name:role`),
 `alias` (name to artist id), `drop` (a name that is not an act), `groups` (credits that list alternate versions,
-`A;B|A;C`), and `display` (artist id to display name).
+`A;B|A;C`), `display` (artist id to display name), and `member` (`member_id>group_id`, value `start-end` to add or `drop`).
 
 ## Data
 
@@ -50,6 +55,7 @@ Hand corrections go in `data/curated/overrides.csv` and always win. Kinds: `cred
 | `data/seed/` | Snapshots of the older credit splits, gender table and hand-fix sheets (`make seed` refreshes them; sheet addresses come from `.env`) |
 | `data/curated/credits.csv` | Every multi-artist credit: artist, position, role, source |
 | `data/curated/aliases.csv` | Every billed name and its artist id |
+| `data/curated/membership.csv` | Member, group, years, source (Wikidata and/or AI), source link |
 | `data/curated/artists.csv` | Artist id, display name, type; gender comes in stage 5 |
 | `data/curated/ai/` | Raw answers of each AI pass, kept for audit |
 | `data/build/report.md` | Counts, compared with the last build, and near-duplicate names |
