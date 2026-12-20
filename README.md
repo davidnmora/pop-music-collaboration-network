@@ -9,6 +9,13 @@ grows over time. Artists are nodes and collaborations are links.
 - `pipeline/`: a repeatable pipeline from Hot 100 chart data to a collaboration graph, for any Top N.
 - `web/`: the interactive visualization (from stage 2). `web/public/data/graph.json` is the graph it loads.
 
+## Related repos
+
+| Repo | Relation |
+|---|---|
+| [hot100](https://github.com/davidnmora/hot100) | **Upstream.** Weekly chart and `song_id`, pinned by `HOT100_VERSION` in `pipeline/config.py`; downloaded, so no sibling folder is needed. Songs are keyed by its `song_id`, so the graph joins with pop-lyrics and love-song-labels. |
+| [love-song-labels](https://github.com/davidnmora/love-song-labels), [billboard-lyric-exploration](https://github.com/davidnmora/billboard-lyric-exploration) | **Upstream, snapshots only.** `make seed` copies older credit splits and the gender table into `data/seed/`; the build reads only those copies. |
+
 ## Rebuild the graph
 
 Needs Python 3.9 or later and Node 20 or later.
@@ -47,5 +54,4 @@ Hand corrections go in `data/curated/overrides.csv` and always win. Kinds: `cred
 | `data/curated/ai/` | Raw answers of each AI pass, kept for audit |
 | `data/build/report.md` | Counts, compared with the last build, and near-duplicate names |
 
-Chart data: [davidnmora/hot100](https://github.com/davidnmora/hot100) at tag `v2026.12.19` (`HOT100_VERSION` in
-`pipeline/config.py`; bump it to pick up new weeks). Songs are keyed by its `song_id`. Only derived facts are committed.
+New chart weeks: bump `HOT100_VERSION` and run `make graph`. Only derived facts are committed.
