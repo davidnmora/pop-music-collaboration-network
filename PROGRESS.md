@@ -20,7 +20,7 @@ file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit
 
 - 2026-12-20: Top 20 is the first dataset; N is a parameter.
 - 2026-12-20: artists with no collaborator are dropped before any labelling.
-- 2026-12-20: the seven decisions under "Decisions" in PLAN.md (finest resolution, membership edges, duos, gender values,
+- 2026-12-20: the seven decisions under "Decisions" in PLAN.md (finest resolution, membership links, duos, gender values,
   debut date, billed credits only with producer/DJ role, GitHub Pages).
 - 2026-12-20: Canvas 2D plus d3 modules for drawing, with positions computed in advance; cosmos only if the graph grows a lot.
 
