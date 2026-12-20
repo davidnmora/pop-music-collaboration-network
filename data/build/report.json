@@ -1,0 +1,345 @@
+{
+  "top_n": 20,
+  "chart_weeks_through": "2026-12-19",
+  "counts": {
+    "chart_weeks": 3569,
+    "chart_weeks_from_second_source": 53,
+    "songs_top_n": 8595,
+    "credits": 3746,
+    "credits_multi_artist": 1207,
+    "billed_names": 3371,
+    "artist_ids": 3288,
+    "artists_with_link": 1278,
+    "links": 1738,
+    "collaborative_songs": 1517,
+    "components": 268,
+    "largest_component": 631,
+    "two_artist_components": 209,
+    "links_only_own_band": 141,
+    "links_first_before_1990": 281,
+    "links_first_from_2000": 1280
+  },
+  "credit_sources": {
+    "ai adjudicated": 185,
+    "ai x2": 443,
+    "ai x2 + seed": 720,
+    "override": 5,
+    "rule": 2393
+  },
+  "roles": {
+    "backing act": 52,
+    "co-lead": 454,
+    "featured": 993,
+    "lead": 1449,
+    "own band": 329,
+    "producer/DJ": 105
+  },
+  "most_connected": [
+    [
+      "Lil Wayne",
+      59
+    ],
+    [
+      "Drake",
+      48
+    ],
+    [
+      "Nicki Minaj",
+      42
+    ],
+    [
+      "Kanye West",
+      38
+    ],
+    [
+      "Justin Bieber",
+      32
+    ],
+    [
+      "Jay-Z",
+      28
+    ],
+    [
+      "Kendrick Lamar",
+      26
+    ],
+    [
+      "Travis Scott",
+      25
+    ],
+    [
+      "Chris Brown",
+      24
+    ],
+    [
+      "Diddy",
+      24
+    ],
+    [
+      "Ludacris",
+      23
+    ],
+    [
+      "Future",
+      21
+    ],
+    [
+      "Post Malone",
+      21
+    ],
+    [
+      "T-Pain",
+      21
+    ],
+    [
+      "Cardi B",
+      20
+    ],
+    [
+      "Rihanna",
+      20
+    ],
+    [
+      "DJ Khaled",
+      18
+    ],
+    [
+      "Eminem",
+      17
+    ],
+    [
+      "Lil' Kim",
+      16
+    ],
+    [
+      "R. Kelly",
+      16
+    ],
+    [
+      "Usher",
+      16
+    ],
+    [
+      "21 Savage",
+      15
+    ],
+    [
+      "Akon",
+      15
+    ],
+    [
+      "Bruno Mars",
+      15
+    ],
+    [
+      "Lil Baby",
+      15
+    ]
+  ],
+  "near_duplicate_names": [
+    [
+      "America",
+      "The Americans"
+    ],
+    [
+      "America",
+      "Amerie"
+    ],
+    [
+      "The Beaters",
+      "The Beatles"
+    ],
+    [
+      "Billy Joe",
+      "Billy Joel"
+    ],
+    [
+      "Bob Kuban",
+      "Bob Luman"
+    ],
+    [
+      "Candyman",
+      "The Candy Men"
+    ],
+    [
+      "Carla Thomas",
+      "Carl Thomas"
+    ],
+    [
+      "Carl Douglas",
+      "Carol Douglas"
+    ],
+    [
+      "Cascada",
+      "The Cascades"
+    ],
+    [
+      "Cassidy",
+      "Cassie"
+    ],
+    [
+      "The Chakachas",
+      "Chaka Khan"
+    ],
+    [
+      "Chantay's",
+      "The Chantels"
+    ],
+    [
+      "The Classics",
+      "Classics IV"
+    ],
+    [
+      "Corina",
+      "Corona"
+    ],
+    [
+      "Don & Juan",
+      "Donovan"
+    ],
+    [
+      "The Fireballs",
+      "Firefall"
+    ],
+    [
+      "Franke",
+      "Frankie J"
+    ],
+    [
+      "The Hollies",
+      "Hollis"
+    ],
+    [
+      "Jackie Ross",
+      "Jack Ross"
+    ],
+    [
+      "Jack Jones",
+      "The Jacksons"
+    ],
+    [
+      "Jack Ross",
+      "The Jacksons"
+    ],
+    [
+      "Jellybean",
+      "The Jelly Beans"
+    ],
+    [
+      "Jim Jones",
+      "Jimmy Jones"
+    ],
+    [
+      "Joe Jonas",
+      "Joe Jones"
+    ],
+    [
+      "Johnny",
+      "Johnny P"
+    ],
+    [
+      "Johnny Cash",
+      "Johnny Nash"
+    ],
+    [
+      "Lil Jon",
+      "Lil' Mo"
+    ],
+    [
+      "Lil Peep",
+      "Lil Pump"
+    ],
+    [
+      "The Marcels",
+      "Mar-Keys"
+    ],
+    [
+      "The Marketts",
+      "Mar-Keys"
+    ],
+    [
+      "Melle Mel",
+      "The Mello Men"
+    ],
+    [
+      "Monica",
+      "Monifah"
+    ],
+    [
+      "Oliver",
+      "Olivia"
+    ],
+    [
+      "Orleans",
+      "The Orlons"
+    ],
+    [
+      "Robert Palmer",
+      "Robert Parker"
+    ],
+    [
+      "Robin S.",
+      "Robyn"
+    ],
+    [
+      "Ronnie",
+      "Ronny"
+    ],
+    [
+      "Sammi Smith",
+      "Sam Smith"
+    ],
+    [
+      "The Shondells",
+      "Shontelle"
+    ],
+    [
+      "Surface",
+      "Surfaces"
+    ],
+    [
+      "Surfaces",
+      "The Surfaris"
+    ],
+    [
+      "Tin Tin",
+      "Tiny Tim"
+    ],
+    [
+      "Tommy Dee",
+      "Tommy Roe"
+    ],
+    [
+      "The Traits",
+      "Trapt"
+    ],
+    [
+      "Warrant",
+      "Warren G"
+    ],
+    [
+      "Winger",
+      "Wings"
+    ],
+    [
+      "The Youngbloods",
+      "YoungBloodZ"
+    ],
+    [
+      "Young D",
+      "Young Dro"
+    ],
+    [
+      "Young D",
+      "Young M.A"
+    ],
+    [
+      "Young D",
+      "Young M.C."
+    ],
+    [
+      "Young M.A",
+      "Young M.C."
+    ]
+  ]
+}

@@ -1,11 +1,49 @@
 # Pop Music Social Network
 
 Who has shared a credit on a Billboard hit, from 1958 to today, drawn as a constellation that
-grows over time. Artists are nodes and collaborations are edges.
+grows over time. Artists are nodes and collaborations are links.
 
-**Status: planning.** The design is in [PLAN.md](PLAN.md); current state is in [PROGRESS.md](PROGRESS.md).
-
-The repo will hold two parts:
+**Status:** the graph pipeline is built (stage 1). The visualization comes next. The design is in
+[PLAN.md](PLAN.md); current state is in [PROGRESS.md](PROGRESS.md).
 
 - `pipeline/`: a repeatable pipeline from Hot 100 chart data to a collaboration graph, for any Top N.
-- `web/`: an interactive visualization of that graph.
+- `web/`: the interactive visualization (from stage 2). `web/public/data/graph.json` is the graph it loads.
+
+## Rebuild the graph
+
+Needs Python 3.9 or later.
+
+```
+make setup            # once: virtual environment and packages
+make graph TOP_N=20   # download charts, rebuild, write graph.json and the build report
+```
+
+`make graph` makes no AI calls. It reads the committed tables in `data/curated/` and writes
+`web/public/data/graph.json` and `data/build/report.md`. `make check-rebuild` confirms two rebuilds are identical.
+
+If new chart weeks bring credits or names the curated tables don't cover, the build stops and says what to do:
+
+1. Credits to split are written to `data/work/queue/credits.jsonl`. Two independent agents answer them using
+   `pipeline/prompts/split_credits.md` (`python -m pipeline.batches split|join` cuts and joins batches);
+   `make review-credits` accepts agreements and writes disagreements to a disputes file, which an agent settles
+   with `pipeline/prompts/adjudicate_credits.md`. Doubtful ones go to `data/curated/doubtful_credits.csv`.
+2. Billed names without an artist id go to `data/work/queue/aliases.jsonl`, answered the same way with
+   `pipeline/prompts/aliases.md`, then `make review-aliases`.
+
+Hand corrections go in `data/curated/overrides.csv` and always win. Kinds: `credit` (a split, `Name:role|Name:role`),
+`alias` (name to artist id), `drop` (a name that is not an act), `groups` (credits that list alternate versions,
+`A;B|A;C`), and `display` (artist id to display name).
+
+## Data
+
+| Path | What |
+|---|---|
+| `data/seed/` | Snapshots of the older credit splits, gender table and hand-fix sheets (`make seed` refreshes them; sheet addresses come from `.env`) |
+| `data/curated/credits.csv` | Every multi-artist credit: artist, position, role, source |
+| `data/curated/aliases.csv` | Every billed name and its artist id |
+| `data/curated/artists.csv` | Artist id, display name, type; gender comes in stage 5 |
+| `data/curated/ai/` | Raw answers of each AI pass, kept for audit |
+| `data/build/report.md` | Counts, compared with the last build, and near-duplicate names |
+
+Chart data: [HipsterVizNinja/random-data](https://github.com/HipsterVizNinja/random-data) and
+[mhollingshead/billboard-hot-100](https://github.com/mhollingshead/billboard-hot-100). Only derived facts are committed.

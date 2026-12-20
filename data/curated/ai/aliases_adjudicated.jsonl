@@ -1,0 +1,23 @@
+{"pair": "BBD || Bell Biv DeVoe", "same": true, "confidence": "high", "doubtful": false, "reason": "BBD is the short form of Bell Biv DeVoe"}
+{"pair": "Bob Seger || Bob Seger System", "same": false, "confidence": "high", "doubtful": false, "reason": "a person and his band are kept apart"}
+{"pair": "David Seville || The Chipmunks", "same": true, "confidence": "medium", "doubtful": true, "reason": "Ross Bagdasarian voiced the Chipmunks as David Seville: merge the characters into him?"}
+{"pair": "Derek || Johnny Cymbal", "same": true, "confidence": "high", "doubtful": false, "reason": "Johnny Cymbal recorded Cinnamon as Derek"}
+{"pair": "Disco Tex || Sir Monti Rock III", "same": true, "confidence": "high", "doubtful": false, "reason": "Disco Tex is Sir Monti Rock III's alter ego"}
+{"pair": "Dwight Twilley || Dwight Twilley Band", "same": false, "confidence": "high", "doubtful": false, "reason": "a person and his band are kept apart"}
+{"pair": "Elton John || The Elton John Band", "same": false, "confidence": "high", "doubtful": false, "reason": "a person and his band are kept apart"}
+{"pair": "Florence + The Machine || Florence Welch", "same": false, "confidence": "high", "doubtful": false, "reason": "a person and her band are kept apart"}
+{"pair": "Ja || Ja Rule", "same": true, "confidence": "high", "doubtful": false, "reason": "Ja on the Jay-Z credit is Ja Rule"}
+{"pair": "John Fogerty || The Blue Ridge Rangers", "same": true, "confidence": "high", "doubtful": false, "reason": "The Blue Ridge Rangers was Fogerty alone under a band name"}
+{"pair": "John Lennon Plastic Ono Band || Plastic Ono Band", "same": false, "confidence": "high", "doubtful": false, "reason": "credit split by override instead"}
+{"pair": "K.C. || The Sunshine Band", "same": false, "confidence": "high", "doubtful": false, "reason": "a person and his band are kept apart"}
+{"pair": "KC || The Sunshine Band", "same": false, "confidence": "high", "doubtful": false, "reason": "a person and his band are kept apart"}
+{"pair": "Kiki Dee || The Kiki Dee Band", "same": false, "confidence": "high", "doubtful": false, "reason": "a person and her band are kept apart"}
+{"pair": "NKOTB || New Kids On The Block", "same": true, "confidence": "high", "doubtful": false, "reason": "NKOTB is the short form"}
+{"pair": "Parliament || The Parliaments", "same": true, "confidence": "high", "doubtful": false, "reason": "The Parliaments renamed themselves Parliament"}
+{"pair": "Paul Revere || Paul Revere & The Raiders", "same": false, "confidence": "high", "doubtful": false, "reason": "credit split by override instead"}
+{"pair": "Paul Revere || The Raiders", "same": false, "confidence": "high", "doubtful": false, "reason": "a person and his band are kept apart"}
+{"pair": "Plastic Ono Band || The Plastic Ono Nuclear Band", "same": true, "confidence": "high", "doubtful": false, "reason": "both are names of Lennon's Plastic Ono Band"}
+{"pair": "Ray, Goodman & Brown || The Moments", "same": true, "confidence": "high", "doubtful": false, "reason": "The Moments renamed themselves Ray, Goodman & Brown"}
+{"pair": "Styles || Styles P.", "same": true, "confidence": "high", "doubtful": false, "reason": "Styles is Styles P. of The LOX"}
+{"pair": "The 4 Seasons || The Wonder Who?", "same": true, "confidence": "high", "doubtful": false, "reason": "The Wonder Who? was a pseudonym of The 4 Seasons"}
+{"pair": "The Checkmates || The Checkmates, Ltd.", "same": false, "confidence": "high", "doubtful": false, "reason": "two different groups"}

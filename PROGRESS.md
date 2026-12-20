@@ -3,12 +3,12 @@
 The source of truth for what is done and what is next. To continue in a fresh session, read this
 file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit at the end of each stage.
 
-**Now:** plan signed off. Next: stage 1.
+**Now:** stage 1 done. Waiting on David's answers to the doubtful list below; then stage 2.
 
 | Stage | State | Result |
 |---|---|---|
 | 0. Plan and repo | done | PLAN.md signed off 2026-12-20 |
-| 1. Correct graph | not started | |
+| 1. Correct graph | done 2026-12-20 | Top 20: 1,278 artists, 1,738 links, 1,517 collaborative songs. See `data/build/report.md` |
 | 2. Working prototype | not started | |
 | 3. Smooth motion | not started | |
 | 4. Membership | not started | |
@@ -23,7 +23,45 @@ file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit
   debut date, billed credits only with producer/DJ role, GitHub Pages).
 - 2026-12-20: correct parsing first, then a quick working prototype; membership and gender moved to the end.
 - 2026-12-20: Canvas 2D plus d3 modules for drawing, with positions computed in advance; cosmos only if the graph grows a lot.
+- 2026-12-20 (stage 1, applying decision 1): a person billed with their band is always split ("Gerry And The Pacemakers"
+  is Gerry + The Pacemakers, own band), unless the first part is not a person ("Hootie & The Blowfish"). Unnamed
+  backing units ("His Orchestra") are dropped. A person and their namesake band ("Elton John" / "The Elton John Band")
+  are separate nodes.
+- 2026-12-20: credits listing alternate versions ("X Featuring A Or B") link only acts on the same version, via
+  `groups` overrides; the graph step stops on any new " Or " credit without one.
+- 2026-12-20: a chart week is taken from the main source when it holds positions 1–100 exactly once, otherwise from
+  whichever source covers more positions (53 weeks from the second source, 11 of them after the main source ends).
+
+## Stage 1 results
+
+- Pipeline: `make graph TOP_N=20` (charts → catalog → credits → artists → graph.json → report). Rebuild is byte-identical
+  and makes no AI calls (`make check-rebuild`).
+- Every credit resolves: 2,393 plain solo names by rule; 1,351 others split by two independent agent passes
+  (1,163 agreed, 720 of them also matching the seed table), 185 disputes settled by an adjudicating pass, 5 by hand override.
+- Aliases: 3,371 billed names → 3,288 artists. Two independent passes over the full name list, 23 one-sided pairs
+  settled by hand.
+- The 100 most connected artists were checked against their collaborator lists. Fixes: "Or" credits, two roles,
+  display name "Kanye West" (passes preferred "Ye").
+- Graph: 268 components, largest 631; 209 two-artist components; 141 links come only from a person billed with their own band.
+
+## For David: doubtful items
+
+1. **Leader + own band islands.** 141 links are only a person and their own band ("Gerry" – "The Pacemakers"), making up
+   most of the 209 two-artist islands. This follows decision 1. Keep them, or hide own-band-only pairs in the view?
+2. Disco Tex & The Sex-O-Lettes Featuring Sir Monti Rock III: Disco Tex is his alter ego. Currently merged into one
+   artist, so no self-link.
+3. Dr. Hook And The Medicine Show: kept as one act (Dr. Hook is the band's name, not a person). Split?
+4. Moby, and Justice (on "Flower In A Hurricane"): tagged producer/DJ. Lead instead?
+5. David Seville / The Chipmunks: merged as one act (Ross Bagdasarian voiced both). Keep apart?
+6. Timbaland is tagged as a performer (lead/featured), per the split rules; the top-100 check suggested producer/DJ.
+
+All doubtful items are also in `data/curated/doubtful_credits.csv` and `doubtful_aliases.csv`.
 
 ## Notes for the next session
 
-None yet.
+- Stage 2 reads `web/public/data/graph.json`: `nodes` (id, name, type, gender, firstCollab, lastCollab, collaborators,
+  collabSongs), `links` (source, target, songs), `membership` (empty until stage 4), `songs` (id, title, credit, debut,
+  firstTopN, peak, weeks, weeksTopN, artists with role). Type comes from the seed table where known; gender is `unknown`.
+- If a later chart download adds new names, the alias step checks them only by rule unless the alias passes are rerun
+  (`data/work/queue/aliases.jsonl` holds the full list).
+- Python is the system 3.9 in `.venv`; no Node code yet.
