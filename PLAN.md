@@ -6,23 +6,26 @@ beautiful to watch grow.
 - **Pipeline:** one command rebuilds the graph from chart data for any Top N. Starts with Top 20.
 - **Visualization:** a static site with an era selector, play, artist search and gender filter.
 
-## Decisions for sign-off
+## Decisions
 
-Each has a recommended default. Anything not changed at sign-off goes ahead as written.
+Signed off by David on 2026-12-20.
 
-1. **An artist billed with their own band is not a collaboration.** "Paul McCartney And Wings" and
-   "Diana Ross & The Supremes" would otherwise be among the strongest ties in the graph. Such a credit
-   becomes the band alone, and its ties to other acts are kept. A separate act that backs someone, such as
-   The Jordanaires with Elvis Presley, still counts. *Alternative: draw own-band ties in a fainter style.*
-2. **Fixed duos are one node.** Daryl Hall & John Oates is one act. A member's solo work is a separate node.
-3. **Gender has four values: female, male, non-binary/other, mixed group.** The existing data already
-   has the fourth, and folding mixed groups into "other" would misdescribe them. Groups also get a
-   different mark from individuals.
-4. **An edge dates from the credit's first week anywhere on the Hot 100**, even if the song reached the
-   Top 20 later. The first Top 20 week is stored too.
-5. **Only billed credits count.** Unbilled vocals, writers, producers and samples are left out. A small
-   override file can name the people behind a billing such as "Dionne & Friends".
-6. **The site is published on GitHub Pages** in the last stage.
+1. **Every shared billing is a collaboration, at the finest level.** "Paul McCartney And Wings" is an edge
+   between Paul McCartney and Wings, with the role "own band". Combining acts can come later.
+2. **Group membership is a second kind of edge.** Paul McCartney is linked to The Beatles and to Wings as a
+   member, with years where known. A membership edge only joins two artists already in the graph; it never
+   adds one. It is drawn differently from a collaboration, can be switched off, and does not count toward
+   an artist's number of collaborators.
+3. **Fixed duos are one node.** Daryl Hall & John Oates is one act. If a member is later billed alone, that
+   member is a separate node, linked to the duo by membership.
+4. **Gender has four values: female, male, non-binary/other, mixed group**, plus `unknown`. Groups are drawn
+   differently from individuals.
+5. **An edge dates from the credit's first week anywhere on the Hot 100**, as a stand-in for when the song
+   reached public awareness. The first Top N week is stored too.
+6. **Only what the Billboard credit says.** Unbilled vocals, writers and producers are left out. When a
+   credit names a producer or DJ, such as Metro Boomin or DJ Khaled, they are included with that role, so
+   they can be told apart from performers.
+7. **The site is published on GitHub Pages** in the last stage.
 
 ## What exists already
 
@@ -43,10 +46,10 @@ A quick prototype on 2026-12-20 joined these to the current Top 20 catalog (8,58
 | Measure | Value |
 |---|---|
 | Artists with a collaborator | 830 |
-| Artist pairs | 1,024, from 881 songs |
+| Edges (distinct artist pairs) | 1,024, from 881 songs |
 | Connected components | 175: one of 420 artists, 140 of just two |
 | Most collaborators | Drake 37, Lil Wayne 33, Justin Bieber 23, Nicki Minaj 22 |
-| Pairs that first appear before 1990 / from 2000 on | 149 / 765 |
+| Edges that first appear before 1990 / from 2000 on | 149 / 765 |
 
 **These counts are low.** The old tables were built for Top 10 songs. 1,146 of the 3,747 credits have never
 been split, and about 460 of those contain a word or sign that suggests a collaboration. The finished
@@ -57,7 +60,7 @@ Known faults in the old data, to fix rather than inherit:
 - Names were merged by substring, which can alter longer names that end the same way. Match whole names.
 - 12 artists have two conflicting gender rows, including Halsey, Jaden Smith, Dawn, and Earth, Wind & Fire.
 - 24 recent artists have no gender row, such as Chappell Roan and Tate McRae.
-- Some pairs are still joined as one artist ("Skrillex & Diplo"), and some acts are still split
+- Some artist pairs are still joined as one artist ("Skrillex & Diplo"), and some acts are still split
   ("Daryl Hall" and "John Oates").
 
 ## Part 1: the pipeline
@@ -65,8 +68,8 @@ Known faults in the old data, to fix rather than inherit:
 ```
 make graph TOP_N=20
 
- charts ──> catalog ──> credits ──> artists ──> graph ──> gender ──> layout ──> web data
-                           │            │                    │
+ charts ──> catalog ──> credits ──> artists ──> graph ──> membership ──> gender ──> layout ──> web data
+                           │            │                         │             │
                            └── review queue: unresolved items, filled by AI, checked, then committed
 ```
 
@@ -78,19 +81,22 @@ Python for data steps and Node for layout. Raw downloads and intermediate files 
    `mhollingshead/billboard-hot-100`. The first source currently stops at 2026-10-03.
 2. **Catalog.** One row per song and credit with peak at or above N: debut date, first Top N date, peak,
    weeks on chart, weeks in Top N. Dates are recomputed from chart weeks.
-3. **Credits.** Split each credit into ordered artists with a role: lead, co-lead, guest, or own band.
+3. **Credits.** Split each credit into ordered artists with a role: lead, co-lead, featured, own band,
+   backing act, or producer/DJ.
    Lookup order: hand overrides, seed tables, then committed AI results. Plain solo names pass through by rule.
 4. **Artists.** Map every spelling to one artist id, using the merge sheet plus new aliases. Report names
    that differ only by case, punctuation, "The", or one or two letters. "P. Diddy" and "Puff Daddy" are one person.
-5. **Graph.** Make a pair for every two artists on a credit, then drop artists with no pair.
-6. **Gender.** Label only the artists that remain. Use seed data first, then Wikidata, then AI for the rest.
+5. **Graph.** Make an edge for every two artists on a credit, then drop artists with no edge.
+6. **Membership.** For the artists that remain, look up which groups they belong to, with years, in Wikidata
+   (`member of` and `has part`). AI fills gaps under the same review rules. Keep only links where both sides are in the graph.
+7. **Gender.** Label only the artists that remain. Use seed data first, then Wikidata, then AI for the rest.
    Record the source of each label.
-7. **Layout.** Compute positions through time (see below).
-8. **Web data.** Write the files the site loads, plus a build report comparing counts with the last build.
+8. **Layout.** Compute positions through time (see below).
+9. **Web data.** Write the files the site loads, plus a build report comparing counts with the last build.
 
 ### AI steps
 
-Used for splitting credits, proposing aliases, and gaps in gender. Each follows the same rules:
+Used for splitting credits and giving roles, proposing aliases, and gaps in membership and gender. Each follows the same rules:
 
 - The pipeline writes unresolved items to a queue file and **stops with a clear message**. It never guesses.
 - An agent fills the queue from a prompt kept in `pipeline/prompts/`. It can be a Claude Code subagent, so no API key is needed.
@@ -111,9 +117,10 @@ The site says that labels reflect what is publicly known as of the build date, a
 | `data/seed/*.csv` | Snapshots of the older tables and sheets |
 | `data/curated/credits.csv` | credit, artist, position, role, source |
 | `data/curated/aliases.csv` | name as billed, artist id |
+| `data/curated/membership.csv` | member, group, start year, end year, source, source link |
 | `data/curated/artists.csv` | artist id, display name, type, gender, source, source link |
 | `data/curated/overrides.csv` | Hand corrections; these always win |
-| `web/public/data/graph.json` | Nodes, pairs and songs |
+| `web/public/data/graph.json` | Nodes, edges and songs |
 | `web/public/data/layout.bin` | Positions through time |
 
 Sheet addresses are not committed, because this repo is public. They are read from `.env`; without them the
@@ -122,7 +129,8 @@ committed snapshots are used.
 ### Graph format
 
 - **Node:** id, name, type, gender, first and last collaboration date, number of collaborators, number of collaborative songs.
-- **Pair:** the two artists and a list of songs.
+- **Collaboration edge:** the two artists and a list of songs.
+- **Membership edge:** member, group, start and end year if known.
 - **Song:** title, full credit as billed, debut date, first Top N date, peak, weeks on chart, weeks in Top N, and each artist's role.
 
 Two billings of one song, such as an original and its remix with a guest, are kept as separate credits, each with its own date.
@@ -131,22 +139,18 @@ Two billings of one song, such as an original and its remix with a guest, are ke
 
 ### Renderer
 
-**Use `@cosmos.gl/graph` 3.6.** It is the current, MIT-licensed version of the linked engine. The linked package,
-`@cosmograph/cosmos`, is the older line and has a non-commercial licence.
+**Canvas 2D with a few d3 modules** (`d3-zoom` for pan and zoom, `d3-quadtree` for hover, `d3-scale`,
+`d3-ease`). With about 1,200 nodes, a WebGL engine such as cosmos is more than we need. Because positions are computed in
+advance, drawing a frame is just: for each visible edge, draw a curve; for each visible node, draw a dot and its glow. Glow, labels and
+custom marks are easier on a plain canvas than in cosmos, which has no labels and no custom shaders.
 
-**Use it to draw, with its live simulation off.** The graph is small enough that performance is not the hard part;
-keeping it smooth through time is. A live simulation can lurch when nodes arrive and gives a different picture on each visit.
-Positions computed in advance are the same every time and can be tested for jumps.
+**No live simulation in the browser.** A live simulation can lurch when nodes arrive and gives a different picture on each
+visit. Positions computed in advance are the same every time and can be tested for jumps. This is also how this differs from
+[d3-dynamic-graph](https://github.com/davidnmora/d3-dynamic-graph), which runs a live force simulation in SVG. Its handling of nodes
+entering and leaving is worth borrowing.
 
-Useful facts, checked against version 3.6.2:
-
-- Allocate all nodes once. A node at position `NaN` counts as absent: it fades out and ignores hover.
-- Set `rescalePositions: false`, or our coordinates get rescaled.
-- Arrays of the wrong length silently reset colours and sizes to defaults.
-- There are no built-in labels and no custom glow. Both go on extra canvas layers, using `spaceToScreenPosition`.
-- It needs WebGL 2. Some older Android devices will need a fallback message.
-
-Stage 5 starts with a short test of these points. If cosmos gets in the way, the fallback is PixiJS with the same data and positions.
+The drawing code sits behind a small interface (`draw(frameState)`), so a WebGL renderer such as `@cosmos.gl/graph` (MIT) can replace
+it later without touching the rest. That is worth doing only if the graph grows to tens of thousands of nodes, for example at Top 100.
 
 The site is Svelte 5, TypeScript and Vite, built to static files.
 
@@ -155,7 +159,7 @@ The site is Svelte 5, TypeScript and Vite, built to static files.
 1. Lay out the complete graph once. This is where everything ends up.
 2. Step from 1958 to today, one keyframe per year. Each keyframe starts from the previous one and is pulled
    gently toward the final layout, with a penalty on movement.
-3. A new artist appears beside an existing collaborator. A new pair with no link to the rest appears in open space near its final place.
+3. A new artist appears beside an existing collaborator. A new edge with no link to the rest appears in open space near its final place.
 4. Small separate groups sit around the main cluster like outlying islands, so they don't drift off.
 5. The site interpolates between keyframes along a smooth curve.
 
@@ -168,13 +172,14 @@ When two large clusters join, they glide together over several years.
 ### Interaction
 
 - **Era selector.** A timeline along the bottom with two handles over a histogram of new collaborations per year. Drag either handle, or
-  drag the middle to move the whole window. Arrow keys work too. An artist or pair shows if it has a collaboration dated inside the era.
+  drag the middle to move the whole window. Arrow keys work too. An artist or edge shows if it has a collaboration dated inside the era.
 - **Play.** Two modes: *Grow* keeps the start fixed while the end advances; *Drift* slides a fixed-width window. Default speed is about
   one year per second, with slower and faster options. New collaborations flare briefly and their song titles pass by. Touching the timeline pauses.
 - **Search.** Type to find artists and select several, shown as removable chips. They and their collaborators stay bright while the rest dims.
   With two or more selected, show the collaborations between them.
-- **Gender filter.** Toggle each value. Artists that don't match dim rather than vanish, so the shape holds. A pair stays lit when both of its artists match.
-- **Hover and click.** Hover an artist for their name and ties. Click for a panel listing collaborators and songs with dates and peaks. Hover a pair for its songs.
+- **Gender filter.** Toggle each value. Artists that don't match dim rather than vanish, so the shape holds. An edge stays lit when both of its artists match.
+- **Hover and click.** Hover an artist for their name and ties. Click for a panel listing collaborators and songs with dates and peaks. Hover an edge for its songs.
+- **Membership.** A switch shows or hides group-membership edges.
 - **View.** Pan, zoom, reset. Selections and era are kept in the URL, so a view can be shared.
 
 Filters combine: the era decides what is present, and search and gender decide what is lit.
@@ -188,6 +193,7 @@ A night sky you can wind forward. Artists are stars and collaborations are fine 
 - **Colour:** gender, in four luminous hues that avoid pink and blue stereotypes and are tested for colour blindness. Working palette:
   amber, sea green, violet and pearl.
 - **Threads:** thin and slightly curved, blending their two artists' colours, brighter with more shared songs.
+  Membership edges are fainter, dotted tethers.
 - **Motion:** stars bloom as they arrive and threads draw themselves between artists. At rest there is a faint shimmer. All of this is reduced
   when the visitor asks for less motion.
 - **Type:** an expressive serif for the title and the large year display, and a quiet sans serif for controls. Artist names show for the most
@@ -201,10 +207,10 @@ Each stage fits in one fresh session and ends with a commit, a push and an updat
 | Stage | Work | Done when |
 |---|---|---|
 | **1. Charts to catalog** | Repo scaffold, downloads, seed snapshots, catalog for any N | Top 20 count matches `pop-lyrics` (8,586) or every difference is explained; N of 10 and 40 also run |
-| **2. Credits to artists** | Splits, roles, own-band rule, aliases, first AI queue and its review | Every credit resolves; the 100 most connected artists are checked by hand; short list sent to David |
-| **3. Graph and gender** | Pairs, dropping unconnected artists, gender labels, build report | Every node has a gender or `unknown`, with a source; a rebuild gives identical files with no AI calls |
+| **2. Credits to artists** | Splits, roles, aliases, first AI queue and its review | Every credit resolves; the 100 most connected artists are checked by hand; short list sent to David |
+| **3. Graph, membership and gender** | Edges, dropping unconnected artists, membership, gender labels, build report | Every node has a gender or `unknown`, with a source; a rebuild gives identical files with no AI calls |
 | **4. Layout through time** | Final layout, yearly keyframes, movement check, simple preview page | Movement targets met; David likes the preview |
-| **5. Rendering** | Cosmos test, then nodes, threads, glow, labels, pan and zoom, driven by a date | Any date draws correctly; smooth motion (60 frames per second) on David's laptop |
+| **5. Rendering** | Canvas renderer: nodes, threads, glow, labels, pan and zoom, driven by a date | Any date draws correctly; smooth motion (60 frames per second) on David's laptop |
 | **6. Interaction** | Era selector, play, search, gender filter, detail panel, shareable URL | Every item under "Interaction" works, checked in a real browser |
 | **7. Polish and release** | Opening sequence, phone layout, keyboard and screen reader support, about page, GitHub Pages | Live site checked on desktop and phone; README explains a rebuild |
 
@@ -224,4 +230,4 @@ To start one: *"Read PROGRESS.md and PLAN.md, then do stage N."*
 
 ## Out of scope for now
 
-Lyrics, audio, genres, songwriters and producers, and charts other than the Hot 100.
+Lyrics, audio, genres, unbilled songwriters and producers, and charts other than the Hot 100.
