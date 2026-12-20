@@ -15,15 +15,12 @@ BUILD = DATA / "build"  # build report, committed
 WEB_DATA = ROOT / "web" / "public" / "data"
 PROMPTS = ROOT / "pipeline" / "prompts"
 
-HOT100_MAIN_URL = "https://raw.githubusercontent.com/HipsterVizNinja/random-data/main/Music/hot-100/Hot%20100.csv"
-HOT100_WEEK_URL = "https://raw.githubusercontent.com/mhollingshead/billboard-hot-100/main/date/{chart_date}.json"
-HOT100_MAIN_PATH = RAW / "hot100_main.csv"
-HOT100_SUPPLEMENT_PATH = RAW / "hot100_supplement.csv"
-HOT100_PATH = WORK / "hot100.csv"  # main plus supplement, one row per song per week
+HOT100_VERSION = "v2026.12.19"  # tag of github.com/davidnmora/hot100; bump to pick up new weeks
+HOT100_URL = f"https://raw.githubusercontent.com/davidnmora/hot100/{HOT100_VERSION}/data/hot100.csv"
+HOT100_RAW_PATH = RAW / f"hot100_{HOT100_VERSION}.csv"
+HOT100_PATH = WORK / "hot100.csv"  # one row per position per week, with song_id
 DOWNLOAD_TIMEOUT_SECONDS = 120
 
-FIRST_CHART_WEEK = "1958-08-04"
-CHART_SIZE = 100
 
 DEFAULT_TOP_N = 20
 

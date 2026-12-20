@@ -33,11 +33,13 @@ Signed off by David on 2026-12-20.
 ## What exists already
 
 These are sibling folders of this repo and are read-only here. Stage 1 copies what is needed into
-`data/seed/`, so the pipeline never depends on them afterwards.
+`data/seed/`, so the pipeline never depends on them afterwards. The one shared piece is chart data: the project reads a
+pinned tag of the public `davidnmora/hot100` repo (`HOT100_VERSION`), never a sibling folder, so it still builds
+without any neighbour present.
 
 | Source | Use |
 |---|---|
-| `../pop-lyrics/src/pop_lyrics/catalog.py`, `canonical.py`, `chart_supplement.py` | Logic for downloading charts, merging spellings of one song, and filling recent weeks from a second source |
+| `../pop-lyrics/src/pop_lyrics/catalog.py`, `canonical.py`, `chart_supplement.py` | Logic for downloading charts and merging spellings of one song (superseded by the shared `hot100` repo) |
 | `../billboard-lyric-exploration/data/22.5-OUTPUT-2-corrected-name-splits-with_type_and_gender-SEP-2023-UPDATE.csv` | Credit to artist list, with hand fixes |
 | `../billboard-lyric-exploration/data/22.5-OUTPUT-1-gender-lookup-table-SEP-2023-UPDATE.csv` | Artist to type (individual or group) and gender |
 | `../love-song-labels/inputs/performer_lists_new.csv` | 63 newer credits, split by hand |
@@ -80,8 +82,8 @@ Python for data steps and Node for layout. Raw downloads and intermediate files 
 
 ### Steps
 
-1. **Charts.** Download the weekly Hot 100 CSV from `HipsterVizNinja/random-data`, and any later weeks from
-   `mhollingshead/billboard-hot-100`. The first source currently stops at 2026-10-03.
+1. **Charts.** Download `hot100.csv` from the pinned tag of `davidnmora/hot100` (currently `v2026.12.19`). That repo
+   repairs the upstream sources and gives each song one `song_id`; ties are kept as billboard.com prints them.
 2. **Catalog.** One row per song and credit with peak at or above N: debut date, first Top N date, peak,
    weeks on chart, weeks in Top N. Dates are recomputed from chart weeks.
 3. **Credits.** Split each credit into ordered artists with a role: lead, co-lead, featured, own band,
@@ -227,7 +229,7 @@ To start one: *"Read PROGRESS.md and PLAN.md, then do stage N."*
 | Wrong splits or merges create false links | Two independent passes, hand check of the most connected artists, and overrides that always win |
 | A wrong gender label about a real person | Source required where it matters, `unknown` allowed, correction route on the site |
 | The 2000s and later crowd out earlier decades | Yearly layouts give early decades their own room; *Drift* shows any era by itself |
-| A chart source goes stale or changes format | Two sources, and the build stops if weeks are missing or counts fall |
+| A chart source goes stale or changes format | One pinned, shared chart repo, and the build stops if weeks are missing or counts fall |
 | Chart data has no stated licence | Commit only derived facts, credit the sources, and don't republish the weekly files |
 
 ## Out of scope for now

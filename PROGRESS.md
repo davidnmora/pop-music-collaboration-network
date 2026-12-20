@@ -31,6 +31,9 @@ file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit
   `groups` overrides; the graph step stops on any new " Or " credit without one.
 - 2026-12-20: a chart week is taken from the main source when it holds positions 1–100 exactly once, otherwise from
   whichever source covers more positions (53 weeks from the second source, 11 of them after the main source ends).
+  Superseded by the next line.
+- 2026-12-20: chart data from the shared `davidnmora/hot100` repo, pinned at `v2026.12.19`; songs keyed by its `song_id`
+  (replaces `song_key`). Ties are kept as published. The old two-source download and repair are gone.
 
 ## Stage 1 results
 

@@ -47,5 +47,5 @@ Hand corrections go in `data/curated/overrides.csv` and always win. Kinds: `cred
 | `data/curated/ai/` | Raw answers of each AI pass, kept for audit |
 | `data/build/report.md` | Counts, compared with the last build, and near-duplicate names |
 
-Chart data: [HipsterVizNinja/random-data](https://github.com/HipsterVizNinja/random-data) and
-[mhollingshead/billboard-hot-100](https://github.com/mhollingshead/billboard-hot-100). Only derived facts are committed.
+Chart data: [davidnmora/hot100](https://github.com/davidnmora/hot100) at tag `v2026.12.19` (`HOT100_VERSION` in
+`pipeline/config.py`; bump it to pick up new weeks). Songs are keyed by its `song_id`. Only derived facts are committed.

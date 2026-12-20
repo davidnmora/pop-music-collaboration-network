@@ -1,8 +1,8 @@
 """One row per song and credit that peaked at or above Top N.
 
-A song is a title plus a credit. The sources spell some songs more than one way (case,
-punctuation, spacing around "Featuring" or "&"), so rows are grouped on title and credit with
-case, spacing and punctuation removed, and each group takes its most charted spelling.
+A song is identified by the song_id of the shared hot100 repo (title plus performer with case,
+spacing and punctuation removed). Billings of one song can be spelled several ways, so each song
+takes its most charted spelling, with the credit cleaned.
 Two billings of one song, such as an original and a remix with a guest, have different credits
 and stay separate.
 
@@ -40,32 +40,27 @@ def clean_credit(performer):
     return re.sub(r"\s+", " ", text).strip()
 
 
-def song_key(song, performer):
-    return f"{squash(song)}|{squash(performer)}"
-
-
 def catalog_path(n):
     return config.WORK / f"catalog_top{n}.csv"
 
 
 def build(n=None):
     n = n or config.top_n()
-    weeks = pd.read_csv(config.HOT100_PATH)
+    weeks = pd.read_csv(config.HOT100_PATH, keep_default_na=False)
     weeks = weeks.assign(performer=weeks["performer"].map(clean_credit))
-    weeks = weeks.assign(song_key=[song_key(s, p) for s, p in zip(weeks["song"], weeks["performer"])])
     spelling = (
-        weeks.groupby(["song_key", "song", "performer"]).size().rename("weeks").reset_index()
-        .sort_values(["song_key", "weeks", "song", "performer"], ascending=[True, False, True, True])
-        .drop_duplicates("song_key")
-        .set_index("song_key")
+        weeks.groupby(["song_id", "song", "performer"]).size().rename("weeks").reset_index()
+        .sort_values(["song_id", "weeks", "song", "performer"], ascending=[True, False, True, True])
+        .drop_duplicates("song_id")
+        .set_index("song_id")
     )
     in_top = weeks["chart_position"] <= n
-    per_song = weeks.groupby("song_key").agg(
+    per_song = weeks.groupby("song_id").agg(
         debut_date=("chart_date", "min"),
         peak=("chart_position", "min"),
         weeks_on_chart=("chart_date", "nunique"),
     )
-    top = weeks.loc[in_top].groupby("song_key").agg(
+    top = weeks.loc[in_top].groupby("song_id").agg(
         first_top_n_date=("chart_date", "min"),
         weeks_in_top_n=("chart_date", "nunique"),
     )
@@ -76,8 +71,8 @@ def build(n=None):
         .rename(columns={"song": "title", "performer": "credit"})
     )
     catalog = catalog[
-        ["song_key", "title", "credit", "debut_date", "first_top_n_date", "peak", "weeks_on_chart", "weeks_in_top_n"]
-    ].sort_values(["debut_date", "song_key"], ignore_index=True)
+        ["song_id", "title", "credit", "debut_date", "first_top_n_date", "peak", "weeks_on_chart", "weeks_in_top_n"]
+    ].sort_values(["debut_date", "song_id"], ignore_index=True)
     catalog.to_csv(catalog_path(n), index=False)
     print(f"catalog top {n}: {len(catalog)} songs, {catalog['credit'].nunique()} distinct credits")
     return catalog

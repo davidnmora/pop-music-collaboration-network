@@ -91,12 +91,12 @@ def build(n=None):
     billed_as = {(c, a): name for c, a, name in zip(rows["credit"], rows["artist_id"], rows["artist"])}
 
     songs, links = [], {}
-    for song in pd.read_csv(catalog_path(n), keep_default_na=False).sort_values(["debut_date", "song_key"]).itertuples(index=False):
+    for song in pd.read_csv(catalog_path(n), keep_default_na=False).sort_values(["debut_date", "song_id"]).itertuples(index=False):
         artists = by_credit.get(song.credit, [])
         if len(artists) < 2:
             continue
         songs.append({
-            "id": song.song_key,
+            "id": song.song_id,
             "title": song.title,
             "credit": song.credit,
             "debut": song.debut_date,
@@ -111,7 +111,7 @@ def build(n=None):
         groups = version_groups.get(song.credit, [[a for a, _ in artists]])
         pairs = {tuple(sorted(p)) for group in groups for p in combinations(group, 2) if p[0] != p[1]}
         for key in sorted(pairs):
-            links.setdefault(key, []).append(song.song_key)
+            links.setdefault(key, []).append(song.song_id)
 
     song_by_id = {s["id"]: s for s in songs}
     links, songs = drop_single_credit_islands(links, songs, song_by_id)
@@ -148,7 +148,7 @@ def build(n=None):
         "meta": {
             "topN": n,
             "chartWeeksThrough": pd.read_csv(config.HOT100_PATH, usecols=["chart_date"])["chart_date"].max(),
-            "sources": ["HipsterVizNinja/random-data Hot 100", "mhollingshead/billboard-hot-100"],
+            "sources": [f"davidnmora/hot100 {config.HOT100_VERSION}"],
         },
         "nodes": nodes,
         "links": link_list,

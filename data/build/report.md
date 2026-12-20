@@ -5,8 +5,8 @@ Chart weeks through 2026-12-19.
 | Measure | Value | Last build |
 |---|---|---|
 | chart weeks | 3,569 | 3,569 |
-| chart weeks from second source | 53 | 53 |
-| songs top n | 8,595 | 8,595 |
+| chart weeks from second source | 31 | 31 |
+| songs top n | 8,594 | 8,594 |
 | credits | 3,746 | 3,746 |
 | credits multi artist | 1,207 | 1,207 |
 | billed names | 3,371 | 3,371 |
