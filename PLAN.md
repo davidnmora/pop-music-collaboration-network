@@ -94,7 +94,7 @@ Python for data steps and Node for layout. Raw downloads and intermediate files 
 5. **Graph.** Make a link for every two artists on a credit, then drop artists with no link.
 6. **Layout.** Compute positions through time (see below).
 7. **Web data.** Write the files the site loads, plus a build report comparing counts with the last build.
-8. **Membership** (added in stage 4). For the artists that remain, look up which groups they belong to, with years, in Wikidata
+8. **Membership** (added in stage 3). For the artists that remain, look up which groups they belong to, with years, in Wikidata
    (`member of` and `has part`). AI fills gaps under the same review rules. Keep only links where both nodes are in the graph.
 9. **Gender** (added in stage 5). Label only the artists that remain. Use seed data first, then Wikidata, then AI for the rest.
    Record the source of each label. Until then every node is `unknown` and the gender filter is hidden.
@@ -168,6 +168,7 @@ The site is Svelte 5, TypeScript and Vite, built to static files.
 4. Small separate groups sit around the main cluster like outlying islands, so they don't drift off.
 5. The site interpolates between keyframes along a smooth curve.
 6. The single final layout stays available as a switch: every artist already in its final place, appearing there.
+7. Membership links pull gently, so members sit near their groups; they never count as collaborations.
 
 **Positions depend only on the end of the selected era.** Moving the start changes what is visible but moves nothing, and the
 same date always looks the same.
@@ -214,12 +215,12 @@ Each stage fits in one fresh session and ends with a commit, a push and an updat
 |---|---|---|
 | **1. Correct graph** | Repo scaffold, chart downloads, seed snapshots, catalog for any N, credit splits and roles, aliases, links, dropping unconnected artists, AI queue and its review, build report | Every credit resolves; every multi-artist credit is checked by two independent passes; the 100 most connected artists are checked by hand; a rebuild gives identical files with no AI calls; short list of doubtful credits sent to David |
 | **2. Working prototype** | One static layout of the whole graph, canvas renderer with pan, zoom and hover, era selector, play, search | David can open it locally, pick an era, press play and find artists. Nodes may still jump during play |
-| **3. Smooth motion** | Yearly keyframe layouts, movement check, interpolation, nodes and links that bloom in | Movement targets met; David likes the motion |
-| **4. Membership** | Membership links from Wikidata and AI review, drawn as dotted links with an on/off switch | The 50 most connected groups are checked by hand |
+| **3. Membership** | Membership links from Wikidata and AI review, drawn as dotted links with an on/off switch; a gentle pull in the static layout so members sit near their groups | The 50 most connected groups are checked by hand |
+| **4. Smooth motion** | Yearly keyframe layouts (membership links as a gentle pull), movement check, interpolation, nodes and links that bloom in; the fixed layout kept as a switch | Movement targets met; David likes the motion |
 | **5. Gender** | Gender labels with sources, colour by gender, gender filter | Every node has a gender or `unknown`, with a source where required |
 | **6. Polish and release** | Look as described above, labels, detail panel, shareable URL, opening sequence, phone layout, keyboard and screen reader support, about page, GitHub Pages | Live site checked on desktop and phone; README explains a rebuild |
 
-Stages run in order. David's review is needed after 1 (doubtful credits), 2 (prototype) and 3 (motion).
+Stages run in order. David's review is needed after 1 (doubtful credits), 2 (prototype) and 4 (motion).
 
 To start one: *"Read PROGRESS.md and PLAN.md, then do stage N."*
 

@@ -3,15 +3,15 @@
 The source of truth for what is done and what is next. To continue in a fresh session, read this
 file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit at the end of each stage.
 
-**Now:** stage 2 done and reviewed by David. Next: stage 3.
+**Now:** stage 2 done and reviewed by David. Next: stage 3 (membership).
 
 | Stage | State | Result |
 |---|---|---|
 | 0. Plan and repo | done | PLAN.md signed off 2026-12-20 |
 | 1. Correct graph | done 2026-12-20 | Top 20: 1,096 artists, 1,645 links, 1,311 collaborative songs. See `data/build/report.md` |
 | 2. Working prototype | done 2026-12-20 | `make dev`: static layout, canvas renderer, era selector, play, search |
-| 3. Smooth motion | not started | |
-| 4. Membership | not started | |
+| 3. Membership | not started | |
+| 4. Smooth motion | not started | |
 | 5. Gender | not started | |
 | 6. Polish and release | not started | |
 
@@ -35,10 +35,14 @@ file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit
 - 2026-12-20: chart data from the shared `davidnmora/hot100` repo, pinned at `v2026.12.19`; songs keyed by its `song_id`
   (replaces `song_key`). Ties are kept as published. The old two-source download and repair are gone.
 
-- 2026-12-20: David approved the stage 2 prototype. Stage 3 must keep the single precomputed layout (every artist
+- 2026-12-20: David approved the stage 2 prototype. Stage 4 (smooth motion) must keep the single precomputed layout (every artist
   in its final place from the start) as an option alongside the yearly keyframes, e.g. a "Fixed / Moving" switch.
 - 2026-12-20: islands are dropped only when they come from one billing of a person with their own band (181 artists);
   other one-credit islands such as one-off duets (126 islands, 267 artists) stay.
+
+- 2026-12-20: membership moved before smooth motion (now stage 3; motion is stage 4), so layouts can use membership
+  links as a gentle pull and stage 4 is built once. Prompted by Nick Jonas, Joe Jonas and Jonas Brothers being three
+  unlinked nodes. One-billing islands stay for now; pruning them is a possible later step.
 
 ## Stage 1 results
 
@@ -84,11 +88,11 @@ file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit
 ## Notes for the next session
 
 - Stage 2 reads `web/public/data/graph.json`: `nodes` (id, name, billedNames, type, gender, firstCollab, lastCollab, collaborators,
-  collabSongs), `links` (source, target, songs), `membership` (empty until stage 4), `songs` (id, title, credit, debut,
+  collabSongs), `links` (source, target, songs), `membership` (empty until stage 3), `songs` (id, title, credit, debut,
   firstTopN, peak, weeks, weeksTopN, artists with id, role and the name billed on that song). Type comes from the seed table where known; gender is `unknown`.
 - If a later chart download adds new names, the alias step checks them only by rule unless the alias passes are rerun
   (`data/work/queue/aliases.jsonl` holds the full list).
 - Python is the system 3.9 in `.venv`. Node 20 in `web/` (TypeScript pinned to 5 for svelte-check).
-- Stage 3 adds yearly keyframes (PLAN calls them `layout.bin`) and keeps `layout.json` as the fixed option. Keep the renderer's
+- Stage 4 adds yearly keyframes (PLAN calls them `layout.bin`) and keeps `layout.json` as the fixed option. Keep the renderer's
   `FrameState` interface; positions are read from `node.x/y` today, so interpolation can set those per frame.
 - Hold `GNode` objects in `$state.raw`, not `$state`: deep proxies break `Set`/`Map` lookups by node.
