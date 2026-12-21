@@ -9,9 +9,15 @@
     ontoggle: (node: GNode) => void;
     onhover: (node: GNode | null) => void;
     onclose: () => void;
+    /** Artist ids with a face cut-out, shown after the name. */
+    faces: Set<string> | null;
   }
 
-  let { stats, selected, metric = $bindable(), ontoggle, onhover, onclose }: Props = $props();
+  let { stats, selected, metric = $bindable(), ontoggle, onhover, onclose, faces }: Props = $props();
+  // The plain measures on the first row; the graph-theory ones below, under their proper names.
+  const BASIC = METRICS.filter((m) => m.key === 'collaborators' || m.key === 'songs');
+  const ADVANCED = METRICS.filter((m) => m.key === 'bridge' || m.key === 'reach');
+  const FULL: Partial<Record<Metric, string>> = { bridge: 'Betweenness centrality', reach: 'Closeness centrality' };
 
   const TOP = 25;
   const info = $derived(METRICS.find((m) => m.key === metric) ?? METRICS[0]);
@@ -51,9 +57,16 @@
       onblur={() => onhover(null)}
     >
       <span class="rank">{r.rank}</span>
-      <span class="name">{r.node.name}</span>
+      <span class="name"
+        ><span class="nm">{r.node.name}</span>{#if faces?.has(r.node.id)}<span class="head" aria-hidden="true"
+            ><img src="faces/{r.node.id}.webp" alt="" /></span
+          >{/if}</span
+      >
       <span class="value">{r.value}</span>
-      <span class="track"><span class="bar" style="width:{(r.share * 100).toFixed(1)}%"></span></span>
+      <span class="track"><span
+          class="bar"
+          style="width:{(r.share * 100).toFixed(1)}%;--mix:{Math.round(r.share * 100)}%"
+        ></span></span>
     </button>
   </li>
 {/snippet}
@@ -61,10 +74,18 @@
 <aside class="rankings" aria-label="Rankings">
   <button class="close" aria-label="Close rankings" onclick={onclose}>×</button>
   <h2>Rankings in this era</h2>
-  <div class="metrics" role="group" aria-label="Metric">
-    {#each METRICS as m (m.key)}
-      <button aria-pressed={metric === m.key} onclick={() => (metric = m.key)} title="{m.blurb}. {m.term}.">{m.label}</button>
-    {/each}
+  <div class="metrics" role="group" aria-label="Rank by">
+    <span class="by">Rank by:</span>
+    <div class="row-btns">
+      {#each BASIC as m (m.key)}
+        <button aria-pressed={metric === m.key} onclick={() => (metric = m.key)} title="{m.blurb}. {m.term}.">{m.label}</button>
+      {/each}
+    </div>
+    <div class="row-btns">
+      {#each ADVANCED as m (m.key)}
+        <button aria-pressed={metric === m.key} onclick={() => (metric = m.key)} title="{m.blurb}. {m.term}.">{FULL[m.key]}</button>
+      {/each}
+    </div>
   </div>
   <p class="blurb">{info.blurb}. <span class="term">{info.term}.</span></p>
   {#if stats}
@@ -120,8 +141,16 @@
   }
   .metrics {
     display: flex;
-    flex-wrap: wrap;
-    gap: 2px;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .by {
+    color: var(--dim);
+    font-size: 12px;
+  }
+  .row-btns {
+    display: flex;
+    gap: 3px;
   }
   .metrics button {
     flex: 1 1 auto;
@@ -165,16 +194,38 @@
     text-align: right;
   }
   .name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .nm {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .head {
+    position: relative;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+  .head img {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    left: -9px;
+    top: -6.5px;
+    filter: grayscale(1) contrast(1.1);
   }
   .value {
     color: var(--dim);
   }
   .track {
     grid-column: 2 / 4;
-    height: 2px;
+    height: 3px;
     margin-top: 3px;
     background: rgba(255, 255, 255, 0.05);
     border-radius: 1px;
@@ -182,7 +233,8 @@
   .bar {
     display: block;
     height: 100%;
-    background: rgba(200, 210, 255, 0.4);
+    /* Gold for the leaders, fading to grey as the bar shortens. */
+    background: color-mix(in srgb, #f3c46b var(--mix), rgba(200, 210, 255, 0.4));
     border-radius: 1px;
   }
   .row.sel .name,

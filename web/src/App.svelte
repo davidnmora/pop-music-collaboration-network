@@ -879,6 +879,7 @@
         ontoggle={toggleArtist}
         onhover={hoverFromRankings}
         onclose={() => (showRankings = false)}
+        faces={faceIds}
       />
     {/if}
     {#if betweenLinks.length}
