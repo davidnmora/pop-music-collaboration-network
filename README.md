@@ -3,11 +3,11 @@
 Who has shared a credit on a Billboard hit, from 1958 to today, drawn as a constellation that
 grows over time. Artists are nodes and collaborations are links.
 
-**Status:** the graph pipeline (stage 1), a working prototype of the site (stage 2) and group membership (stage 3) are built. The design is in
-[PLAN.md](PLAN.md); current state is in [PROGRESS.md](PROGRESS.md).
+**Status:** the graph, group membership and a working site with smooth motion through time are built; polish and
+release are next. Decisions and remaining work are in [PLAN.md](PLAN.md); current state is in [PROGRESS.md](PROGRESS.md).
 
 - `pipeline/`: a repeatable pipeline from Hot 100 chart data to a collaboration graph, for any Top N.
-- `web/`: the interactive visualization (from stage 2). `web/public/data/graph.json` is the graph it loads.
+- `web/`: the interactive site, and the layout scripts in `web/scripts/`.
 
 ## Related repos
 
@@ -18,7 +18,7 @@ grows over time. Artists are nodes and collaborations are links.
 
 ## Run the app locally
 
-The graph and its layout (`web/public/data/graph.json`, `layout.json`) are committed, so the site runs without
+The graph and its layouts (`web/public/data/graph.json`, `layout.json`, `layout.bin`) are committed, so the site runs without
 Python or a rebuild. Needs Node 20 or later.
 
 ```
@@ -34,7 +34,8 @@ To try a production build: `npm run build` writes static files to `web/dist`, an
 (http://localhost:4173). After `make graph` changes the data, reload the page to see it.
 
 In the app: press space or ▶ to play, drag the timeline handles to pick an era, search for artists, click stars to
-select them, and use **Members** to show or hide group membership.
+select them, use **Members** to show or hide group membership, and **Moving / Fixed** to let artists move through
+the years or keep each in its final place.
 
 ## Rebuild the graph
 
@@ -42,20 +43,22 @@ Needs Python 3.9 or later and Node 20 or later.
 
 ```
 make setup            # once: virtual environment and packages
-make graph TOP_N=20   # download charts, rebuild, write graph.json, layout.json and the build report
+make graph TOP_N=20   # download charts, rebuild, write graph.json, the layouts and the build report
 make dev              # open the site locally (http://localhost:5173)
 make site             # build the static site to web/dist
 ```
 
 `make graph` makes no AI calls. It reads the committed tables in `data/curated/` and writes
-`web/public/data/graph.json` and `data/build/report.md`. `make check-rebuild` confirms two rebuilds are identical.
+`web/public/data/graph.json`, the layouts and `data/build/report.md`. `make check-rebuild` confirms two rebuilds are
+identical; `make check-motion` shows how far artists move each year.
 
 If new chart weeks bring credits or names the curated tables don't cover, the build stops and says what to do:
 
 1. Credits to split are written to `data/work/queue/credits.jsonl`. Two independent agents answer them using
    `pipeline/prompts/split_credits.md` (`python -m pipeline.batches split|join` cuts and joins batches);
    `make review-credits` accepts agreements and writes disagreements to a disputes file, which an agent settles
-   with `pipeline/prompts/adjudicate_credits.md`. Doubtful ones go to `data/curated/doubtful_credits.csv`.
+   with `pipeline/prompts/adjudicate_credits.md`. Doubtful answers are listed in `data/curated/doubtful_*.csv` for a
+   person to settle with an override; the file exists only while something is open.
 2. Billed names without an artist id go to `data/work/queue/aliases.jsonl`, answered the same way with
    `pipeline/prompts/aliases.md`, then `make review-aliases`.
 
@@ -76,7 +79,8 @@ Hand corrections go in `data/curated/overrides.csv` and always win. Kinds: `cred
 | `data/curated/credits.csv` | Every multi-artist credit: artist, position, role, source |
 | `data/curated/aliases.csv` | Every billed name and its artist id |
 | `data/curated/membership.csv` | Member, group, years, source (Wikidata and/or AI), source link |
-| `data/curated/artists.csv` | Artist id, display name, type; gender comes in stage 5 |
+| `data/curated/artists.csv` | Artist id, display name, type; gender is `unknown` for now (a TODO in PLAN.md) |
+| `data/curated/overrides.csv` | Hand corrections, each with a reason |
 | `data/curated/ai/` | Raw answers of each AI pass, kept for audit |
 | `data/build/report.md` | Counts, compared with the last build, and near-duplicate names |
 

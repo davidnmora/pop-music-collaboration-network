@@ -21,7 +21,7 @@ ARTISTS_PATH = config.CURATED / "artists.csv"
 
 
 def load_artist_table(ids):
-    """artists.csv rows for these ids; unknown type and gender until stage 5."""
+    """artists.csv rows for these ids; unknown type and gender where missing."""
     if ARTISTS_PATH.exists():
         table = pd.read_csv(ARTISTS_PATH, keep_default_na=False).set_index("artist_id")
     else:

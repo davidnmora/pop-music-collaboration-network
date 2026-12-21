@@ -1,8 +1,8 @@
 // Layouts of the graph, all deterministic (d3-force seeds its own random source).
 //
-// 1. Fixed (stage 2): one layout of the whole graph, public/data/layout.json { width, height, positions }.
-//    Membership links (stage 3) pull gently, so members sit near their groups without counting as collaborations.
-// 2. Moving (stage 4): one keyframe per year boundary. Keyframe k holds positions for an era ending at years[k]:
+// 1. Fixed: one layout of the whole graph, public/data/layout.json { width, height, positions }.
+//    Membership links pull gently, so members sit near their groups without counting as collaborations.
+// 2. Moving: one keyframe per year boundary. Keyframe k holds positions for an era ending at years[k]:
 //    every artist with a collaboration dated before it. Each starts from the previous keyframe, is pulled gently
 //    toward the fixed layout and pays a penalty for moving. Written to public/data/layout.bin as Int16 pairs
 //    (x, y times `scale`), keyframe-major, nodes in `order`; the index lives in layout.json under `keyframes`.

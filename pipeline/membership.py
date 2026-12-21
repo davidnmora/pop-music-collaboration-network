@@ -1,4 +1,4 @@
-"""Group membership links (stage 3): which artists in the graph are or were members of which groups in it.
+"""Group membership links: which artists in the graph are or were members of which groups in it.
 
 A membership link joins two artists already in the graph and never adds one. It is drawn apart from collaborations
 and does not count toward an artist's collaborators.
@@ -355,7 +355,10 @@ def review():
     # A hand override settles a doubtful link, so only unsettled ones stay on the list.
     settled = {tuple(k.split(">")) for k in load_overrides("member")}
     doubtful = [d for d in doubtful if (d["member"], d["group"]) not in settled]
-    pd.DataFrame(doubtful, columns=["member", "group", "kept", "question"]).to_csv(DOUBTFUL_PATH, index=False)
+    if doubtful:
+        pd.DataFrame(doubtful, columns=["member", "group", "kept", "question"]).to_csv(DOUBTFUL_PATH, index=False)
+    else:
+        DOUBTFUL_PATH.unlink(missing_ok=True)
     in_wd = sum(1 for r in rows if r[4].startswith("wikidata"))
     print(f"membership: {len(rows)} links ({in_wd} also in Wikidata, {len(wd_rows) - in_wd} Wikidata claims rejected); "
           f"{len(doubtful)} doubtful")

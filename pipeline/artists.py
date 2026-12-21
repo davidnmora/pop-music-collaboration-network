@@ -96,7 +96,7 @@ def build(n=None):
 
 
 def write_artist_table(rows):
-    """artists.csv: one row per artist id. Rows already there are kept as they are (stage 5 adds gender);
+    """artists.csv: one row per artist id. Rows already there are kept as they are (gender, a TODO, would be added here);
     new ids get a type from the seed table when any of their billed names is in it, and gender `unknown`."""
     aliases = pd.read_csv(ALIASES_PATH, keep_default_na=False)
     display = dict(zip(aliases["artist_id"], aliases["display_name"]))
