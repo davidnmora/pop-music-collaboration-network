@@ -34,16 +34,6 @@ def squash(value):
     return re.sub(r"[^a-z0-9]+", "", str(value).lower())
 
 
-def load_overrides(kind):
-    import pandas as pd
-    path = INPUT / "overrides.csv"
-    if not path.exists():
-        return {}
-    df = pd.read_csv(path, dtype=str, keep_default_na=False)
-    df = df.loc[df["kind"] == kind]
-    return dict(zip(df["key"], df["value"]))
-
-
 def load_membership(node_ids):
     """Accepted membership links between artists in the graph. Stops if the graph has artists the membership
     check never saw."""

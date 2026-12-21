@@ -17,10 +17,9 @@ release are next. Decisions and remaining work are in [PLAN.md](PLAN.md); curren
 | [foundational-billboard-hits-data](https://github.com/davidnmora/foundational-billboard-hits-data) (private) | Builds every dataset: weekly chart, lyrics, love-song labels, artists (images planned). Writes each consumer's input files. |
 | [pop-love-songs](https://github.com/the-pudding/pop-love-songs) | Consumer. The live Pudding piece, "Is the Love Song Dying?"; its data file comes from `make piece`. |
 | [lyric-viz](https://github.com/davidnmora/lyric-viz) | Consumer. 2023 prototype: one point per lyric line of Top 10 hits (not maintained). |
-| [hot100](https://github.com/davidnmora/hot100) | Archived. Old home of the weekly chart; now `charts/` in the data repo. Kept for the Pudding piece's links. |
-| [pop-lyrics](https://github.com/davidnmora/pop-lyrics) | Archived (private). Old home of the lyrics; now `lyrics/`. |
-| [love-song-labels](https://github.com/davidnmora/love-song-labels) | Archived (private). Old home of the labels; now `labels/`. |
-| [billboard-lyric-exploration](https://github.com/davidnmora/billboard-lyric-exploration) | Archived (private). The first release's pipeline (2023-24). |
+
+Archived origin (GitHub only): `hot100` (now `charts/` in the data repo), `pop-lyrics` (`lyrics/`), `love-song-labels`
+(`labels/`) and `billboard-lyric-exploration` (the first release's pipeline, 2023-24).
 
 ## Run the app locally
 
@@ -66,5 +65,5 @@ answers live there too.
 
 | Path | What |
 |---|---|
-| `data/input/` | Received from the private data repo: `catalog_top{N}.csv` (songs), `credits_top{N}.csv` and `credit_artists_top{N}.csv` (who is on each song), `aliases.csv`, `artists.csv`, `membership.csv` and `membership_scope.csv`, `overrides.csv` (display names, alternate-version groups), `chart_weeks.csv`, `meta.json` |
+| `data/input/` | Received from the private data repo: `catalog_top{N}.csv` (songs), `credits_top{N}.csv` and `credit_artists_top{N}.csv` (who is on each song; its `version` column is 0 for a single version, 1, 2, ... for each alternate version of an "X Featuring A Or B" credit), `aliases.csv` (`display_name` already has the display overrides applied, e.g. ye → Kanye West), `artists.csv`, `membership.csv` and `membership_scope.csv`, `chart_weeks.csv`, `meta.json` |
 | `data/build/report.md` | Counts, compared with the last build, and near-duplicate names |

@@ -13,7 +13,7 @@ from itertools import combinations
 import pandas as pd
 
 from pipeline import config
-from pipeline.config import catalog_path, credit_artists_path, load_membership, load_overrides
+from pipeline.config import catalog_path, credit_artists_path, load_membership
 
 ARTISTS_PATH = config.INPUT / "artists.csv"
 
@@ -75,17 +75,16 @@ def build(n=None):
     rows = pd.read_csv(credit_artists_path(n), keep_default_na=False)
     aliases = pd.read_csv(config.INPUT / "aliases.csv", keep_default_na=False)
     display = dict(zip(aliases["artist_id"], aliases["display_name"]))
-    display.update(load_overrides("display"))
-    name_to_id = dict(zip(aliases["name"], aliases["artist_id"]))
-    # Credits that list alternate versions ("X Featuring A Or B"): link only acts on the same version.
-    version_groups = {
-        credit: [[name_to_id[name] for name in group.split(";")] for group in value.split("|")]
-        for credit, value in load_overrides("groups").items()
-    }
     catalog = pd.read_csv(catalog_path(n), keep_default_na=False).set_index("credit")
 
+    # Credits that list alternate versions ("X Featuring A Or B") have version 1, 2, ... per artist row (0 = a single
+    # version): link only artists on the same version. Artists on no version of such a credit get no links.
+    rows = rows.sort_values(["credit", "position", "version"])
+    versions = {}
+    for credit, artist_id, version in zip(rows["credit"], rows["artist_id"], rows["version"]):
+        versions.setdefault(credit, {}).setdefault(version, []).append(artist_id)
     # One artist once per credit, in billing order, keeping the first role.
-    rows = rows.sort_values(["credit", "position"]).drop_duplicates(["credit", "artist_id"])
+    rows = rows.drop_duplicates(["credit", "artist_id"])
     by_credit = {credit: list(zip(g["artist_id"], g["role"])) for credit, g in rows.groupby("credit", sort=True)}
     # The name each artist was billed under on each credit, shown with the song for context.
     billed_as = {(c, a): name for c, a, name in zip(rows["credit"], rows["artist_id"], rows["artist"])}
@@ -106,9 +105,10 @@ def build(n=None):
             "weeksTopN": int(song.weeks_in_top_n),
             "artists": [{"id": a, "role": r, "billed": billed_as[(song.credit, a)]} for a, r in artists],
         })
-        if " Or " in song.credit and song.credit not in version_groups:
-            sys.exit(f"credit lists alternate versions but has no `groups` override: {song.credit!r}")
-        groups = version_groups.get(song.credit, [[a for a, _ in artists]])
+        by_version = versions[song.credit]
+        if " Or " in song.credit and set(by_version) <= {0}:
+            sys.exit(f"credit lists alternate versions but has no versions in credit_artists: {song.credit!r}")
+        groups = [ids for version, ids in sorted(by_version.items()) if version] or [by_version[0]]
         pairs = {tuple(sorted(p)) for group in groups for p in combinations(group, 2) if p[0] != p[1]}
         for key in sorted(pairs):
             links.setdefault(key, []).append(song.song_id)

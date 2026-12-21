@@ -20,7 +20,7 @@ Signed off by David on 2026-12-20.
 6. **One artist under two names is merged** (P. Diddy / Puff Daddy, Senator Bobby / Bill Minkin); each song keeps
    the name it was billed under.
 7. **Hand overrides always win**, and a rebuild with the same inputs makes no AI calls and gives identical files.
-   (Overrides now live in the private data repo; this repo receives the result in `data/input/`.)
+   (Overrides, including display names and alternate-version groups, now live in the private data repo; this repo receives the result in `data/input/` and reads no overrides file.)
 8. **Positions are computed in advance**, never simulated in the browser: yearly keyframes plus a fixed final layout,
    so the same date always looks the same.
 9. **The site is published on GitHub Pages.**
@@ -32,7 +32,7 @@ Signed off by David on 2026-12-20.
 - **Opening:** the sky starts nearly empty in 1958 and plays forward by itself, then hands over control.
 - **Look:** faint shimmer at rest (none when the visitor asks for less motion); expressive serif for the title and year.
 - **Phone layout, keyboard and screen-reader support.**
-- **About page:** sources (the [hot100](https://github.com/davidnmora/hot100) repo), method, and how to send a correction.
+- **About page:** sources (the weekly chart in the data repo's `charts/`, built from public Billboard data), method, and how to send a correction.
 - **GitHub Pages:** publish `web/dist`; the README explains a rebuild.
 
 Done when the live site is checked on desktop and phone.

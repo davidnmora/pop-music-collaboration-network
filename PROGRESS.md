@@ -22,7 +22,7 @@ These refine the decisions in PLAN.md and are already applied in the data.
   first part is not a person ("Hootie & The Blowfish"). Unnamed backing units ("His Orchestra") are dropped.
 - A component whose links all come from one billing of a person with their own band is dropped (91 groups). One-off
   duets between independent acts ("Brandy & Monica") stay.
-- Credits listing alternate versions ("X Featuring A Or B") link only acts on the same version (`groups` overrides).
+- Credits listing alternate versions ("X Featuring A Or B") link only acts on the same version (the `version` column of `credit_artists_top{N}.csv`, set in the private repo).
 - Roles set per credit where they differ: Timbaland is producer/DJ on "Apologize" and a performer elsewhere; Moby
   and Justice are performers.
 - Membership of a charity ensemble counts for those who sang on the record (Artists For Puerto Rico); a guest billed
@@ -44,3 +44,10 @@ These refine the decisions in PLAN.md and are already applied in the data.
   computed on the fly (`controlPoint`, the hover quadtree). Hold `GNode` objects in `$state.raw`, not `$state`.
   The renderer draws one `FrameState`, so it can be swapped later.
 - If new chart weeks add names, the alias step in the private repo checks them only by rule unless the alias passes are rerun.
+
+## 2026-12-20: inputs simplified
+
+- `data/input/overrides.csv` is gone: alternate-version groups arrive as the `version` column of `credit_artists_top{N}.csv`
+  and display names (ye -> Kanye West) are already in `aliases.csv`. `load_overrides` removed.
+- Source label in `meta.json` / graph.json is now `davidnmora/foundational-billboard-hits-data charts/ (through <date>)`.
+  Nothing else in graph.json or layout.json changed (checked with the meta source normalized).
