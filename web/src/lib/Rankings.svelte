@@ -17,6 +17,12 @@
   // The plain measures on the first row; the graph-theory ones below, under their proper names.
   const BASIC = METRICS.filter((m) => m.key === 'collaborators' || m.key === 'songs');
   const ADVANCED = METRICS.filter((m) => m.key === 'bridge' || m.key === 'reach');
+  const COL: Record<Metric, string> = {
+    collaborators: 'Collaborators',
+    songs: 'Shared songs',
+    bridge: 'Betweenness',
+    reach: 'Closeness',
+  };
   const FULL: Partial<Record<Metric, string>> = { bridge: 'Betweenness centrality', reach: 'Closeness centrality' };
 
   const TOP = 25;
@@ -89,6 +95,9 @@
   </div>
   <p class="blurb">{info.blurb}. <span class="term">{info.term}.</span></p>
   {#if stats}
+    <div class="cols" aria-hidden="true">
+      <span>#</span><span>Artist</span><span>{COL[info.key]}</span>
+    </div>
     <ol>
       {#each rows.top as r (r.node.id)}
         {@render item(r)}
@@ -167,6 +176,21 @@
   .term {
     opacity: 0.7;
     font-style: italic;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 2em 1fr auto;
+    column-gap: 6px;
+    padding: 0 4px 3px;
+    margin-bottom: 2px;
+    border-bottom: 1px solid var(--line);
+    color: var(--dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .cols span:first-child {
+    text-align: right;
   }
   ol {
     margin: 0;
