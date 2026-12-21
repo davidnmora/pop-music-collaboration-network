@@ -1,0 +1,205 @@
+<script lang="ts">
+  import type { GNode } from './data';
+  import { METRICS, type EraStats, type Metric } from './stats';
+
+  interface Props {
+    stats: EraStats | null;
+    selected: GNode[];
+    metric: Metric;
+    ontoggle: (node: GNode) => void;
+    onhover: (node: GNode | null) => void;
+    onclose: () => void;
+  }
+
+  let { stats, selected, metric = $bindable(), ontoggle, onhover, onclose }: Props = $props();
+
+  const TOP = 25;
+  const info = $derived(METRICS.find((m) => m.key === metric) ?? METRICS[0]);
+  const chosen = $derived(new Set(selected));
+
+  const rows = $derived.by(() => {
+    if (!stats) return { top: [], extra: [] };
+    const s = stats;
+    const list = s.top[info.key];
+    const max = list.length ? s.byNode.get(list[0])![info.key] : 0;
+    const row = (node: GNode) => {
+      const st = s.byNode.get(node)!;
+      const value = st[info.key];
+      return { node, rank: st.rank[info.key], value: info.format(value), share: max > 0 ? value / max : 0 };
+    };
+    const top = list.slice(0, TOP).map(row);
+    const inTop = new Set(list.slice(0, TOP));
+    const extra = selected
+      .filter((n) => !inTop.has(n) && s.byNode.has(n))
+      .map(row)
+      .sort((a, b) => a.rank - b.rank);
+    return { top, extra };
+  });
+
+  const fmt = (v: number) => v.toLocaleString('en-US');
+</script>
+
+{#snippet item(r: { node: GNode; rank: number; value: string; share: number })}
+  <li>
+    <button
+      class={['row', { sel: chosen.has(r.node) }]}
+      aria-pressed={chosen.has(r.node)}
+      onclick={() => ontoggle(r.node)}
+      onpointerenter={() => onhover(r.node)}
+      onpointerleave={() => onhover(null)}
+      onfocus={() => onhover(r.node)}
+      onblur={() => onhover(null)}
+    >
+      <span class="rank">{r.rank}</span>
+      <span class="name">{r.node.name}</span>
+      <span class="value">{r.value}</span>
+      <span class="track"><span class="bar" style="width:{(r.share * 100).toFixed(1)}%"></span></span>
+    </button>
+  </li>
+{/snippet}
+
+<aside class="rankings" aria-label="Rankings">
+  <button class="close" aria-label="Close rankings" onclick={onclose}>×</button>
+  <h2>Rankings in this era</h2>
+  <div class="metrics" role="group" aria-label="Metric">
+    {#each METRICS as m (m.key)}
+      <button aria-pressed={metric === m.key} onclick={() => (metric = m.key)}>{m.label}</button>
+    {/each}
+  </div>
+  <p class="blurb">{info.blurb}</p>
+  {#if stats}
+    <ol>
+      {#each rows.top as r (r.node.id)}
+        {@render item(r)}
+      {/each}
+    </ol>
+    {#if rows.extra.length}
+      <hr />
+      <ol>
+        {#each rows.extra as r (r.node.id)}
+          {@render item(r)}
+        {/each}
+      </ol>
+    {/if}
+    <p class="summary">
+      {fmt(stats.n)} artists in {fmt(stats.clusters)} cluster{stats.clusters === 1 ? '' : 's'}; the largest holds
+      {fmt(stats.largest)} ({stats.n ? Math.round((stats.largest / stats.n) * 100) : 0}%)
+    </p>
+  {:else}
+    <p class="blurb">Computing…</p>
+  {/if}
+</aside>
+
+<style>
+  .rankings {
+    position: relative;
+    min-height: 0;
+    overflow: auto;
+    padding: 10px 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 13px;
+    pointer-events: auto;
+  }
+  h2 {
+    margin: 0 24px 6px 0;
+    font-size: 13px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    border: none;
+    background: none;
+    font-size: 18px;
+    line-height: 1;
+    padding: 2px 6px;
+  }
+  .metrics {
+    display: flex;
+    gap: 2px;
+  }
+  .metrics button {
+    flex: 1 1 auto;
+    padding: 3px 5px;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  .blurb {
+    margin: 6px 0 8px;
+    color: var(--dim);
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 2em 1fr auto;
+    column-gap: 6px;
+    align-items: baseline;
+    width: 100%;
+    padding: 3px 4px 4px;
+    border: none;
+    border-radius: 4px;
+    background: none;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+  .row:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .rank {
+    color: var(--dim);
+    text-align: right;
+  }
+  .name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .value {
+    color: var(--dim);
+  }
+  .track {
+    grid-column: 2 / 4;
+    height: 2px;
+    margin-top: 3px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 1px;
+  }
+  .bar {
+    display: block;
+    height: 100%;
+    background: rgba(200, 210, 255, 0.4);
+    border-radius: 1px;
+  }
+  .row.sel .name,
+  .row.sel .value,
+  .row.sel .rank {
+    color: #ffe2a8;
+  }
+  .row.sel .bar {
+    background: #ffe2a8;
+  }
+  hr {
+    margin: 6px 0;
+    border: none;
+    border-top: 1px dashed var(--line);
+  }
+  .summary {
+    margin: 8px 0 0;
+    color: var(--dim);
+    font-size: 12px;
+  }
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+</style>

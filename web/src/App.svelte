@@ -19,6 +19,8 @@
   import { Renderer, distToLink, nodeRadius, type Box, type Transform } from './lib/renderer';
   import Timeline from './lib/Timeline.svelte';
   import Search from './lib/Search.svelte';
+  import Rankings from './lib/Rankings.svelte';
+  import { METRICS, eraStats, type EraStats, type Metric } from './lib/stats';
 
   let graph = $state.raw<Graph | null>(null);
   let start = $state(1958);
@@ -32,6 +34,10 @@
   let selected = $state.raw<GNode[]>([]);
   let hoverNode = $state.raw<GNode | null>(null);
   let hoverLink = $state.raw<GLink | null>(null);
+  /** The hover came from the rankings list, not the canvas: light the star but show no tooltip. */
+  let hoverFromList = $state(false);
+  let showRankings = $state(false);
+  let rankMetric = $state<Metric>('collaborators');
   let pointer = $state({ x: 0, y: 0 });
   let ticker = $state<{ song: Song; key: number }[]>([]);
 
@@ -52,6 +58,32 @@
 
   const view = $derived<EraView | null>(graph ? eraView(graph, start, end) : null);
   const hist = $derived(graph ? histogram(graph) : []);
+
+  // Network statistics: ~30 ms for the whole era, so computed only when shown, and throttled while playing.
+  // They may lag the view during play: a node can be missing from stats.byNode.
+  let stats = $state.raw<EraStats | null>(null);
+  let statsView: EraView | null = null;
+  let statsAt = 0;
+  const STATS_MS = 350;
+  const needStats = $derived(showRankings || !!hoverNode || selected.length === 1);
+  function computeStats(v: EraView) {
+    stats = eraStats(v);
+    statsView = v;
+    statsAt = performance.now();
+  }
+  $effect(() => {
+    const v = view;
+    if (!v || !needStats || v === statsView) return;
+    const wait = playing ? STATS_MS - (performance.now() - statsAt) : 0;
+    if (wait <= 0) {
+      computeStats(v);
+      return;
+    }
+    // Trailing run: a newer view cancels this one, and stopping play recomputes at once.
+    const t = setTimeout(() => computeStats(v), wait);
+    return () => clearTimeout(t);
+  });
+  const nodeStats = (n: GNode | null | undefined) => (n ? stats?.byNode.get(n) : undefined);
 
   // Membership tethers between artists present in the era.
   const members = $derived<GMember[]>(
@@ -142,7 +174,7 @@
         hoverNode,
         hoverLink,
         members,
-        avoid: [headerEl, yearEl, ...document.querySelectorAll('main > aside')].filter(Boolean).map((el) => {
+        avoid: [headerEl, yearEl, ...document.querySelectorAll('main > aside, main > .left > aside')].filter(Boolean).map((el) => {
           const r = el!.getBoundingClientRect();
           return [r.left - 6, r.top - 6, r.right + 6, r.bottom + 6] as Box;
         }),
@@ -220,7 +252,12 @@
     if (q.get('mode') === 'drift') mode = 'drift';
     const sp = Number(q.get('speed'));
     if (SPEEDS.includes(sp)) speed = sp;
-    return [...q.keys()].some((k) => ['from', 'to', 'a', 'layout', 'members', 'mode', 'speed'].includes(k));
+    const rk = METRICS.find((m) => m.key === q.get('rank'));
+    if (rk) {
+      showRankings = true;
+      rankMetric = rk.key;
+    }
+    return [...q.keys()].some((k) => ['from', 'to', 'a', 'layout', 'members', 'mode', 'speed', 'rank'].includes(k));
   }
 
   let urlTimer: ReturnType<typeof setTimeout>;
@@ -235,6 +272,7 @@
     if (!showMembers) q.set('members', '0');
     if (mode === 'drift') q.set('mode', 'drift');
     if (speed !== 1) q.set('speed', String(speed));
+    if (showRankings) q.set('rank', rankMetric);
     if (playing) return;
     clearTimeout(urlTimer);
     urlTimer = setTimeout(() => {
@@ -334,6 +372,7 @@
     const hit = pick(e);
     hoverNode = hit.node;
     hoverLink = hit.link;
+    hoverFromList = false;
     pointer = { x: e.clientX, y: e.clientY };
   }
 
@@ -341,7 +380,7 @@
     if (opening) pause();
     const { node } = pick(e);
     if (!node) return;
-    selected = selected.includes(node) ? selected.filter((n) => n !== node) : [...selected, node];
+    toggleArtist(node);
   }
 
   function onKey(e: KeyboardEvent) {
@@ -354,6 +393,21 @@
     if (e.key === ' ') {
       e.preventDefault();
       togglePlay();
+    }
+  }
+
+  function toggleArtist(n: GNode) {
+    selected = selected.includes(n) ? selected.filter((s) => s !== n) : [...selected, n];
+  }
+
+  function hoverFromRankings(n: GNode | null) {
+    if (n) {
+      hoverNode = n;
+      hoverLink = null;
+      hoverFromList = true;
+    } else if (hoverFromList) {
+      hoverNode = null;
+      hoverFromList = false;
     }
   }
 
@@ -373,6 +427,9 @@
     const people = node.members.filter((m) => m.group === node && view.degree.has(m.member)).map((m) => m.member);
     return { node, collabs, songCount, groups, people };
   });
+
+  const detailStats = $derived(nodeStats(detail?.node));
+  const hoverStats = $derived(nodeStats(hoverNode));
 
   function openAbout() {
     pause();
@@ -447,6 +504,23 @@
       <div class="meta">
         {detail.collabs.length} collaborator{detail.collabs.length === 1 ? '' : 's'} · {detail.songCount} song{detail.songCount === 1 ? '' : 's'} in this era
       </div>
+      {#if detailStats && stats}
+        <table class="stats">
+          <tbody>
+            {#each METRICS as m (m.key)}
+              <tr title={m.blurb}>
+                <th scope="row">{m.label}</th>
+                <td class="v">{m.format(detailStats[m.key])}</td>
+                <td class={['r', { top: detailStats.rank[m.key] <= 10 }]}>#{detailStats.rank[m.key]} of {stats.n.toLocaleString('en-US')}</td>
+              </tr>
+            {/each}
+          </tbody>
+        </table>
+        <div class="cluster">
+          {#if detailStats.cluster === stats.largest}In the largest cluster, {detailStats.cluster.toLocaleString('en-US')} artists{:else}In a
+            cluster of {detailStats.cluster.toLocaleString('en-US')} artist{detailStats.cluster === 1 ? '' : 's'}{/if}
+        </div>
+      {/if}
       {#if detail.groups.length}
         <div class="member">
           Member of
@@ -473,27 +547,52 @@
     </aside>
   {/if}
 
-  {#if betweenLinks.length}
-    <aside class="between">
-      <h2>Between selected artists</h2>
-      <ul>
-        {#each betweenLinks as l (l.source.id + l.target.id)}
-          <li>
-            <strong>{l.source.name} × {l.target.name}</strong>
-            {#each l.songs.filter((s) => s.t >= start && s.t < end) as s (s.id)}
-              <div class="song">{s.title} <span>{year(s.t)} · #{s.peak}</span></div>
-            {/each}
-          </li>
-        {/each}
-      </ul>
-    </aside>
-  {/if}
+  <div class={['left', { 'detail-open': !!detail }]}>
+    {#if showRankings}
+      <Rankings
+        {stats}
+        {selected}
+        bind:metric={rankMetric}
+        ontoggle={toggleArtist}
+        onhover={hoverFromRankings}
+        onclose={() => (showRankings = false)}
+      />
+    {/if}
+    {#if betweenLinks.length}
+      <aside class="between" aria-label="Between selected artists">
+        <h2>Between selected artists</h2>
+        <ul>
+          {#each betweenLinks as l (l.source.id + l.target.id)}
+            <li>
+              <strong>{l.source.name} × {l.target.name}</strong>
+              {#each l.songs.filter((s) => s.t >= start && s.t < end) as s (s.id)}
+                <div class="song">{s.title} <span>{year(s.t)} · #{s.peak}</span></div>
+              {/each}
+            </li>
+          {/each}
+        </ul>
+      </aside>
+    {/if}
+  </div>
 
-  {#if hoverInfo}
+  {#if hoverInfo && !hoverFromList}
     <div class="tip" style="left:{pointer.x + 14}px;top:{pointer.y + 14}px">
       {#if hoverInfo.kind === 'node'}
         <strong>{hoverInfo.node.name}</strong>
-        <div class="meta">{hoverInfo.names.length} collaborator{hoverInfo.names.length === 1 ? '' : 's'} in this era</div>
+        <div class="meta">
+          {hoverInfo.names.length} collaborator{hoverInfo.names.length === 1 ? '' : 's'} in this era{#if hoverStats}{' · '}<span class={{ top: hoverStats.rank.collaborators <= 10 }}>#{hoverStats.rank.collaborators}</span>{/if}
+        </div>
+        {#if hoverStats && stats}
+          <div class="stats">
+            {#each METRICS.filter((m) => m.key !== 'collaborators' && !(m.key === 'bridge' && hoverStats.bridge < 0.0005)) as m (m.key)}
+              <span>{m.label}</span>
+              <span>{m.format(hoverStats[m.key])} · <span class={{ top: hoverStats.rank[m.key] <= 10 }}>#{hoverStats.rank[m.key]}</span></span>
+            {/each}
+            <span class="of">
+              of {stats.n.toLocaleString('en-US')} artists · in a cluster of {hoverStats.cluster.toLocaleString('en-US')}
+            </span>
+          </div>
+        {/if}
         <div class="names">{hoverInfo.names.slice(0, 8).join(', ')}{hoverInfo.names.length > 8 ? ', …' : ''}</div>
         {#if hoverInfo.memberNames.length}
           <div class="member">Members: {hoverInfo.memberNames.join(', ')}</div>
@@ -526,6 +625,11 @@
         aria-pressed={showMembers}
         onclick={() => (showMembers = !showMembers)}
         title="Show dotted tethers between groups and their members (not collaborations)">Members</button
+      >
+      <button
+        aria-pressed={showRankings}
+        onclick={() => (showRankings = !showRankings)}
+        title="Rank the era's artists by collaborators, shared songs, bridge and reach">Rankings</button
       >
       <div class="group" role="group" aria-label="Layout">
         <button
@@ -649,13 +753,25 @@
       transform: translateY(6px);
     }
   }
-  .between {
+  /* Left column: rankings above the between panel, sharing one height, each scrolling. */
+  .left {
     position: absolute;
     left: 20px;
     top: 150px;
     max-height: calc(100% - 300px);
-    overflow: auto;
     width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+  }
+  .left > :global(aside) {
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+  .between {
+    overflow: auto;
+    pointer-events: auto;
     padding: 10px 12px;
     background: var(--panel);
     border: 1px solid var(--line);
@@ -705,6 +821,35 @@
   .detail .member {
     margin-top: 4px;
     color: rgb(150, 230, 215);
+  }
+  .detail table.stats {
+    margin-top: 8px;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .detail .stats th {
+    padding: 1px 12px 1px 0;
+    font-weight: 400;
+    text-align: left;
+    color: var(--dim);
+  }
+  .detail .stats td {
+    padding: 1px 0;
+  }
+  .detail .stats td.v {
+    padding-right: 12px;
+    text-align: right;
+  }
+  .detail .stats td.r {
+    color: var(--dim);
+  }
+  .detail .cluster {
+    margin-top: 4px;
+    color: var(--dim);
+  }
+  .top,
+  .detail .stats td.r.top {
+    color: #ffe2a8;
   }
   .detail ul {
     margin: 10px 0 0;
@@ -789,6 +934,19 @@
   .tip .names {
     color: var(--dim);
   }
+  .tip .stats {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    column-gap: 10px;
+    margin: 4px 0 2px;
+    font-size: 12px;
+    color: var(--dim);
+    font-variant-numeric: tabular-nums;
+  }
+  .tip .stats .of {
+    grid-column: 1 / -1;
+  }
   .tip .member {
     margin-top: 4px;
     color: rgb(150, 230, 215);
@@ -852,13 +1010,20 @@
       display: none;
     }
     .detail,
-    .between {
+    .left {
       left: 10px;
       right: 10px;
       width: auto;
       top: auto;
       bottom: 200px;
       max-height: 36%;
+    }
+    .left {
+      max-height: 40%;
+    }
+    /* One panel at a time above the footer: the artist detail wins over rankings. */
+    .left.detail-open {
+      display: none;
     }
   }
 </style>
