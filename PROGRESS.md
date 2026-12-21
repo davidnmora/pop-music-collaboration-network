@@ -13,7 +13,7 @@ Stage-by-stage detail is in the git history.
 | 4. Smooth motion | done | 70 yearly keyframes within the movement targets; Moving / Fixed switch; bloom-in |
 | 5. Polish and release | done | Anchor labels, detail panel, shareable URL, opening, About, phone layout, GitHub Pages |
 | 6. Stats, stories, faces | done (2026-12-20) | Per-era network stats and Rankings panel; story player and a first story; Faces toggle (107 heads from the data repo) |
-| 7. UI pass | done (2026-12-21) | Title "Pop Star Collabs"; no song ticker; gentle delayed hover dim; grouped player, big Play and timeline handles, Options menu (no Story or Reset view buttons; speeds in years per second); stars and threads toned down under Faces; Go-between / Closeness names; story card shows a top 3 instead of the Rankings panel; richer search and tooltip |
+| 7. UI pass | done (2026-12-21) | Title "Pop Star Collabs"; no song ticker; gentle delayed hover dim; grouped player, big Play and timeline handles, Options menu (no Story or Reset view buttons; Slow, Medium, Fast speeds); stars and threads toned down under Faces; Go-between / Closeness names; story card shows a top 3 instead of the Rankings panel; richer search and tooltip |
 | Gender | TODO, low priority | Every node `unknown` |
 
 ## Rules settled with David

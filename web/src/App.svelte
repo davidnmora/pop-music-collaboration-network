@@ -25,7 +25,9 @@
   import { STORIES, type Story, type StoryStep } from './lib/stories';
   import { EraTween, focusIds, stepTargets } from './lib/storyPlayer.svelte';
 
+  /** Play speeds, in years per second. */
   const SPEEDS = [2, 5, 10];
+  const SPEED_NAMES = ['Slow', 'Medium', 'Fast'];
   const DEFAULT_SPEED = 2;
   let graph = $state.raw<Graph | null>(null);
   let start = $state(1958);
@@ -898,6 +900,12 @@
           {#if faceIds?.has(hoverInfo.node.id)}{@render head(hoverInfo.node, 40)}{/if}
           <strong>{hoverInfo.node.name}</strong>
         </div>
+        {#if hoverInfo.memberNames.length}
+          <div class="member">Members: {hoverInfo.memberNames.join(', ')}</div>
+        {/if}
+        {#if hoverInfo.groups.length}
+          <div class="member">Member of {hoverInfo.groups.join(', ')}</div>
+        {/if}
         <div class="count">
           <strong>{hoverInfo.count} collaborator{hoverInfo.count === 1 ? '' : 's'}</strong><span class="when">{eraNote}</span>
         </div>
@@ -924,12 +932,6 @@
         {/if}
         {#if hoverInfo.names.length}
           <div class="names">{hoverInfo.withFace.length ? 'and ' : ''}{hoverInfo.names.join(', ')}</div>
-        {/if}
-        {#if hoverInfo.memberNames.length}
-          <div class="member">Members: {hoverInfo.memberNames.join(', ')}</div>
-        {/if}
-        {#if hoverInfo.groups.length}
-          <div class="member">Member of {hoverInfo.groups.join(', ')}</div>
         {/if}
       {:else}
         <strong>{hoverInfo.link.source.name} × {hoverInfo.link.target.name}</strong>
@@ -983,8 +985,8 @@
           >
         </div>
         <div class="group" role="group" aria-label="Speed">
-          {#each SPEEDS as sp (sp)}
-            <button aria-pressed={speed === sp} onclick={() => (speed = sp)} title="{sp} years per second, {Math.round((graph ? graph.maxYear - graph.minYear : 69) / sp)} s for the whole history">{sp} yrs/s</button>
+          {#each SPEEDS as sp, i (sp)}
+            <button aria-pressed={speed === sp} onclick={() => (speed = sp)} title="{sp} years per second, {Math.round((graph ? graph.maxYear - graph.minYear : 69) / sp)} s for the whole history">{SPEED_NAMES[i]}</button>
           {/each}
         </div>
       </div>
