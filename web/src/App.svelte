@@ -44,6 +44,10 @@
   let renderer: Renderer;
   let transform: Transform = { k: 1, x: 0, y: 0 };
   let zoomBehavior: ZoomBehavior<HTMLCanvasElement, unknown>;
+  let opening = $state(false);
+  let urlReady = false;
+  let aboutEl = $state<HTMLDialogElement>();
+  const SPEEDS = [0.5, 1, 2, 4];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const view = $derived<EraView | null>(graph ? eraView(graph, start, end) : null);
@@ -138,7 +142,7 @@
         hoverNode,
         hoverLink,
         members,
-        avoid: [headerEl, yearEl].filter(Boolean).map((el) => {
+        avoid: [headerEl, yearEl, ...document.querySelectorAll('main > aside')].filter(Boolean).map((el) => {
           const r = el!.getBoundingClientRect();
           return [r.left - 6, r.top - 6, r.right + 6, r.bottom + 6] as Box;
         }),
@@ -177,7 +181,66 @@
       start = g.minYear;
       end = g.maxYear;
       select(canvas).call(zoomBehavior.transform, fit(g));
+      const hadState = readUrl(g);
+      urlReady = true;
+      if (!hadState && !reducedMotion) {
+        start = g.minYear;
+        end = g.minYear + 1;
+        mode = 'grow';
+        speed = 4;
+        opening = true;
+        togglePlay();
+      }
     });
+    return () => clearTimeout(urlTimer);
+  });
+
+  // URL state: read once after load; written (debounced) on change, never while playing.
+  const r1 = (v: number) => Math.round(v * 10) / 10;
+  function readUrl(g: Graph): boolean {
+    const q = new URLSearchParams(location.search);
+    const clampYear = (v: string | null) => {
+      if (v === null || v.trim() === '') return null;
+      const x = Number(v);
+      return Number.isFinite(x) ? r1(Math.min(g.maxYear, Math.max(g.minYear, x))) : null;
+    };
+    const from = clampYear(q.get('from'));
+    const to = clampYear(q.get('to'));
+    const s = from ?? g.minYear;
+    const e = to ?? g.maxYear;
+    if (e > s) {
+      start = s;
+      end = e;
+    }
+    const ids = (q.get('a') ?? '').split(',').filter(Boolean);
+    const found = [...new Set(ids.map((id) => g.nodeById.get(id)).filter((n): n is GNode => !!n))];
+    selected = found;
+    if (q.get('layout') === 'fixed') layoutMode = 'fixed';
+    if (q.get('members') === '0') showMembers = false;
+    if (q.get('mode') === 'drift') mode = 'drift';
+    const sp = Number(q.get('speed'));
+    if (SPEEDS.includes(sp)) speed = sp;
+    return [...q.keys()].some((k) => ['from', 'to', 'a', 'layout', 'members', 'mode', 'speed'].includes(k));
+  }
+
+  let urlTimer: ReturnType<typeof setTimeout>;
+  $effect(() => {
+    if (!graph || !urlReady) return;
+    const g = graph;
+    const q = new URLSearchParams();
+    if (start > g.minYear) q.set('from', String(r1(start)));
+    if (end < g.maxYear) q.set('to', String(r1(end)));
+    if (selected.length) q.set('a', selected.map((n) => n.id).join(','));
+    if (layoutMode === 'fixed') q.set('layout', 'fixed');
+    if (!showMembers) q.set('members', '0');
+    if (mode === 'drift') q.set('mode', 'drift');
+    if (speed !== 1) q.set('speed', String(speed));
+    if (playing) return;
+    clearTimeout(urlTimer);
+    urlTimer = setTimeout(() => {
+      const qs = q.toString();
+      history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : '') + location.hash);
+    }, 300);
   });
 
   // Play: Grow advances the end; Drift slides the whole window.
@@ -212,6 +275,7 @@
   function togglePlay() {
     if (!graph) return;
     if (playing) {
+      opening = false;
       playing = false;
       return;
     }
@@ -232,6 +296,7 @@
 
   function pause() {
     playing = false;
+    opening = false;
     cancelAnimationFrame(raf);
   }
 
@@ -273,17 +338,45 @@
   }
 
   function onClick(e: MouseEvent) {
+    if (opening) pause();
     const { node } = pick(e);
     if (!node) return;
     selected = selected.includes(node) ? selected.filter((n) => n !== node) : [...selected, node];
   }
 
   function onKey(e: KeyboardEvent) {
-    if (e.target instanceof HTMLInputElement) return;
+    if (aboutEl?.open) return;
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+    if (e.key === 'Escape') {
+      if (selected.length === 1) selected = [];
+      return;
+    }
     if (e.key === ' ') {
       e.preventDefault();
       togglePlay();
     }
+  }
+
+  function addArtist(n: GNode) {
+    if (!selected.includes(n)) selected = [...selected, n];
+  }
+
+  const detail = $derived.by(() => {
+    if (!view || selected.length !== 1) return null;
+    const node = selected[0];
+    const collabs = node.links
+      .filter((l) => view.linkSongs.has(l))
+      .map((l) => ({ node: other(l, node), songs: l.songs.filter((s) => s.t >= start && s.t < end) }))
+      .sort((a, b) => b.songs.length - a.songs.length || a.node.name.localeCompare(b.node.name));
+    const songCount = new Set(collabs.flatMap((c) => c.songs.map((s) => s.id))).size;
+    const groups = node.members.filter((m) => m.member === node && view.degree.has(m.group)).map((m) => m.group);
+    const people = node.members.filter((m) => m.group === node && view.degree.has(m.member)).map((m) => m.member);
+    return { node, collabs, songCount, groups, people };
+  });
+
+  function openAbout() {
+    pause();
+    aboutEl?.showModal();
   }
 
   const year = (t: number) => Math.floor(t);
@@ -323,7 +416,7 @@
     onclick={onClick}
   ></canvas>
 
-  <header bind:this={headerEl}>
+  <header bind:this={headerEl} onfocusin={() => opening && pause()}>
     <h1>Hot 100 Constellations</h1>
     <p class="sub">
       Who shared a billing on a Billboard Top {graph?.meta.topN ?? 20} hit{#if view}: {view.nodes.length} artists,
@@ -342,6 +435,42 @@
         <li>{song.title} <span>· {song.credit} · {year(song.t)}</span></li>
       {/each}
     </ol>
+  {/if}
+
+  {#if detail}
+    <aside class="detail" aria-label="Artist details">
+      <button class="close" aria-label="Close details" onclick={() => (selected = [])}>×</button>
+      <h2>{detail.node.name}</h2>
+      {#if detail.node.billedNames.filter((b) => b !== detail.node.name).length}
+        <div class="billed">Also billed as {detail.node.billedNames.filter((b) => b !== detail.node.name).join(', ')}</div>
+      {/if}
+      <div class="meta">
+        {detail.collabs.length} collaborator{detail.collabs.length === 1 ? '' : 's'} · {detail.songCount} song{detail.songCount === 1 ? '' : 's'} in this era
+      </div>
+      {#if detail.groups.length}
+        <div class="member">
+          Member of
+          {#each detail.groups as g, i (g.id)}{i ? ', ' : ' '}<button class="link" onclick={() => addArtist(g)}>{g.name}</button>{/each}
+        </div>
+      {/if}
+      {#if detail.people.length}
+        <div class="member">
+          Members:
+          {#each detail.people as p, i (p.id)}{i ? ', ' : ' '}<button class="link" onclick={() => addArtist(p)}>{p.name}</button>{/each}
+        </div>
+      {/if}
+      <ul>
+        {#each detail.collabs as c (c.node.id)}
+          <li>
+            <button class="link" onclick={() => addArtist(c.node)}>{c.node.name}</button>
+            <span class="n">{c.songs.length}</span>
+            {#each c.songs as s (s.id)}
+              <div class="song">{s.title} <span>{year(s.t)} · #{s.peak}</span></div>
+            {/each}
+          </li>
+        {/each}
+      </ul>
+    </aside>
   {/if}
 
   {#if betweenLinks.length}
@@ -411,12 +540,43 @@
         >
       </div>
       <button onclick={resetView}>Reset view</button>
+      <button onclick={openAbout}>About</button>
+      {#if opening && playing}<span class="opening">Press space to pause</span>{/if}
       <span class="hint">Drag to pan, scroll to zoom, click an artist to select</span>
     </div>
     {#if graph}
       <Timeline minYear={graph.minYear} maxYear={graph.maxYear} {hist} bind:start bind:end ontouch={pause} />
     {/if}
   </footer>
+
+  <dialog
+    bind:this={aboutEl}
+    class="about"
+    aria-labelledby="about-title"
+    onclick={(e) => e.target === aboutEl && aboutEl.close()}
+  >
+    <button class="close" aria-label="Close" onclick={() => aboutEl?.close()}>×</button>
+    <h2 id="about-title">About Hot 100 Constellations</h2>
+    <p>
+      Each star is an artist; a thread between two stars means they shared a billing on a song that reached the
+      Billboard Hot 100 top {graph?.meta.topN ?? 20}. The date is the song's debut week. Groups and their members are
+      joined by dotted tethers, which are not collaborations.
+    </p>
+    <p>
+      Positions are computed in advance. In Moving, artists drift as collaborations form; Fixed shows everyone in
+      their final place. The most charted artists of each decade are labelled larger, sometimes with a short name.
+    </p>
+    <p>
+      Source: weekly Billboard Hot 100 charts{#if graph}, through {graph.meta.chartWeeksThrough}{/if}, compiled and
+      checked by the author. Each credit was split into artists by two independent AI passes plus hand review.
+    </p>
+    <p>
+      Spotted a wrong link? Open an issue at
+      <a href="https://github.com/davidnmora/pop-music-social-network/issues" target="_blank" rel="noopener"
+        >github.com/davidnmora/pop-music-social-network/issues</a
+      >.
+    </p>
+  </dialog>
 </main>
 
 <style>
@@ -516,6 +676,101 @@
   .between li {
     margin-bottom: 8px;
   }
+  .detail {
+    position: absolute;
+    right: 24px;
+    top: 200px;
+    width: 320px;
+    max-height: calc(100% - 330px);
+    overflow: auto;
+    padding: 10px 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .detail h2 {
+    margin: 0 24px 0 0;
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    font-weight: 400;
+    font-size: 20px;
+  }
+  .detail .billed,
+  .detail .meta {
+    color: var(--dim);
+  }
+  .detail .billed {
+    font-size: 12px;
+  }
+  .detail .member {
+    margin-top: 4px;
+    color: rgb(150, 230, 215);
+  }
+  .detail ul {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .detail li {
+    margin-bottom: 8px;
+  }
+  .detail .n {
+    color: var(--dim);
+    margin-left: 4px;
+  }
+  .close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    border: none;
+    background: none;
+    font-size: 18px;
+    line-height: 1;
+    padding: 2px 6px;
+  }
+  button.link {
+    border: none;
+    background: none;
+    padding: 0;
+    color: #ffe2a8;
+    text-align: left;
+  }
+  button.link:hover {
+    background: none;
+    text-decoration: underline;
+  }
+  .opening {
+    color: var(--dim);
+    font-size: 12px;
+    animation: in 0.4s ease-out;
+  }
+  dialog.about {
+    position: fixed;
+    max-width: 520px;
+    padding: 18px 22px;
+    color: var(--ink);
+    background: #0a0e1e;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  dialog.about::backdrop {
+    background: rgba(3, 4, 10, 0.7);
+  }
+  dialog.about h2 {
+    margin: 0 24px 8px 0;
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    font-weight: 400;
+    font-size: 22px;
+  }
+  dialog.about p {
+    margin: 0 0 10px;
+  }
+  dialog.about a {
+    color: #ffe2a8;
+    overflow-wrap: anywhere;
+  }
   .song span {
     color: var(--dim);
   }
@@ -563,5 +818,47 @@
   .hint {
     color: var(--dim);
     margin-left: auto;
+  }
+  /* Phones: smaller title and year, controls that wrap, panels across the width. */
+  @media (max-width: 640px) {
+    header {
+      left: 12px;
+      right: 12px;
+      top: 10px;
+    }
+    h1 {
+      font-size: 20px;
+    }
+    .sub {
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+    .year {
+      top: 10px;
+      right: 12px;
+      font-size: 22px;
+    }
+    .ticker {
+      display: none;
+    }
+    footer {
+      padding: 6px 10px 8px;
+    }
+    .controls {
+      flex-wrap: wrap;
+      gap: 6px 8px;
+    }
+    .hint {
+      display: none;
+    }
+    .detail,
+    .between {
+      left: 10px;
+      right: 10px;
+      width: auto;
+      top: auto;
+      bottom: 200px;
+      max-height: 36%;
+    }
   }
 </style>

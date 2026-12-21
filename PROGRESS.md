@@ -3,7 +3,7 @@
 The source of truth for where the project stands. A fresh session reads this file, then [PLAN.md](PLAN.md).
 Stage-by-stage detail is in the git history.
 
-**Now:** the credit, alias, artist and membership steps moved to the private data repo (`artists/`); this repo reads `data/input/`. Stages 1–4 done; nothing waits on David. Next: polish and release (PLAN.md). Gender is a low-priority TODO.
+**Now:** the credit, alias, artist and membership steps moved to the private data repo (`artists/`); this repo reads `data/input/`. Stages 1–5 done; the site is live at https://davidnmora.github.io/pop-music-social-network/ and redeploys on every push to `main`. Nothing waits on David. Optional polish is listed in PLAN.md; gender is a low-priority TODO.
 
 | Stage | State | Result |
 |---|---|---|
@@ -11,7 +11,7 @@ Stage-by-stage detail is in the git history.
 | 2. Working prototype | done | Canvas renderer, era selector, play (Grow / Drift), search, hover |
 | 3. Membership | done (now built in the private repo) | 151 membership links (95 also in Wikidata), dotted tethers with a switch |
 | 4. Smooth motion | done | 70 yearly keyframes within the movement targets; Moving / Fixed switch; bloom-in |
-| 5. Polish and release | next | |
+| 5. Polish and release | done | Anchor labels, detail panel, shareable URL, opening, About, phone layout, GitHub Pages |
 | Gender | TODO, low priority | Every node `unknown` |
 
 ## Rules settled with David
@@ -37,6 +37,9 @@ These refine the decisions in PLAN.md and are already applied in the data.
   they fit. Short names live in the data repo (`artists/data/curated/short_names.csv`).
 
 ## Notes for the next session
+
+- Deploy: `.github/workflows/pages.yml` builds `web/` from the committed data and publishes it; no Python in CI.
+- URL state: `from`, `to`, `a` (artist ids), `layout=fixed`, `members=0`, `mode=drift`, `speed`; any of them skips the opening.
 
 - Credits, artists and membership are no longer built here: `foundational-billboard-hits-data` `make network` writes `data/input/`. A rebuild from it was byte-identical to before the move (graph.json md5 bde3855f…, layout.json 21e6b9aa…).
 - Python 3.9 in `.venv`; Node 20 in `web/` (TypeScript pinned to 5 for svelte-check).

@@ -3,8 +3,8 @@
 Who has shared a credit on a Billboard hit, from 1958 to today, drawn as a constellation that
 grows over time. Artists are nodes and collaborations are links.
 
-**Status:** the graph, group membership and a working site with smooth motion through time are built; polish and
-release are next. Decisions and remaining work are in [PLAN.md](PLAN.md); current state is in [PROGRESS.md](PROGRESS.md).
+**Live:** https://davidnmora.github.io/pop-music-social-network/ (rebuilt and published by GitHub Actions on every
+push to `main`). Decisions and remaining work are in [PLAN.md](PLAN.md); current state is in [PROGRESS.md](PROGRESS.md).
 
 - `data/input/`: who is on each song, artist ids and group membership, committed; written by the private data repo.
 - `pipeline/`: a repeatable pipeline from `data/input/` to a collaboration graph, for any Top N.

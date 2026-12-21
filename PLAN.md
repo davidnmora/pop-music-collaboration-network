@@ -25,17 +25,14 @@ Signed off by David on 2026-12-20.
    so the same date always looks the same.
 9. **The site is published on GitHub Pages.**
 
-## Next: polish and release
+## Next: optional polish
 
-- **Detail panel:** click an artist for their collaborators and songs, with dates and peaks.
-- **Shareable URL:** era, selected artists and switches kept in the URL.
-- **Opening:** the sky starts nearly empty in 1958 and plays forward by itself, then hands over control.
-- **Look:** faint shimmer at rest (none when the visitor asks for less motion); expressive serif for the title and year.
-- **Phone layout, keyboard and screen-reader support.**
-- **About page:** sources (the weekly chart in the data repo's `charts/`, built from public Billboard data), method, and how to send a correction.
-- **GitHub Pages:** publish `web/dist`; the README explains a rebuild.
+Released on GitHub Pages (https://davidnmora.github.io/pop-music-social-network/) with labels for anchor artists, a
+detail panel, shareable URLs, an opening sequence, an About dialog and a phone layout. Left, all optional:
 
-Done when the live site is checked on desktop and phone.
+- **Shimmer:** a faint twinkle at rest (none when the visitor asks for less motion).
+- **Screen readers:** the canvas is invisible to them; a text list of the visible artists and links would fix that.
+- **Phone polish:** pinch zoom and tap targets are untested on a real device.
 
 ## Moved to the private data repo
 

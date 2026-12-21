@@ -250,7 +250,9 @@ export class Renderer {
     }
 
     // 2. Anchors.
-    const anchorCount = Math.max(8, Math.min(40, Math.round(16 * Math.pow(k, 0.7))));
+    // Smaller screens get fewer and smaller labels.
+    const screen = Math.max(0.7, Math.min(1, Math.sqrt((f.width * f.height) / (1300 * 800))));
+    const anchorCount = Math.max(6, Math.min(40, Math.round(16 * screen * screen * Math.pow(k, 0.7))));
     // Ranked within the decade their chart career centres on, then taken in turn from each decade, so Elvis and the
     // Beatles are anchors beside Drake and Taylor Swift. Type size is relative to the decade's leader.
     const byDecade = new Map<number, GNode[]>();
@@ -278,7 +280,7 @@ export class Renderer {
         continue;
       }
       const text = n.short || n.name;
-      const size = Math.round(12 + 6 * Math.sqrt(n.points / lead.get(n)!));
+      const size = Math.round((12 + 6 * Math.sqrt(n.points / lead.get(n)!)) * screen);
       const lit = visible(n);
       const b = place(n, text, size, 500, [4, 16, 30, 46]);
       if (b) write(text, b[0] + 2, (b[1] + b[3]) / 2, size, 500, lit ? 'rgba(246,242,232,0.95)' : 'rgba(246,242,232,0.3)');
@@ -314,11 +316,11 @@ export class Renderer {
       .map((n) => [n, score(n)] as const)
       .filter(([, s]) => s >= 3)
       .sort((a, b) => b[1] - a[1] || (a[0].id < b[0].id ? -1 : 1));
-    const budget = Math.round(6 + 14 * k * k);
+    const budget = Math.round((6 + 14 * k * k) * screen * screen);
     let count = 0;
     for (const [n] of rest) {
       if (count >= budget) break;
-      const size = 11;
+      const size = Math.round(11 * Math.max(0.9, screen));
       const b = place(n, n.name, size, 400, [3]);
       if (!b) continue;
       count++;
