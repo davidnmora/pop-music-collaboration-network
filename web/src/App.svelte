@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, tick as nextTick } from 'svelte';
   import { select } from 'd3-selection';
   import 'd3-transition';
   import { zoom as d3zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
@@ -21,6 +21,9 @@
   import Search from './lib/Search.svelte';
   import Rankings from './lib/Rankings.svelte';
   import { METRICS, eraStats, type EraStats, type Metric } from './lib/stats';
+  import StoryCard from './lib/Story.svelte';
+  import { STORIES, type Story, type StoryStep } from './lib/stories';
+  import { EraTween, focusIds, stepTargets } from './lib/storyPlayer.svelte';
 
   let graph = $state.raw<Graph | null>(null);
   let start = $state(1958);
@@ -40,11 +43,18 @@
   let rankMetric = $state<Metric>('collaborators');
   let pointer = $state({ x: 0, y: 0 });
   let ticker = $state<{ song: Song; key: number }[]>([]);
+  /** The open story and its step (0-based); the step drives the era, highlights, camera and rankings. */
+  let story = $state.raw<Story | null>(null);
+  let stepIndex = $state(0);
+  let chooserOpen = $state(false);
+  let storyEl = $state<HTMLElement>();
+  let footerH = $state(90);
 
   let canvas: HTMLCanvasElement;
   let headerEl = $state<HTMLElement>();
   let yearEl = $state<HTMLElement>();
   let footerEl = $state<HTMLElement>();
+  let storyButton = $state<HTMLButtonElement>();
   let width = $state(0);
   let height = $state(0);
   let renderer: Renderer;
@@ -74,7 +84,7 @@
   $effect(() => {
     const v = view;
     if (!v || !needStats || v === statsView) return;
-    const wait = playing ? STATS_MS - (performance.now() - statsAt) : 0;
+    const wait = playing || tween.kind ? STATS_MS - (performance.now() - statsAt) : 0;
     if (wait <= 0) {
       computeStats(v);
       return;
@@ -93,23 +103,33 @@
   );
   const shownMembers = $derived(new Set(members));
 
-  // What stays lit: selected artists and their in-era collaborators, or the hovered artist's.
+  // A story step lights artists like a selection (without selecting them) and draws particular links brightest.
+  // Until one of them is in the era, nothing is dimmed for it.
+  const storyTargets = $derived(graph && story ? stepTargets(graph, story.steps[stepIndex]) : { nodes: [], links: [] });
+  const storyNodes = $derived(view ? storyTargets.nodes.filter((n) => view.degree.has(n)) : []);
+  const storyLinks = $derived(view ? storyTargets.links.filter((l) => view.linkSongs.has(l)) : []);
+  const emphasis = $derived(new Set<GNode>([...storyNodes, ...storyLinks.flatMap((l) => [l.source, l.target])]));
+
+  // What stays lit: selected artists and their in-era collaborators, or the hovered artist's, plus the story's.
   const focus = $derived(hoverNode && !selected.includes(hoverNode) ? [...selected, hoverNode] : selected);
   const lit = $derived.by(() => {
-    if (!view || focus.length === 0) return null;
-    const s = new Set<GNode>(focus);
-    for (const n of focus) for (const l of n.links) if (view.linkSongs.has(l)) s.add(other(l, n));
-    for (const n of focus) for (const m of n.members) if (shownMembers.has(m)) s.add(m.member === n ? m.group : m.member);
+    if (!view || (focus.length === 0 && emphasis.size === 0)) return null;
+    const around = [...focus, ...storyNodes];
+    const s = new Set<GNode>(around);
+    for (const n of emphasis) s.add(n);
+    for (const n of around) for (const l of n.links) if (view.linkSongs.has(l)) s.add(other(l, n));
+    for (const n of around) for (const m of n.members) if (shownMembers.has(m)) s.add(m.member === n ? m.group : m.member);
     return s;
   });
   const strong = $derived.by(() => {
-    if (!view || focus.length === 0) return null;
-    const s = new Set<GLink>();
+    if (!view || (focus.length === 0 && emphasis.size === 0)) return null;
+    const s = new Set<GLink>(storyLinks);
     const f = new Set(focus);
     const between = selected.length >= 2;
     for (const n of focus)
       for (const l of n.links)
         if (view.linkSongs.has(l) && (!between || (f.has(l.source) && f.has(l.target)) || n === hoverNode)) s.add(l);
+    for (const n of storyNodes) for (const l of n.links) if (view.linkSongs.has(l)) s.add(l);
     return s;
   });
   const betweenLinks = $derived.by(() => {
@@ -171,22 +191,23 @@
         lit,
         strong,
         selected: new Set(selected),
+        emphasis,
         hoverNode,
         hoverLink,
         members,
-        avoid: [headerEl, yearEl, ...document.querySelectorAll('main > aside, main > .left > aside')].filter(Boolean).map((el) => {
+        avoid: [headerEl, yearEl, ...document.querySelectorAll('main > aside, main > .left > aside, main > .chooser')].filter(Boolean).map((el) => {
           const r = el!.getBoundingClientRect();
           return [r.left - 6, r.top - 6, r.right + 6, r.bottom + 6] as Box;
         }),
         bottomBand: footerEl ? footerEl.offsetHeight + 4 : 100,
-        flare: playing && !reducedMotion,
+        flare: (playing || tween.kind === 'play') && !reducedMotion,
       });
     });
   }
 
   $effect(() => {
     // Redraw whenever anything drawn changes.
-    void [view, lit, strong, hoverNode, hoverLink, width, height, selected, playing, members, layoutMode];
+    void [view, lit, strong, emphasis, hoverNode, hoverLink, width, height, selected, playing, tween.kind, members, layoutMode];
     requestDraw();
   });
 
@@ -215,7 +236,12 @@
       select(canvas).call(zoomBehavior.transform, fit(g));
       const hadState = readUrl(g);
       urlReady = true;
-      if (!hadState && !reducedMotion) {
+      const q = new URLSearchParams(location.search);
+      const s = STORIES.find((x) => x.id === q.get('story'));
+      if (s) {
+        const n = Math.round(Number(q.get('step')));
+        launchStory(s, Number.isFinite(n) ? Math.min(s.steps.length, Math.max(1, n)) - 1 : 0, 'direct');
+      } else if (!hadState && !reducedMotion) {
         start = g.minYear;
         end = g.minYear + 1;
         mode = 'grow';
@@ -224,7 +250,11 @@
         togglePlay();
       }
     });
-    return () => clearTimeout(urlTimer);
+    return () => {
+      clearTimeout(urlTimer);
+      tween.stop();
+      cancelAnimationFrame(raf);
+    };
   });
 
   // URL state: read once after load; written (debounced) on change, never while playing.
@@ -257,7 +287,7 @@
       showRankings = true;
       rankMetric = rk.key;
     }
-    return [...q.keys()].some((k) => ['from', 'to', 'a', 'layout', 'members', 'mode', 'speed', 'rank'].includes(k));
+    return [...q.keys()].some((k) => ['from', 'to', 'a', 'layout', 'members', 'mode', 'speed', 'rank', 'story'].includes(k));
   }
 
   let urlTimer: ReturnType<typeof setTimeout>;
@@ -265,14 +295,20 @@
     if (!graph || !urlReady) return;
     const g = graph;
     const q = new URLSearchParams();
-    if (start > g.minYear) q.set('from', String(r1(start)));
-    if (end < g.maxYear) q.set('to', String(r1(end)));
-    if (selected.length) q.set('a', selected.map((n) => n.id).join(','));
+    // While a story is open its step implies the era, the selection and the ranking.
+    if (story) {
+      q.set('story', story.id);
+      q.set('step', String(stepIndex + 1));
+    } else {
+      if (start > g.minYear) q.set('from', String(r1(start)));
+      if (end < g.maxYear) q.set('to', String(r1(end)));
+      if (selected.length) q.set('a', selected.map((n) => n.id).join(','));
+      if (showRankings) q.set('rank', rankMetric);
+    }
     if (layoutMode === 'fixed') q.set('layout', 'fixed');
     if (!showMembers) q.set('members', '0');
     if (mode === 'drift') q.set('mode', 'drift');
     if (speed !== 1) q.set('speed', String(speed));
-    if (showRankings) q.set('rank', rankMetric);
     if (playing) return;
     clearTimeout(urlTimer);
     urlTimer = setTimeout(() => {
@@ -338,6 +374,177 @@
     cancelAnimationFrame(raf);
   }
 
+  // Stories. Launching remembers the visitor's own state; exiting restores it (Finish ends on the whole era instead).
+  const tween = new EraTween((s, e, kind) => {
+    const prevEnd = end;
+    start = s;
+    end = e;
+    if (kind === 'play') passBy(prevEnd, e);
+  });
+  type Saved = {
+    start: number;
+    end: number;
+    selected: GNode[];
+    mode: 'grow' | 'drift';
+    speed: number;
+    showRankings: boolean;
+    rankMetric: Metric;
+    transform: Transform;
+  };
+  let saved: Saved | null = null;
+  const phone = $derived(width <= 640);
+  const storyStep = $derived(story ? story.steps[stepIndex] : null);
+  const storyPlay = $derived<'running' | 'paused' | 'done' | null>(
+    storyStep?.playFrom === undefined ? null : tween.kind === 'play' ? (tween.paused ? 'paused' : 'running') : 'done',
+  );
+
+  function openStories() {
+    if (STORIES.length === 1) launchStory(STORIES[0]);
+    else chooserOpen = !chooserOpen;
+  }
+
+  function launchStory(s: Story, at = 0, how: 'forward' | 'direct' = 'forward') {
+    pause();
+    chooserOpen = false;
+    if (!story)
+      saved = { start, end, selected, mode, speed, showRankings, rankMetric, transform: { ...transform } };
+    selected = [];
+    story = s;
+    enterStep(at, how);
+  }
+
+  function enterStep(i: number, how: 'forward' | 'back' | 'direct' | 'replay') {
+    if (!story || !graph) return;
+    pause();
+    tween.stop();
+    stepIndex = i;
+    const st = story.steps[i];
+    const [s1, e1] = st.era;
+    showRankings = !!st.rank && !phone;
+    if (st.rank) rankMetric = st.rank;
+    ticker = [];
+    if (st.playFrom !== undefined) {
+      if ((how === 'forward' || how === 'replay') && !reducedMotion)
+        tween.run('play', [s1, Math.max(s1 + 0.01, st.playFrom)], [s1, e1], (st.seconds ?? 8) * 1000);
+      else {
+        start = s1;
+        end = e1;
+      }
+    } else if (how !== 'direct' && !reducedMotion && (start !== s1 || end !== e1)) {
+      tween.run('glide', [start, end], [s1, e1], GLIDE_MS);
+    } else {
+      start = s1;
+      end = e1;
+    }
+    if (how !== 'replay') nextTick().then(() => story && storyCamera(st));
+  }
+
+  function nextStep() {
+    if (!story) return;
+    if (stepIndex < story.steps.length - 1) enterStep(stepIndex + 1, 'forward');
+    else exitStory(true);
+  }
+
+  function prevStep() {
+    if (story && stepIndex > 0) enterStep(stepIndex - 1, 'back');
+  }
+
+  /** Pause or resume the step's play; replay it once done. */
+  function toggleStoryPlay() {
+    if (!storyStep || storyStep.playFrom === undefined) return;
+    if (tween.kind === 'play') {
+      if (tween.paused) tween.resume();
+      else tween.pause();
+    } else enterStep(stepIndex, 'replay');
+  }
+
+  /** The visitor took the timeline or the play button: the step stops driving the era, the card stays. */
+  function stopStoryMotion() {
+    tween.stop();
+  }
+
+  function exitStory(finish = false) {
+    if (!story || !graph) return;
+    tween.stop();
+    pause();
+    story = null;
+    ticker = [];
+    const s = saved;
+    saved = null;
+    if (finish) {
+      start = graph.minYear;
+      end = graph.maxYear;
+      showRankings = true;
+      rankMetric = 'bridge';
+      nextTick().then(() => storyCamera(null));
+    } else if (s) {
+      start = s.start;
+      end = s.end;
+      selected = s.selected;
+      mode = s.mode;
+      speed = s.speed;
+      showRankings = s.showRankings;
+      rankMetric = s.rankMetric;
+      const t = zoomIdentity.translate(s.transform.x, s.transform.y).scale(s.transform.k);
+      select(canvas).transition().duration(reducedMotion ? 0 : 700).call(zoomBehavior.transform, t);
+    }
+    nextTick().then(() => storyButton?.focus());
+  }
+
+  // Camera: fit the step's focus (or the whole graph) where it will be once the step settles, inside the part of the
+  // screen no panel or card covers.
+  let camPos: Float32Array | null = null;
+  function storyCamera(st: StoryStep | null) {
+    if (!graph) return;
+    const g = graph;
+    let box: Box | null = null;
+    const ids = st ? focusIds(st) : null;
+    const [e0, e1] = st ? st.era : [g.minYear, g.maxYear];
+    const v = eraView(g, e0, e1);
+    camPos ??= new Float32Array(g.layout.fixed.length);
+    const pos = layoutMode === 'fixed' ? g.layout.fixed : positionsAt(g.layout, e1, camPos);
+    // The focus artists and their collaborators; without a focus, everyone in the era.
+    let set: Iterable<GNode> = v.nodes;
+    if (ids) {
+      const s = new Set<GNode>();
+      for (const id of ids) {
+        const n = g.nodeById.get(id);
+        if (!n || !v.degree.has(n)) continue;
+        s.add(n);
+        for (const l of n.links) if (v.linkSongs.has(l)) s.add(other(l, n));
+      }
+      if (s.size) set = s;
+    }
+    for (const n of set) {
+      const x = pos[n.index * 2];
+      const y = pos[n.index * 2 + 1];
+      box = box ? [Math.min(box[0], x), Math.min(box[1], y), Math.max(box[2], x), Math.max(box[3], y)] : [x, y, x, y];
+    }
+    const whole = !ids;
+    box ??= [-g.size.width / 2, -g.size.height / 2, g.size.width / 2, g.size.height / 2];
+    // The free area, in screen px.
+    const r = (el: Element | null | undefined) => el?.getBoundingClientRect();
+    const head = r(headerEl);
+    const yr = r(yearEl);
+    const rank = r(document.querySelector('main > .left > aside'));
+    const det = r(document.querySelector('main > aside.detail'));
+    const card = r(storyEl);
+    const foot = r(footerEl);
+    const x0 = rank && !phone ? rank.right + 8 : 8;
+    const x1 = det && !phone ? det.left - 8 : width - 8;
+    const y0 = Math.max(head?.bottom ?? 0, phone ? 0 : (yr?.bottom ?? 0) - 20) + 8;
+    // The card sits footer-height above the bottom; that height may not have reached it yet, so measure from the footer.
+    const y1 = (foot?.top ?? height) - (card ? card.height + 10 : 0) - 8;
+    const m = whole ? 24 : Math.min(60, (x1 - x0) * 0.08 + 12);
+    const bw = Math.max(1e-6, box[2] - box[0]);
+    const bh = Math.max(1e-6, box[3] - box[1]);
+    const k = Math.max(0.2, Math.min(4, (x1 - x0 - 2 * m) / bw, (y1 - y0 - 2 * m) / bh));
+    const t = zoomIdentity
+      .translate((x0 + x1) / 2 - (k * (box[0] + box[2])) / 2, (y0 + y1) / 2 - (k * (box[1] + box[3])) / 2)
+      .scale(k);
+    select(canvas).transition().duration(reducedMotion ? 0 : 900).call(zoomBehavior.transform, t);
+  }
+
   // Hover and click.
   function pick(e: PointerEvent | MouseEvent): { node: GNode | null; link: GLink | null } {
     if (!view) return { node: null, link: null };
@@ -385,7 +592,24 @@
 
   function onKey(e: KeyboardEvent) {
     if (aboutEl?.open) return;
-    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+    const t = e.target;
+    if (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement) return;
+    if (t instanceof HTMLElement && t.isContentEditable) return;
+    if (chooserOpen && e.key === 'Escape') {
+      chooserOpen = false;
+      return;
+    }
+    if (story) {
+      // The timeline's sliders keep their arrow keys.
+      const slider = t instanceof Element && t.closest('[role="slider"]');
+      if (e.key === 'Escape') exitStory();
+      else if (e.key === 'PageDown' || (e.key === 'ArrowRight' && !slider)) nextStep();
+      else if (e.key === 'PageUp' || (e.key === 'ArrowLeft' && !slider)) prevStep();
+      else if (e.key === ' ') toggleStoryPlay();
+      else return;
+      e.preventDefault();
+      return;
+    }
     if (e.key === 'Escape') {
       if (selected.length === 1) selected = [];
       return;
@@ -479,6 +703,11 @@
       Who shared a billing on a Billboard Top {graph?.meta.topN ?? 20} hit{#if view}: {view.nodes.length} artists,
         {view.links.length} collaborations in this era{/if}
     </p>
+    {#if graph && !story}
+      <button class="story-link" onclick={openStories}>
+        ▸ {STORIES.length === 1 ? `Story: ${STORIES[0].title}` : 'Stories: guided walks through the graph'}
+      </button>
+    {/if}
     {#if graph}
       <Search nodes={graph.nodes} bind:selected />
     {/if}
@@ -486,7 +715,7 @@
 
   <div class="year" aria-live="polite" bind:this={yearEl}>{yearLabel}</div>
 
-  {#if ticker.length && playing}
+  {#if ticker.length && (playing || tween.kind === 'play')}
     <ol class="ticker">
       {#each ticker as { song, key } (key)}
         <li>{song.title} <span>· {song.credit} · {year(song.t)}</span></li>
@@ -609,9 +838,44 @@
     </div>
   {/if}
 
-  <footer bind:this={footerEl}>
+  {#if story}
+    <StoryCard
+      {story}
+      index={stepIndex}
+      play={storyPlay}
+      left={phone ? 10 : showRankings ? 352 : 20}
+      right={phone ? 10 : detail ? 356 : 20}
+      bottom={footerH + 10}
+      bind:el={storyEl}
+      onnext={nextStep}
+      onback={prevStep}
+      onplay={toggleStoryPlay}
+      onexit={() => exitStory()}
+    />
+  {/if}
+
+  {#if chooserOpen}
+    <ul class="chooser" aria-label="Stories" style="bottom:{footerH + 10}px">
+      {#each STORIES as s (s.id)}
+        <li>
+          <button onclick={() => launchStory(s)}>
+            <strong>{s.title}</strong>
+            <span>{s.blurb}</span>
+          </button>
+        </li>
+      {/each}
+    </ul>
+  {/if}
+
+  <footer bind:this={footerEl} bind:offsetHeight={footerH}>
     <div class="controls">
-      <button class="play" onclick={togglePlay} aria-label={playing ? 'Pause' : 'Play'}>{playing ? '❚❚' : '▶'}</button>
+      <button
+        class="play"
+        onclick={() => {
+          stopStoryMotion();
+          togglePlay();
+        }}
+        aria-label={playing ? 'Pause' : 'Play'}>{playing ? '❚❚' : '▶'}</button>
       <div class="group" role="group" aria-label="Play mode">
         <button aria-pressed={mode === 'grow'} onclick={() => (mode = 'grow')} title="Keep the start, advance the end">Grow</button>
         <button aria-pressed={mode === 'drift'} onclick={() => (mode = 'drift')} title="Slide a fixed-width window">Drift</button>
@@ -644,12 +908,30 @@
         >
       </div>
       <button onclick={resetView}>Reset view</button>
+      <button
+        bind:this={storyButton}
+        aria-pressed={!!story}
+        aria-haspopup={STORIES.length > 1 ? 'true' : undefined}
+        aria-expanded={STORIES.length > 1 ? chooserOpen : undefined}
+        onclick={() => (story ? exitStory() : openStories())}
+        title={story ? 'Exit the story' : 'A guided walk through the graph'}>Story</button
+      >
       <button onclick={openAbout}>About</button>
       {#if opening && playing}<span class="opening">Press space to pause</span>{/if}
       <span class="hint">Drag to pan, scroll to zoom, click an artist to select</span>
     </div>
     {#if graph}
-      <Timeline minYear={graph.minYear} maxYear={graph.maxYear} {hist} bind:start bind:end ontouch={pause} />
+      <Timeline
+        minYear={graph.minYear}
+        maxYear={graph.maxYear}
+        {hist}
+        bind:start
+        bind:end
+        ontouch={() => {
+          pause();
+          stopStoryMotion();
+        }}
+      />
     {/if}
   </footer>
 
@@ -718,6 +1000,54 @@
     margin: 2px 0 10px;
     color: var(--dim);
     font-size: 13px;
+  }
+  .story-link {
+    display: block;
+    margin: -6px 0 10px;
+    padding: 2px 0;
+    border: none;
+    background: none;
+    color: #ffe2a8;
+    font-size: 13px;
+    opacity: 0.85;
+    pointer-events: auto;
+  }
+  .story-link:hover {
+    background: none;
+    opacity: 1;
+    text-decoration: underline;
+  }
+  .story-link:focus-visible,
+  .chooser button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .chooser {
+    position: absolute;
+    left: 20px;
+    width: min(420px, calc(100% - 40px));
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .chooser button {
+    display: block;
+    width: 100%;
+    border: none;
+    background: none;
+    text-align: left;
+    padding: 6px 8px;
+  }
+  .chooser button:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .chooser span {
+    display: block;
+    color: var(--dim);
+    font-size: 12px;
   }
   .year {
     position: absolute;
@@ -990,6 +1320,10 @@
     .sub {
       font-size: 11px;
       margin-bottom: 6px;
+    }
+    .story-link {
+      margin: -4px 0 6px;
+      font-size: 12px;
     }
     .year {
       top: 10px;

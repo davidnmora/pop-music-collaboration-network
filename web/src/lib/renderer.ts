@@ -23,6 +23,8 @@ export interface FrameState {
   /** Links drawn brightest (between selected artists, or around the hovered one). */
   strong: Set<GLink> | null;
   selected: Set<GNode>;
+  /** Artists a story points at: labelled and ringed like selected ones, without the gold core. */
+  emphasis: Set<GNode>;
   hoverNode: GNode | null;
   hoverLink: GLink | null;
   /** Membership tethers to draw (both artists present in the era), or empty when switched off. */
@@ -165,7 +167,7 @@ export class Renderer {
         ctx.arc(x, y, r * 0.7, 0, Math.PI * 2);
         ctx.fill();
       }
-      if (node === f.hoverNode || f.selected.has(node)) {
+      if (node === f.hoverNode || f.selected.has(node) || f.emphasis.has(node)) {
         ctx.globalAlpha = 0.9;
         ctx.strokeStyle = '#ffd88a';
         ctx.lineWidth = 1.2;
@@ -240,8 +242,9 @@ export class Renderer {
       return x >= 0 && x <= f.width && y >= top && y <= bottom;
     };
 
-    // 1. Selected and hovered artists: full name, always.
+    // 1. Selected, emphasized and hovered artists: full name, always.
     const must = [...f.selected].filter((n) => view.degree.has(n));
+    for (const n of f.emphasis) if (view.degree.has(n) && !f.selected.has(n)) must.push(n);
     if (f.hoverNode && !must.includes(f.hoverNode)) must.push(f.hoverNode);
     for (const n of must) {
       if (!onScreen(n)) continue;
