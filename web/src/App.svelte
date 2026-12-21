@@ -13,11 +13,10 @@
     type GMember,
     type GNode,
     type Graph,
-    type Song,
   } from './lib/data';
   import { eraView, histogram, type EraView } from './lib/era';
   import { Renderer, distToLink, drawRadius, type Box, type Transform } from './lib/renderer';
-  import { loadFaceCredits, loadFaces, sourceParts, type FaceCredit, type FaceSet } from './lib/faces';
+  import { loadFaceCredits, loadFaceIds, loadFaces, sourceParts, type FaceCredit, type FaceSet } from './lib/faces';
   import Timeline from './lib/Timeline.svelte';
   import Search from './lib/Search.svelte';
   import Rankings from './lib/Rankings.svelte';
@@ -47,7 +46,12 @@
   let showRankings = $state(false);
   let rankMetric = $state<Metric>('collaborators');
   let pointer = $state({ x: 0, y: 0 });
-  let ticker = $state<{ song: Song; key: number }[]>([]);
+  /** Artists with a face cut-out, known without loading the images (tooltip, search). */
+  let faceIds = $state.raw<Set<string> | null>(null);
+  let optionsOpen = $state(false);
+  let optionsEl = $state<HTMLElement>();
+  let tipW = $state(0);
+  let tipH = $state(0);
   /** The open story and its step (0-based); the step drives the era, highlights, camera and rankings. */
   let story = $state.raw<Story | null>(null);
   let stepIndex = $state(0);
@@ -80,7 +84,7 @@
   let statsView: EraView | null = null;
   let statsAt = 0;
   const STATS_MS = 350;
-  const needStats = $derived(showRankings || !!hoverNode || selected.length === 1);
+  const needStats = $derived(showRankings || !!hoverNode || selected.length === 1 || !!(story && story.steps[stepIndex].rank));
   function computeStats(v: EraView) {
     stats = eraStats(v);
     statsView = v;
@@ -115,8 +119,18 @@
   const storyLinks = $derived(view ? storyTargets.links.filter((l) => view.linkSongs.has(l)) : []);
   const emphasis = $derived(new Set<GNode>([...storyNodes, ...storyLinks.flatMap((l) => [l.source, l.target])]));
 
+  // Hovering lights the graph only after a short pause, and gently (see dimTarget), so passing the pointer over
+  // stars on the way somewhere else does not flash the whole picture.
+  let hoverFocus = $state.raw<GNode | null>(null);
+  $effect(() => {
+    const n = hoverNode;
+    if (n === hoverFocus) return;
+    const t = setTimeout(() => (hoverFocus = n), n ? (hoverFocus ? 120 : 220) : 300);
+    return () => clearTimeout(t);
+  });
+
   // What stays lit: selected artists and their in-era collaborators, or the hovered artist's, plus the story's.
-  const focus = $derived(hoverNode && !selected.includes(hoverNode) ? [...selected, hoverNode] : selected);
+  const focus = $derived(hoverFocus && !selected.includes(hoverFocus) ? [...selected, hoverFocus] : selected);
   const lit = $derived.by(() => {
     if (!view || (focus.length === 0 && emphasis.size === 0)) return null;
     const around = [...focus, ...storyNodes];
@@ -133,7 +147,7 @@
     const between = selected.length >= 2;
     for (const n of focus)
       for (const l of n.links)
-        if (view.linkSongs.has(l) && (!between || (f.has(l.source) && f.has(l.target)) || n === hoverNode)) s.add(l);
+        if (view.linkSongs.has(l) && (!between || (f.has(l.source) && f.has(l.target)) || n === hoverFocus)) s.add(l);
     for (const n of storyNodes) for (const l of n.links) if (view.linkSongs.has(l)) s.add(l);
     return s;
   });
@@ -143,6 +157,14 @@
     return view.links.filter((l) => f.has(l.source) && f.has(l.target));
   });
 
+  // A selection or a story dims the rest fully; a hover alone, only half as much. The level eases in the draw loop.
+  const dimTarget = $derived(lit === null ? 0 : selected.length || emphasis.size ? 1 : 0.5);
+  let dimLevel = 0;
+  let dimLit: Set<GNode> | null = null;
+  let dimAt = 0;
+  const DIM_TAU = 160;
+
+  const wholeRange = $derived(!!graph && start <= graph.minYear && end >= graph.maxYear);
   const yearLabel = $derived(
     Math.floor(start) === Math.ceil(end) - 1 ? `${Math.floor(start)}` : `${Math.floor(start)}–${Math.ceil(end) - 1}`,
   );
@@ -187,7 +209,6 @@
       requestDraw();
     }).catch(() => {});
   });
-  const faceShown = (n: GNode | null | undefined) => !!n && showFaces && !!faceSet?.ids.has(n.id);
 
   let frameRequested = false;
   function requestDraw() {
@@ -198,14 +219,27 @@
       if (!view || !graph) return;
       const gliding = placeNodes(graph, now);
       if (gliding) requestDraw();
+      // Ease the dimming toward its target; keep the last lit set while fading back out.
+      if (lit) dimLit = lit;
+      const dt = dimAt ? Math.min(64, now - dimAt) : 16;
+      dimLevel += (dimTarget - dimLevel) * (reducedMotion ? 1 : 1 - Math.exp(-dt / DIM_TAU));
+      if (Math.abs(dimTarget - dimLevel) < 0.004) {
+        dimLevel = dimTarget;
+        dimAt = 0;
+      } else {
+        dimAt = now;
+        requestDraw();
+      }
+      if (dimLevel === 0 && !lit) dimLit = null;
       renderer.draw({
         width,
         height,
         dpr: devicePixelRatio || 1,
         transform,
         view,
-        lit,
-        strong,
+        lit: dimLit,
+        dim: dimLevel,
+        strong: lit ? strong : null,
         selected: new Set(selected),
         emphasis,
         hoverNode,
@@ -224,7 +258,7 @@
 
   $effect(() => {
     // Redraw whenever anything drawn changes.
-    void [view, lit, strong, emphasis, hoverNode, hoverLink, width, height, selected, playing, tween.kind, members, layoutMode, showFaces, faceSet];
+    void [view, lit, strong, dimTarget, emphasis, hoverNode, hoverLink, width, height, selected, playing, tween.kind, members, layoutMode, showFaces, faceSet];
     requestDraw();
   });
 
@@ -246,6 +280,9 @@
         requestDraw();
       });
     select(canvas).call(zoomBehavior).on('dblclick.zoom', null);
+    loadFaceIds()
+      .then((ids) => (faceIds = ids))
+      .catch(() => {});
     loadGraph().then((g) => {
       graph = g;
       start = g.minYear;
@@ -343,7 +380,6 @@
     if (!playing || !graph) return;
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
-    const prevEnd = end;
     const step = dt * speed;
     if (end + step >= graph.maxYear) {
       if (mode === 'drift') start = graph.maxYear - (end - start);
@@ -353,16 +389,7 @@
       end += step;
       if (mode === 'drift') start += step;
     }
-    passBy(prevEnd, end);
     raf = requestAnimationFrame(tick);
-  }
-
-  let tickerKey = 0;
-  function passBy(from: number, to: number) {
-    if (!graph) return;
-    const fresh = graph.songs.filter((s) => s.t >= from && s.t < to);
-    if (!fresh.length) return;
-    ticker = [...ticker, ...fresh.map((song) => ({ song, key: tickerKey++ }))].slice(-5);
   }
 
   function togglePlay() {
@@ -381,7 +408,6 @@
         end = Math.min(graph.maxYear, start + Math.max(1, Math.min(w, 10)));
       }
     }
-    ticker = [];
     playing = true;
     last = performance.now();
     raf = requestAnimationFrame(tick);
@@ -394,11 +420,9 @@
   }
 
   // Stories. Launching remembers the visitor's own state; exiting restores it (Finish ends on the whole era instead).
-  const tween = new EraTween((s, e, kind) => {
-    const prevEnd = end;
+  const tween = new EraTween((s, e) => {
     start = s;
     end = e;
-    if (kind === 'play') passBy(prevEnd, e);
   });
   type Saved = {
     start: number;
@@ -428,6 +452,8 @@
     if (!story)
       saved = { start, end, selected, mode, speed, showRankings, rankMetric, transform: { ...transform } };
     selected = [];
+    // The story card shows its own short ranking; the panel would cover the graph.
+    showRankings = false;
     story = s;
     enterStep(at, how);
   }
@@ -439,9 +465,6 @@
     stepIndex = i;
     const st = story.steps[i];
     const [s1, e1] = st.era;
-    showRankings = !!st.rank && !phone;
-    if (st.rank) rankMetric = st.rank;
-    ticker = [];
     if (st.playFrom !== undefined) {
       if ((how === 'forward' || how === 'replay') && !reducedMotion)
         tween.run('play', [s1, Math.max(s1 + 0.01, st.playFrom)], [s1, e1], (st.seconds ?? 8) * 1000);
@@ -487,7 +510,6 @@
     tween.stop();
     pause();
     story = null;
-    ticker = [];
     const s = saved;
     saved = null;
     if (finish) {
@@ -632,6 +654,10 @@
     const t = e.target;
     if (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement) return;
     if (t instanceof HTMLElement && t.isContentEditable) return;
+    if (optionsOpen && e.key === 'Escape') {
+      optionsOpen = false;
+      return;
+    }
     if (chooserOpen && e.key === 'Escape') {
       chooserOpen = false;
       return;
@@ -702,18 +728,53 @@
   }
 
   const year = (t: number) => Math.floor(t);
+  const fmt = (v: number) => v.toLocaleString('en-US');
+  const eraNote = $derived(wholeRange ? '' : ` in ${yearLabel}`);
+
+  // The story step's short leaderboard: the top three by its measure.
+  const storyRanking = $derived.by(() => {
+    const key = storyStep?.rank;
+    if (!key || !stats) return null;
+    const m = METRICS.find((x) => x.key === key)!;
+    const st = stats;
+    return {
+      label: m.label,
+      term: m.term,
+      rows: st.top[key].slice(0, 3).map((n) => ({ name: n.name, value: m.format(st.byNode.get(n)![key]) })),
+    };
+  });
+
+  // Keep the tooltip on screen: flip it to the other side of the pointer when it would overflow.
+  const tipPos = $derived.by(() => {
+    let x = pointer.x + 14;
+    let y = pointer.y + 14;
+    if (x + tipW > width - 8) x = Math.max(8, pointer.x - 14 - tipW);
+    if (y + tipH > height - 8) y = Math.max(8, Math.min(pointer.y - 14 - tipH, height - 8 - tipH));
+    return { x, y };
+  });
+
+  // Close the options menu on a click outside it.
+  $effect(() => {
+    if (!optionsOpen) return;
+    const away = (e: PointerEvent) => {
+      if (optionsEl && !optionsEl.contains(e.target as Node)) optionsOpen = false;
+    };
+    window.addEventListener('pointerdown', away, true);
+    return () => window.removeEventListener('pointerdown', away, true);
+  });
   const hoverInfo = $derived.by(() => {
     if (!view) return null;
     if (hoverNode) {
       const ls = hoverNode.links.filter((l) => view.linkSongs.has(l));
-      const names = ls
+      const collabs = ls
         .map((l) => other(l, hoverNode!))
-        .sort((a, b) => (view.degree.get(b) ?? 0) - (view.degree.get(a) ?? 0))
-        .map((n) => n.name);
+        .sort((a, b) => (view.degree.get(b) ?? 0) - (view.degree.get(a) ?? 0) || a.name.localeCompare(b.name));
+      const withFace = collabs.filter((n) => faceIds?.has(n.id));
+      const names = collabs.filter((n) => !faceIds?.has(n.id)).map((n) => n.name);
       const ms = hoverNode.members.filter((m) => shownMembers.has(m));
       const groups = ms.filter((m) => m.member === hoverNode).map((m) => m.group.name);
       const memberNames = ms.filter((m) => m.group === hoverNode).map((m) => m.member.name);
-      return { kind: 'node' as const, node: hoverNode, names, groups, memberNames };
+      return { kind: 'node' as const, node: hoverNode, count: collabs.length, withFace, names, groups, memberNames };
     }
     if (hoverLink) {
       const songs = hoverLink.songs.filter((s) => s.t >= start && s.t < end);
@@ -743,49 +804,42 @@
   ></canvas>
 
   <header bind:this={headerEl} onfocusin={() => opening && pause()}>
-    <h1>Hot 100 Constellations</h1>
+    <h1>Pop Star Collabs</h1>
     <p class="sub">
-      Who shared a billing on a Billboard Top {graph?.meta.topN ?? 20} hit{#if view}: {view.nodes.length} artists,
-        {view.links.length} collaborations in this era{/if}
+      Who shared a billing on a Billboard Top {graph?.meta.topN ?? 20} hit{#if view}: {fmt(view.nodes.length)} artists,
+        {fmt(view.links.length)} collaborations{eraNote}{/if}
     </p>
     {#if graph && !story}
-      <button class="story-link" onclick={openStories}>
-        ▸ {STORIES.length === 1 ? `Story: ${STORIES[0].title}` : 'Stories: guided walks through the graph'}
-      </button>
+      <p class="story-line">
+        Guided walk through:
+        {#each STORIES as st, i (st.id)}{i ? ' · ' : ' '}<button class="story-link" onclick={() => launchStory(st)}>{st.title}</button>{/each}
+      </p>
     {/if}
     {#if graph}
-      <Search nodes={graph.nodes} bind:selected />
+      <Search nodes={graph.nodes} faces={faceIds} bind:selected />
     {/if}
   </header>
 
   <div class="year" aria-live="polite" bind:this={yearEl}>{yearLabel}</div>
 
-  {#if ticker.length && (playing || tween.kind === 'play')}
-    <ol class="ticker">
-      {#each ticker as { song, key } (key)}
-        <li>{song.title} <span>· {song.credit} · {year(song.t)}</span></li>
-      {/each}
-    </ol>
-  {/if}
-
   {#if detail}
     <aside class="detail" aria-label="Artist details">
       <button class="close" aria-label="Close details" onclick={() => (selected = [])}>×</button>
       <div class="who">
-        {#if faceShown(detail.node)}{@render head(detail.node, 56)}{/if}
+        {#if faceIds?.has(detail.node.id)}{@render head(detail.node, 56)}{/if}
         <h2>{detail.node.name}</h2>
       </div>
       {#if detail.node.billedNames.filter((b) => b !== detail.node.name).length}
         <div class="billed">Also billed as {detail.node.billedNames.filter((b) => b !== detail.node.name).join(', ')}</div>
       {/if}
       <div class="meta">
-        {detail.collabs.length} collaborator{detail.collabs.length === 1 ? '' : 's'} · {detail.songCount} song{detail.songCount === 1 ? '' : 's'} in this era
+        {detail.collabs.length} collaborator{detail.collabs.length === 1 ? '' : 's'} · {detail.songCount} song{detail.songCount === 1 ? '' : 's'}{eraNote}
       </div>
       {#if detailStats && stats}
         <table class="stats">
           <tbody>
             {#each METRICS as m (m.key)}
-              <tr title={m.blurb}>
+              <tr title="{m.blurb}. {m.term}.">
                 <th scope="row">{m.label}</th>
                 <td class="v">{m.format(detailStats[m.key])}</td>
                 <td class={['r', { top: detailStats.rank[m.key] <= 10 }]}>#{detailStats.rank[m.key]} of {stats.n.toLocaleString('en-US')}</td>
@@ -853,27 +907,39 @@
   </div>
 
   {#if hoverInfo && !hoverFromList}
-    <div class="tip" style="left:{pointer.x + 14}px;top:{pointer.y + 14}px">
+    <div class="tip" style="left:{tipPos.x}px;top:{tipPos.y}px" bind:offsetWidth={tipW} bind:offsetHeight={tipH}>
       {#if hoverInfo.kind === 'node'}
         <div class="who">
-          {#if faceShown(hoverInfo.node)}{@render head(hoverInfo.node, 40)}{/if}
+          {#if faceIds?.has(hoverInfo.node.id)}{@render head(hoverInfo.node, 40)}{/if}
           <strong>{hoverInfo.node.name}</strong>
         </div>
-        <div class="meta">
-          {hoverInfo.names.length} collaborator{hoverInfo.names.length === 1 ? '' : 's'} in this era{#if hoverStats}{' · '}<span class={{ top: hoverStats.rank.collaborators <= 10 }}>#{hoverStats.rank.collaborators}</span>{/if}
+        <div class="count">
+          <strong>{hoverInfo.count} collaborator{hoverInfo.count === 1 ? '' : 's'}</strong><span class="when">{eraNote}</span>
         </div>
         {#if hoverStats && stats}
+          <div class="rankline">
+            <span class={{ top: hoverStats.rank.collaborators <= 10 }}>#{hoverStats.rank.collaborators}</span> for most
+            collaborators, of {fmt(stats.n)} artists
+          </div>
           <div class="stats">
             {#each METRICS.filter((m) => m.key !== 'collaborators' && !(m.key === 'bridge' && hoverStats.bridge < 0.0005)) as m (m.key)}
-              <span>{m.label}</span>
-              <span>{m.format(hoverStats[m.key])} · <span class={{ top: hoverStats.rank[m.key] <= 10 }}>#{hoverStats.rank[m.key]}</span></span>
+              <span title={m.term}>{m.label}</span>
+              <span class="v">{m.format(hoverStats[m.key])}</span>
+              <span>rank <span class={{ top: hoverStats.rank[m.key] <= 10 }}>#{hoverStats.rank[m.key]}</span></span>
             {/each}
-            <span class="of">
-              of {stats.n.toLocaleString('en-US')} artists · in a cluster of {hoverStats.cluster.toLocaleString('en-US')}
-            </span>
+            <span class="of">In a cluster of {fmt(hoverStats.cluster)} connected artists</span>
           </div>
         {/if}
-        <div class="names">{hoverInfo.names.slice(0, 8).join(', ')}{hoverInfo.names.length > 8 ? ', …' : ''}</div>
+        {#if hoverInfo.withFace.length}
+          <div class="faces">
+            {#each hoverInfo.withFace as n (n.id)}
+              <span class="face" title={n.name}>{@render head(n, 30)}<span>{n.short || n.name}</span></span>
+            {/each}
+          </div>
+        {/if}
+        {#if hoverInfo.names.length}
+          <div class="names">{hoverInfo.withFace.length ? 'And ' : ''}{hoverInfo.names.join(', ')}</div>
+        {/if}
         {#if hoverInfo.memberNames.length}
           <div class="member">Members: {hoverInfo.memberNames.join(', ')}</div>
         {/if}
@@ -894,6 +960,7 @@
       {story}
       index={stepIndex}
       play={storyPlay}
+      ranking={storyRanking}
       left={phone ? 10 : showRankings ? 352 : 20}
       right={phone ? 10 : 20}
       bottom={footerH + 10}
@@ -920,50 +987,39 @@
 
   <footer bind:this={footerEl} bind:offsetHeight={footerH}>
     <div class="controls">
-      <button
-        class="play"
-        onclick={() => {
-          stopStoryMotion();
-          togglePlay();
-        }}
-        aria-label={playing ? 'Pause' : 'Play'}>{playing ? '❚❚' : '▶'}</button>
-      <div class="group" role="group" aria-label="Play mode">
-        <button aria-pressed={mode === 'grow'} onclick={() => (mode = 'grow')} title="Keep the start, advance the end">Grow</button>
-        <button aria-pressed={mode === 'drift'} onclick={() => (mode = 'drift')} title="Slide a fixed-width window">Drift</button>
+      <div class="player" role="group" aria-label="Play through time">
+        <button
+          class={['play', { on: playing }]}
+          onclick={() => {
+            stopStoryMotion();
+            togglePlay();
+          }}
+          aria-label={playing ? 'Pause' : 'Play'}
+          title="Play (space)"><span class="icon" aria-hidden="true">{playing ? '❚❚' : '▶'}</span>{playing ? 'Pause' : 'Play'}</button
+        >
+        <div class="group" role="group" aria-label="Play mode">
+          <button
+            aria-pressed={mode === 'grow'}
+            onclick={() => (mode = 'grow')}
+            title="Keep the start year and add the years one after another, up to today">Play thru all</button
+          >
+          <button
+            aria-pressed={mode === 'drift'}
+            onclick={() => (mode = 'drift')}
+            title="Keep the window's width and slide it forward through the years">Slide time window</button
+          >
+        </div>
+        <div class="group" role="group" aria-label="Speed">
+          {#each SPEEDS as sp (sp)}
+            <button aria-pressed={speed === sp} onclick={() => (speed = sp)} title="{sp} years per second">{sp}×</button>
+          {/each}
+        </div>
       </div>
-      <div class="group" role="group" aria-label="Speed">
-        {#each [0.5, 1, 2, 4] as s (s)}
-          <button aria-pressed={speed === s} onclick={() => (speed = s)}>{s}×</button>
-        {/each}
-      </div>
-      <button
-        aria-pressed={showMembers}
-        onclick={() => (showMembers = !showMembers)}
-        title="Show dotted tethers between groups and their members (not collaborations)">Members</button
-      >
-      <button
-        aria-pressed={showFaces}
-        onclick={() => (showFaces = !showFaces)}
-        title="Show artists who have a photo as their head instead of a star">Faces</button
-      >
       <button
         aria-pressed={showRankings}
         onclick={() => (showRankings = !showRankings)}
-        title="Rank the era's artists by collaborators, shared songs, bridge and reach">Rankings</button
+        title="Rank the era's artists by collaborators, shared songs, go-between and closeness">Rankings</button
       >
-      <div class="group" role="group" aria-label="Layout">
-        <button
-          aria-pressed={layoutMode === 'moving'}
-          onclick={() => setLayoutMode('moving')}
-          title="Artists move through the years as their collaborations form">Moving</button
-        >
-        <button
-          aria-pressed={layoutMode === 'fixed'}
-          onclick={() => setLayoutMode('fixed')}
-          title="Every artist already in their final place">Fixed</button
-        >
-      </div>
-      <button onclick={resetView}>Reset view</button>
       <button
         bind:this={storyButton}
         aria-pressed={!!story}
@@ -972,7 +1028,56 @@
         onclick={() => (story ? exitStory() : openStories())}
         title={story ? 'Exit the story' : 'A guided walk through the graph'}>Story</button
       >
-      <button onclick={openAbout}>About</button>
+      <button onclick={resetView}>Reset view</button>
+      <div class="options" bind:this={optionsEl}>
+        <button aria-expanded={optionsOpen} aria-controls="options-menu" onclick={() => (optionsOpen = !optionsOpen)}
+          >Options ▾</button
+        >
+        {#if optionsOpen}
+          <div class="menu" id="options-menu" role="group" aria-label="Options">
+            <label class="check">
+              <input type="checkbox" bind:checked={showMembers} />
+              <span>
+                Draw group membership links
+                <small>Dotted lines from a group to its members. They are not collaborations.</small>
+              </span>
+            </label>
+            <label class="check">
+              <input type="checkbox" bind:checked={showFaces} />
+              <span>
+                Faces
+                <small>Show a photo in place of the star for the {faceIds ? faceIds.size : 'hundred or so'} artists who have one.</small>
+              </span>
+            </label>
+            <fieldset>
+              <legend>Layout</legend>
+              <label class="check">
+                <input type="radio" name="layout" checked={layoutMode === 'moving'} onchange={() => setLayoutMode('moving')} />
+                <span>
+                  Moving
+                  <small>Artists drift into place as their collaborations form, so each era shows the network as it
+                    stood then.</small>
+                </span>
+              </label>
+              <label class="check">
+                <input type="radio" name="layout" checked={layoutMode === 'fixed'} onchange={() => setLayoutMode('fixed')} />
+                <span>
+                  Fixed
+                  <small>Every artist stays in their final place, so the same spot means the same artist in every
+                    era.</small>
+                </span>
+              </label>
+            </fieldset>
+            <button
+              class="about-btn"
+              onclick={() => {
+                optionsOpen = false;
+                openAbout();
+              }}>About this map</button
+            >
+          </div>
+        {/if}
+      </div>
       {#if opening && playing}<span class="opening">Press space to pause</span>{/if}
       <span class="hint">Drag to pan, scroll to zoom, click an artist to select</span>
     </div>
@@ -998,7 +1103,7 @@
     onclick={(e) => e.target === aboutEl && aboutEl.close()}
   >
     <button class="close" aria-label="Close" onclick={() => aboutEl?.close()}>×</button>
-    <h2 id="about-title">About Hot 100 Constellations</h2>
+    <h2 id="about-title">About Pop Star Collabs</h2>
     <p>
       Each star is an artist; a thread between two stars means they shared a billing on a song that reached the
       Billboard Hot 100 top {graph?.meta.topN ?? 20}. The date is the song's debut week. Groups and their members are
@@ -1079,16 +1184,18 @@
     color: var(--dim);
     font-size: 13px;
   }
-  .story-link {
-    display: block;
+  .story-line {
     margin: -6px 0 10px;
+    color: var(--dim);
+    font-size: 13px;
+    pointer-events: auto;
+  }
+  .story-link {
     padding: 2px 0;
     border: none;
     background: none;
     color: #ffe2a8;
     font-size: 13px;
-    opacity: 0.85;
-    pointer-events: auto;
   }
   .story-link:hover {
     background: none;
@@ -1136,24 +1243,6 @@
     color: rgba(243, 236, 220, 0.85);
     pointer-events: none;
     font-variant-numeric: tabular-nums;
-  }
-  .ticker {
-    position: absolute;
-    right: 24px;
-    top: 86px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    text-align: right;
-    font-size: 13px;
-    pointer-events: none;
-  }
-  .ticker li {
-    animation: in 0.4s ease-out;
-    opacity: 0.85;
-  }
-  .ticker li span {
-    color: var(--dim);
   }
   @keyframes in {
     from {
@@ -1370,7 +1459,8 @@
   }
   .tip {
     position: fixed;
-    max-width: 340px;
+    width: max-content;
+    max-width: 380px;
     padding: 8px 10px;
     background: var(--panel);
     border: 1px solid var(--line);
@@ -1379,22 +1469,67 @@
     pointer-events: none;
     backdrop-filter: blur(6px);
   }
-  .tip .meta,
+  .tip .who strong {
+    font-size: 15px;
+  }
+  .tip .count {
+    margin-top: 2px;
+  }
+  .tip .count strong {
+    color: #ffd88a;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .tip .count .when,
+  .tip .rankline,
   .tip .names {
     color: var(--dim);
   }
+  .tip .rankline {
+    font-size: 12px;
+  }
   .tip .stats {
     display: grid;
-    grid-template-columns: auto auto;
+    grid-template-columns: auto auto auto;
     justify-content: start;
     column-gap: 10px;
-    margin: 4px 0 2px;
+    margin: 6px 0 4px;
     font-size: 12px;
     color: var(--dim);
     font-variant-numeric: tabular-nums;
   }
+  .tip .stats .v {
+    color: var(--ink);
+    text-align: right;
+  }
   .tip .stats .of {
     grid-column: 1 / -1;
+  }
+  .tip .faces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    margin: 6px 0 4px;
+  }
+  .tip .face {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 44px;
+    font-size: 10px;
+    color: var(--dim);
+    text-align: center;
+    line-height: 1.15;
+    overflow: hidden;
+  }
+  .tip .face > span:last-child {
+    max-width: 44px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tip .head {
+    border-radius: 50%;
   }
   .tip .member {
     margin-top: 4px;
@@ -1414,13 +1549,94 @@
     gap: 12px;
     font-size: 13px;
   }
+  .player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 10px 4px 4px;
+    border: 1px solid rgba(243, 196, 107, 0.3);
+    border-radius: 26px;
+    background: rgba(243, 196, 107, 0.06);
+  }
   .play {
-    width: 40px;
-    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px 0 16px;
+    border: none;
+    border-radius: 22px;
+    background: #f3c46b;
+    color: #1a1305;
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 0 18px rgba(243, 196, 107, 0.35);
+  }
+  .play:hover {
+    background: #ffd88a;
+  }
+  .play.on {
+    background: rgba(243, 196, 107, 0.25);
+    color: #ffe2a8;
+    box-shadow: none;
+  }
+  .play .icon {
+    font-size: 15px;
+    width: 1em;
+    text-align: center;
+  }
+  .play:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
   }
   .group {
     display: flex;
     gap: 2px;
+  }
+  .options {
+    position: relative;
+  }
+  .options .menu {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    width: 320px;
+    padding: 10px 12px;
+    background: #0a0e1e;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    z-index: 5;
+  }
+  .check {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .check input {
+    margin-top: 2px;
+    accent-color: #f3c46b;
+  }
+  .check small {
+    display: block;
+    color: var(--dim);
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .options fieldset {
+    margin: 0 0 8px;
+    padding: 0;
+    border: none;
+  }
+  .options legend {
+    margin-bottom: 4px;
+    color: var(--dim);
+    font-size: 12px;
+  }
+  .about-btn {
+    width: 100%;
   }
   .hint {
     color: var(--dim);
@@ -1440,8 +1656,11 @@
       font-size: 11px;
       margin-bottom: 6px;
     }
-    .story-link {
+    .story-line {
       margin: -4px 0 6px;
+      font-size: 12px;
+    }
+    .story-link {
       font-size: 12px;
     }
     .year {
@@ -1449,15 +1668,26 @@
       right: 12px;
       font-size: 22px;
     }
-    .ticker {
-      display: none;
-    }
     footer {
       padding: 6px 10px 8px;
     }
     .controls {
       flex-wrap: wrap;
       gap: 6px 8px;
+    }
+    .player {
+      flex-wrap: wrap;
+      border-radius: 12px;
+    }
+    .play {
+      height: 40px;
+    }
+    .options .menu {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: 150px;
+      width: auto;
     }
     .hint {
       display: none;

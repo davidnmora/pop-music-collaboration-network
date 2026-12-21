@@ -63,10 +63,10 @@
   <h2>Rankings in this era</h2>
   <div class="metrics" role="group" aria-label="Metric">
     {#each METRICS as m (m.key)}
-      <button aria-pressed={metric === m.key} onclick={() => (metric = m.key)}>{m.label}</button>
+      <button aria-pressed={metric === m.key} onclick={() => (metric = m.key)} title="{m.blurb}. {m.term}.">{m.label}</button>
     {/each}
   </div>
-  <p class="blurb">{info.blurb}</p>
+  <p class="blurb">{info.blurb}. <span class="term">{info.term}.</span></p>
   {#if stats}
     <ol>
       {#each rows.top as r (r.node.id)}
@@ -120,6 +120,7 @@
   }
   .metrics {
     display: flex;
+    flex-wrap: wrap;
     gap: 2px;
   }
   .metrics button {
@@ -133,6 +134,10 @@
     color: var(--dim);
     font-size: 12px;
     line-height: 1.35;
+  }
+  .term {
+    opacity: 0.7;
+    font-style: italic;
   }
   ol {
     margin: 0;

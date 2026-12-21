@@ -159,19 +159,33 @@ export function eraStats(view: EraView): EraStats {
 
 const count = (v: number) => String(Math.round(v));
 
-export const METRICS: { key: Metric; label: string; blurb: string; format: (v: number) => string }[] = [
-  { key: 'collaborators', label: 'Collaborators', blurb: 'Artists they shared a billing with', format: count },
-  { key: 'songs', label: 'Shared songs', blurb: 'Hits made with someone else', format: count },
+export const METRICS: { key: Metric; label: string; blurb: string; term: string; format: (v: number) => string }[] = [
+  {
+    key: 'collaborators',
+    label: 'Collaborators',
+    blurb: 'Artists they shared a billing with',
+    term: 'Degree: the number of distinct artists linked to this one',
+    format: count,
+  },
+  {
+    key: 'songs',
+    label: 'Shared songs',
+    blurb: 'Hits made with someone else',
+    term: 'Distinct collaborative songs over all of this artist\'s links',
+    format: count,
+  },
   {
     key: 'bridge',
-    label: 'Bridge',
-    blurb: 'How often the shortest chain between two other artists runs through them',
+    label: 'Go-between',
+    blurb: 'How often the shortest chain of collaborations between two other artists runs through them',
+    term: 'Betweenness centrality (normalized, unweighted): the share of shortest paths between pairs of other artists that pass through this one',
     format: (v) => (v < 0.0005 ? '0%' : `${(v * 100).toFixed(1)}%`),
   },
   {
     key: 'reach',
-    label: 'Reach',
-    blurb: 'How few steps they are from everyone else',
+    label: 'Closeness',
+    blurb: 'How few collaboration steps separate them from everyone else (0 to 100)',
+    term: 'Harmonic closeness centrality (normalized): the mean of 1 / distance to every other artist in the era, unreachable artists counting 0',
     format: (v) => String(Math.round(v * 100)),
   },
 ];

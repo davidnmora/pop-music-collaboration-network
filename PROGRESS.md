@@ -13,6 +13,7 @@ Stage-by-stage detail is in the git history.
 | 4. Smooth motion | done | 70 yearly keyframes within the movement targets; Moving / Fixed switch; bloom-in |
 | 5. Polish and release | done | Anchor labels, detail panel, shareable URL, opening, About, phone layout, GitHub Pages |
 | 6. Stats, stories, faces | done (2026-12-20) | Per-era network stats and Rankings panel; story player and a first story; Faces toggle (107 heads from the data repo) |
+| 7. UI pass | done (2026-12-21) | Title "Pop Star Collabs"; no song ticker; gentle delayed hover dim; grouped player, big Play and timeline handles, Options menu; Go-between / Closeness names; story card shows a top 3 instead of the Rankings panel; richer search and tooltip |
 | Gender | TODO, low priority | Every node `unknown` |
 
 ## Rules settled with David
@@ -38,6 +39,12 @@ These refine the decisions in PLAN.md and are already applied in the data.
   they fit. Short names live in the data repo (`artists/data/curated/short_names.csv`).
 
 ## Notes for the next session
+
+- Dimming: `FrameState.dim` (0..1) grades how far the unlit fade. A hover alone targets 0.5 after a 220 ms pause, a
+  selection or story 1; `App.svelte` eases toward it (`DIM_TAU`) and keeps the last lit set while fading out.
+- Metrics: `bridge` and `reach` keep their keys (URL `rank=`, stories) but show as "Go-between" and "Closeness";
+  `METRICS[].term` holds the precise graph term for tooltips.
+- Face ids (`loadFaceIds`) load at start for the tooltip, search and detail panel, whatever the Faces switch says.
 
 - Deploy: `.github/workflows/pages.yml` builds `web/` from the committed data and publishes it; no Python in CI.
 - URL state: `from`, `to`, `a` (artist ids), `layout=fixed`, `members=0`, `mode=drift`, `speed`, `rank=<metric>`, `story=<id>` + `step=<n>`, `faces=1`; any of them skips the opening.

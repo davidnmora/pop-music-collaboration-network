@@ -141,9 +141,11 @@
         onpointerdown={(e) => begin(e, kind)}
         onkeydown={(e) => key(e, kind)}
       >
-        <rect class="hit" x="-8" y={barTop - 6} width="16" height={barBottom - barTop + 12} />
+        <rect class="hit" x="-18" y="0" width="36" height={barBottom + 8} />
         <line y1={barTop - 4} y2={barBottom} />
-        <circle cy={barBottom} r="5" />
+        <rect class="grip" x="-7" y={(barTop + barBottom) / 2 - 15} width="14" height="30" rx="5" />
+        <line class="notch" x1="-2" x2="-2" y1={(barTop + barBottom) / 2 - 7} y2={(barTop + barBottom) / 2 + 7} />
+        <line class="notch" x1="2" x2="2" y1={(barTop + barBottom) / 2 - 7} y2={(barTop + barBottom) / 2 + 7} />
       </g>
     {/each}
   </svg>
@@ -188,8 +190,19 @@
     stroke: var(--accent);
     stroke-width: 2;
   }
-  .handle circle {
+  .handle .grip {
     fill: var(--accent);
+    stroke: rgba(3, 4, 10, 0.6);
+    filter: drop-shadow(0 0 4px rgba(243, 196, 107, 0.5));
+    transition: transform 0.12s;
+  }
+  .handle:hover .grip,
+  .handle:focus-visible .grip {
+    fill: #ffd88a;
+  }
+  .handle .notch {
+    stroke: rgba(30, 22, 5, 0.8);
+    stroke-width: 1.2;
   }
   .handle:focus-visible,
   .window:focus-visible {

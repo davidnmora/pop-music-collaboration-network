@@ -46,6 +46,11 @@ function creditsFor(graph: Graph, j: FacesJson): FaceCredit[] {
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/** Ids of the artists that have a face (no images fetched), for the tooltip and search. */
+export async function loadFaceIds(): Promise<Set<string>> {
+  return new Set(Object.keys((await fetchJson()).faces));
+}
+
 /** Credits for the faces in the graph, alphabetical. */
 export async function loadFaceCredits(graph: Graph): Promise<FaceCredit[]> {
   return creditsFor(graph, await fetchJson());

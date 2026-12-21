@@ -12,13 +12,15 @@
     right: number;
     bottom: number;
     el?: HTMLElement;
+    /** A short leaderboard for the step's measure, in place of the Rankings panel. */
+    ranking: { label: string; term: string; rows: { name: string; value: string }[] } | null;
     onnext: () => void;
     onback: () => void;
     onplay: () => void;
     onexit: () => void;
   }
 
-  let { story, index, play, left, right, bottom, el = $bindable(), onnext, onback, onplay, onexit }: Props = $props();
+  let { story, index, play, left, right, bottom, el = $bindable(), ranking, onnext, onback, onplay, onexit }: Props = $props();
 
   const step = $derived(story.steps[index]);
   const last = $derived(index === story.steps.length - 1);
@@ -42,6 +44,12 @@
       <p>{p}</p>
     {/each}
   </div>
+  {#if ranking && ranking.rows.length}
+    <div class="ranking" title={ranking.term}>
+      <span class="label">Top by {ranking.label.toLowerCase()}:</span>
+      {#each ranking.rows as r, i (r.name)}<span class="r"><span class="n">{i + 1}.</span> {r.name} <span class="v">{r.value}</span></span>{/each}
+    </div>
+  {/if}
   <div class="buttons">
     <button onclick={onback} disabled={index === 0} title="Previous step (←)">← Back</button>
     {#if play}
@@ -127,6 +135,24 @@
     margin: 0 0 8px;
     font-size: 14.5px;
     line-height: 1.5;
+  }
+  .ranking {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    margin: 2px 0 10px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .ranking .label {
+    color: var(--dim);
+  }
+  .ranking .n,
+  .ranking .v {
+    color: var(--dim);
   }
   .buttons {
     display: flex;

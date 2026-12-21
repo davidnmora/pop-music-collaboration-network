@@ -20,6 +20,8 @@ export interface FrameState {
   view: EraView;
   /** Nodes kept bright; null means everything is lit. */
   lit: Set<GNode> | null;
+  /** How strongly artists outside `lit` are dimmed, 0 (not at all) to 1 (fully); eased by the caller. */
+  dim: number;
   /** Links drawn brightest (between selected artists, or around the hovered one). */
   strong: Set<GLink> | null;
   selected: Set<GNode>;
@@ -83,7 +85,7 @@ export class Renderer {
   private faceKey: number[] = [];
   private faceX: number[] = [];
   private faceY: number[] = [];
-  private faceDim: boolean[] = [];
+  private faceDim: number[] = [];
 
   constructor(private canvas: HTMLCanvasElement) {
     this.ctx = canvas.getContext('2d')!;
@@ -108,6 +110,8 @@ export class Renderer {
     const sy = (y: number) => y * k + ty;
     const { view } = f;
     const end = view.end;
+    // Alpha multiplier for something outside `lit`, given its multiplier at full dimming.
+    const fade = (full: number) => 1 + (full - 1) * f.dim;
 
     // Links: threads of light.
     ctx.globalCompositeOperation = 'lighter';
@@ -124,7 +128,7 @@ export class Renderer {
         width += 1.2 * flare;
       }
       const isStrong = f.strong?.has(l) ?? false;
-      if (f.lit && !isStrong && !(f.lit.has(l.source) && f.lit.has(l.target))) a *= 0.15;
+      if (f.lit && !isStrong && !(f.lit.has(l.source) && f.lit.has(l.target))) a *= fade(0.15);
       if (isStrong) {
         a = Math.max(a, 0.75);
         width += 0.6;
@@ -157,7 +161,7 @@ export class Renderer {
     ctx.lineWidth = 1;
     for (const m of f.members) {
       let a = 0.4;
-      if (f.lit && !(f.lit.has(m.member) && f.lit.has(m.group))) a *= 0.2;
+      if (f.lit && !(f.lit.has(m.member) && f.lit.has(m.group))) a *= fade(0.2);
       ctx.strokeStyle = `rgba(150,230,215,${a})`;
       ctx.beginPath();
       ctx.moveTo(sx(m.member.x), sy(m.member.y));
@@ -179,7 +183,7 @@ export class Renderer {
       const y = sy(node.y);
       const margin = face ? 50 + r : 50;
       if (x < -margin || y < -margin || x > f.width + margin || y > f.height + margin) continue;
-      const dim = f.lit !== null && !f.lit.has(node);
+      const dim = f.lit !== null && !f.lit.has(node) ? f.dim : 0;
       if (face) {
         const i = nFaces++;
         this.faceNodes[i] = node;
@@ -189,10 +193,10 @@ export class Renderer {
         this.faceDim[i] = dim;
         // Draw order: dimmed under lit, ringed artists on top, smaller under bigger within each.
         const ringed = node === f.hoverNode || f.selected.has(node) || f.emphasis.has(node);
-        this.faceKey[i] = this.faceW[i] + (dim ? 0 : 1e4) + (ringed ? 2e4 : 0);
-        let glowA = dim ? 0.05 : 0.3;
+        this.faceKey[i] = this.faceW[i] + (dim > 0 ? 0 : 1e4) + (ringed ? 2e4 : 0);
+        let glowA = 0.3 - 0.25 * dim;
         let glowR = r * 1.9;
-        if (age < FLARE_YEARS && f.flare && !dim) {
+        if (age < FLARE_YEARS && f.flare && dim < 0.5) {
           const flare = 1 - age / FLARE_YEARS;
           glowA += 0.4 * flare;
           glowR *= 1 + 0.6 * flare;
@@ -201,16 +205,16 @@ export class Renderer {
         ctx.drawImage(this.glow, x - glowR, y - glowR, glowR * 2, glowR * 2);
         continue;
       }
-      let glowA = dim ? 0.08 : 0.45;
+      let glowA = 0.45 - 0.37 * dim;
       let glowR = r * 4;
-      if (age < FLARE_YEARS && f.flare && !dim) {
+      if (age < FLARE_YEARS && f.flare && dim < 0.5) {
         const flare = 1 - age / FLARE_YEARS;
         glowA += 0.5 * flare;
         glowR *= 1 + 1.2 * flare;
       }
       ctx.globalAlpha = glowA;
       ctx.drawImage(this.glow, x - glowR, y - glowR, glowR * 2, glowR * 2);
-      ctx.globalAlpha = dim ? 0.3 : 1;
+      ctx.globalAlpha = 1 - 0.7 * dim;
       const core = f.selected.has(node) ? '#ffd88a' : '#f4f1ff';
       if (node.type === 'group') {
         ctx.strokeStyle = core;
@@ -255,7 +259,7 @@ export class Renderer {
       if (w < 0.5) continue;
       const s = w / FACE_BOX;
       const x = this.faceX[i], y = this.faceY[i];
-      ctx.globalAlpha = this.faceDim[i] ? 0.28 : 1;
+      ctx.globalAlpha = 1 - 0.72 * this.faceDim[i];
       ctx.drawImage(img, x - s / 2, y - s * HEAD_CY, s, s);
       if (node === f.hoverNode || f.selected.has(node) || f.emphasis.has(node)) {
         ctx.globalAlpha = 0.9;
@@ -284,6 +288,9 @@ export class Renderer {
     const placed: Box[] = [...f.avoid];
     const free = (b: Box) => b[0] >= 0 && b[2] <= f.width && b[1] >= top && b[3] <= bottom && !placed.some((p) => overlap(b, p));
     const visible = (n: GNode) => f.lit === null || f.lit.has(n);
+    // Under a light dim (hover) the unlit keep their labels, faded; under a full one (selection, story) they drop.
+    const hideUnlit = f.dim > 0.6;
+    const labelAlpha = (n: GNode, a: number) => (visible(n) ? a : a * (1 - 0.7 * f.dim));
     ctx.textBaseline = 'middle';
     ctx.shadowColor = 'rgba(0,0,0,0.9)';
 
@@ -373,13 +380,12 @@ export class Renderer {
       }
       const text = n.short || n.name;
       const size = Math.round((12 + 6 * Math.sqrt(n.points / lead.get(n)!)) * screen);
-      const lit = visible(n);
       const b = place(n, text, size, 500, [4, 16, 30, 46]);
-      if (b) write(text, b[0] + 2, (b[1] + b[3]) / 2, size, 500, lit ? 'rgba(246,242,232,0.95)' : 'rgba(246,242,232,0.3)');
+      if (b) write(text, b[0] + 2, (b[1] + b[3]) / 2, size, 500, `rgba(246,242,232,${labelAlpha(n, 0.95)})`);
     }
     // Off-screen anchors pin to the nearest edge, with an arrow toward the star.
     for (const n of offscreen) {
-      if (!visible(n)) continue;
+      if (!visible(n) && hideUnlit) continue;
       const text = n.short || n.name;
       const size = 12;
       ctx.font = `500 ${size}px system-ui, sans-serif`;
@@ -396,7 +402,7 @@ export class Renderer {
       const b: Box = [lx - 2, ly - size / 2 - 1, lx + tw + 2, ly + size / 2 + 1];
       if (placed.some((p) => overlap(b, p))) continue;
       placed.push(b);
-      write(label, lx, ly, size, 500, 'rgba(246,242,232,0.55)');
+      write(label, lx, ly, size, 500, `rgba(246,242,232,${labelAlpha(n, 0.55)})`);
     }
 
     // 3. Other artists significant now, small, only where they fit.
@@ -404,7 +410,7 @@ export class Renderer {
     const score = (n: GNode) => view.degree.get(n)! * (1 + recent(n));
     const anchorSet = new Set(anchors);
     const rest = view.nodes
-      .filter((n) => !anchorSet.has(n) && !must.includes(n) && visible(n) && onScreen(n))
+      .filter((n) => !anchorSet.has(n) && !must.includes(n) && (visible(n) || !hideUnlit) && onScreen(n))
       .map((n) => [n, score(n)] as const)
       .filter(([, s]) => s >= 3)
       .sort((a, b) => b[1] - a[1] || (a[0].id < b[0].id ? -1 : 1));
@@ -416,7 +422,7 @@ export class Renderer {
       const b = place(n, n.name, size, 400, [3]);
       if (!b) continue;
       count++;
-      write(n.name, b[0] + 2, (b[1] + b[3]) / 2, size, 400, 'rgba(205,210,232,0.7)');
+      write(n.name, b[0] + 2, (b[1] + b[3]) / 2, size, 400, `rgba(205,210,232,${labelAlpha(n, 0.7)})`);
     }
   }
 

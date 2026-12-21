@@ -4,9 +4,17 @@
   interface Props {
     nodes: GNode[];
     selected: GNode[];
+    /** Artist ids with a face cut-out, shown beside their name. */
+    faces: Set<string> | null;
   }
 
-  let { nodes, selected = $bindable() }: Props = $props();
+  let { nodes, selected = $bindable(), faces }: Props = $props();
+  const plural = (n: number, one: string, many = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
+  const years = (n: GNode) => {
+    const a = n.firstCollab.slice(0, 4);
+    const b = n.lastCollab.slice(0, 4);
+    return a === b ? a : `${a}–${b}`;
+  };
 
   let query = $state('');
   let active = $state(0);
@@ -85,8 +93,18 @@
       {#each matches as n, i (n.id)}
         <li role="option" aria-selected={i === active}>
           <button class={{ active: i === active }} onmousedown={(e) => e.preventDefault()} onclick={() => pick(n)}>
-            <span>{n.name}</span>
-            <span class="count">{n.collaborators}</span>
+            {#if faces?.has(n.id)}
+              <span class="head" aria-hidden="true"><img src="faces/{n.id}.webp" alt="" /></span>
+            {:else}
+              <span class="dot" aria-hidden="true"></span>
+            {/if}
+            <span class="text">
+              <span class="name">{n.name}</span>
+              <span class="facts">
+                <strong>{plural(n.collaborators, 'collaborator')}</strong> · {plural(n.collabSongs, 'shared hit')} ·
+                {years(n)}
+              </span>
+            </span>
           </button>
         </li>
       {/each}
@@ -151,17 +169,56 @@
   li button {
     width: 100%;
     display: flex;
-    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px;
     border: none;
     background: none;
     text-align: left;
   }
+  .text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .facts {
+    color: var(--dim);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .facts strong {
+    color: #ffe2a8;
+    font-weight: 600;
+  }
+  .head,
+  .dot {
+    flex: none;
+    width: 28px;
+    height: 28px;
+  }
+  .head {
+    position: relative;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+  .head img {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    left: -14px;
+    top: -10px;
+    filter: grayscale(1) contrast(1.1);
+  }
+  .dot {
+    background: radial-gradient(circle, #f4f1ff 0 4px, rgba(180, 195, 255, 0.35) 5px, transparent 12px);
+  }
   li button.active,
   li button:hover {
     background: rgba(255, 255, 255, 0.1);
-  }
-  .count {
-    color: var(--dim);
-    font-size: 12px;
   }
 </style>

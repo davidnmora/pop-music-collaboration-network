@@ -18,7 +18,7 @@ export interface StoryStep {
   links?: [string, string][];
   /** Camera: fit these artists and their collaborators ('highlight' = the highlighted ones); default, the whole graph. */
   focus?: string[] | 'highlight';
-  /** Open the rankings on this measure. */
+  /** Show the top artists by this measure in the story card. */
   rank?: Metric;
 }
 
@@ -112,7 +112,7 @@ export const STORIES: Story[] = [
         focus: ['jennifer-lopez', 'll-cool-j'],
       },
       {
-        title: 'Measuring the middle: the bridge',
+        title: 'Measuring the middle: the go-between',
         text: [
           'By the end of 2004 a third of all artists sit in one connected cluster. Now "center" can be measured: take every pair of artists, find the shortest chain of collaborations between them, and count how often someone is on it.',
           'Diddy is on 5.6% of those chains, ahead of R. Kelly at 3.6%. He also has the most collaborators, 22.',
@@ -128,7 +128,7 @@ export const STORIES: Story[] = [
         title: 'Lil Wayne arrives',
         text: [
           'Until late 2006 Lil Wayne sits in a small cluster of six. "Make It Rain", with Fat Joe, connects him to the main one.',
-          'Three years later he has the most collaborators of anyone, 27. By the end of 2012 he is also the top bridge, and he has held both places ever since.',
+          'Three years later he has the most collaborators of anyone, 27. By the end of 2012 he is also the top go-between, and he has held both places ever since.',
         ],
         era: [1958, 2013],
         playFrom: 2005,
@@ -180,7 +180,7 @@ export const STORIES: Story[] = [
         title: 'The 2020s: Drake',
         text: [
           'So far this decade the center is Drake, with 30 collaborators, almost twice as many as anyone else (Travis Scott and Kendrick Lamar have 16), and 15.5% of the shortest chains.',
-          'Next as bridges are The Weeknd and Post Malone. They have fewer collaborators, 11 and 8, but theirs are spread across parts of the graph that are otherwise far apart.',
+          'Next as go-betweens are The Weeknd and Post Malone. They have fewer collaborators, 11 and 8, but theirs are spread across parts of the graph that are otherwise far apart.',
         ],
         era: [2020, 2027],
         highlight: ['drake', 'the-weeknd', 'post-malone'],
@@ -190,7 +190,7 @@ export const STORIES: Story[] = [
       {
         title: 'So who is at the center?',
         text: [
-          'Over the whole history, Lil Wayne: 59 collaborators, the top bridge and the shortest reach to everyone else. Nicki Minaj and Drake follow, and Drake has by far the most shared hits, 90.',
+          'Over the whole history, Lil Wayne: 59 collaborators, the top go-between and the closest to everyone else. Nicki Minaj and Drake follow, and Drake has by far the most shared hits, 90.',
           'Today 630 of 1,094 artists, 58%, are joined in one cluster that did not exist before the late 1990s. Open Rankings to see where anyone stands, in any era.',
         ],
         era: [1958, 2027],
