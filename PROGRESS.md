@@ -40,7 +40,7 @@ These refine the decisions in PLAN.md and are already applied in the data.
 
 ## Notes for the next session
 
-- Dimming: `FrameState.dim` (0..1) grades how far the unlit fade. A hover alone targets 0.5 after a 220 ms pause, a
+- Dimming: `FrameState.dim` (0..1) grades how far the unlit fade. A hover alone targets 0.5 after a 220 ms pause (leaving lets go at once, then fades), a
   selection or story 1; `App.svelte` eases toward it (`DIM_TAU`) and keeps the last lit set while fading out.
 - Metrics: `bridge` and `reach` keep their keys (URL `rank=`, stories) but show as "Go-between" and "Closeness";
   `METRICS[].term` holds the precise graph term for tooltips.

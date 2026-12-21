@@ -127,7 +127,12 @@
   $effect(() => {
     const n = hoverNode;
     if (n === hoverFocus) return;
-    const t = setTimeout(() => (hoverFocus = n), n ? (hoverFocus ? 120 : 220) : 300);
+    // Leaving an artist lets go at once (the dimming still fades out); arriving waits a moment.
+    if (!n) {
+      hoverFocus = null;
+      return;
+    }
+    const t = setTimeout(() => (hoverFocus = n), hoverFocus ? 120 : 220);
     return () => clearTimeout(t);
   });
 
@@ -914,14 +919,6 @@
             <span class={{ top: hoverStats.rank.collaborators <= 10 }}>#{hoverStats.rank.collaborators}</span> for most
             collaborators, of {fmt(stats.n)} artists
           </div>
-          <div class="stats">
-            {#each METRICS.filter((m) => m.key !== 'collaborators' && !(m.key === 'bridge' && hoverStats.bridge < 0.0005)) as m (m.key)}
-              <span title={m.term}>{m.label}</span>
-              <span class="v">{m.format(hoverStats[m.key])}</span>
-              <span>rank <span class={{ top: hoverStats.rank[m.key] <= 10 }}>#{hoverStats.rank[m.key]}</span></span>
-            {/each}
-            <span class="of">In a cluster of {fmt(hoverStats.cluster)} connected artists</span>
-          </div>
         {/if}
         {#if hoverInfo.withFace.length}
           <div class="faces">
@@ -1425,23 +1422,6 @@
   }
   .tip .rankline {
     font-size: 12px;
-  }
-  .tip .stats {
-    display: grid;
-    grid-template-columns: auto auto auto;
-    justify-content: start;
-    column-gap: 10px;
-    margin: 6px 0 4px;
-    font-size: 12px;
-    color: var(--dim);
-    font-variant-numeric: tabular-nums;
-  }
-  .tip .stats .v {
-    color: var(--ink);
-    text-align: right;
-  }
-  .tip .stats .of {
-    grid-column: 1 / -1;
   }
   .tip .faces {
     display: flex;
