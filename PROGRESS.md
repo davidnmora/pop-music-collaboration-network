@@ -13,7 +13,7 @@ Stage-by-stage detail is in the git history.
 | 4. Smooth motion | done | 70 yearly keyframes within the movement targets; Moving / Fixed switch; bloom-in |
 | 5. Polish and release | done | Anchor labels, detail panel, shareable URL, opening, About, phone layout, GitHub Pages |
 | 6. Stats, stories, faces | done (2026-12-20) | Per-era network stats and Rankings panel; story player and a first story; Faces toggle (107 heads from the data repo) |
-| 7. UI pass | done (2026-12-21) | Title "Pop Star Collabs"; no song ticker; gentle delayed hover dim; grouped player, big Play and timeline handles, Options menu; Go-between / Closeness names; story card shows a top 3 instead of the Rankings panel; richer search and tooltip |
+| 7. UI pass | done (2026-12-21) | Title "Pop Star Collabs"; no song ticker; gentle delayed hover dim; grouped player, big Play and timeline handles, Options menu (no Story or Reset view buttons; speeds in years per second); stars and threads toned down under Faces; Go-between / Closeness names; story card shows a top 3 instead of the Rankings panel; richer search and tooltip |
 | Gender | TODO, low priority | Every node `unknown` |
 
 ## Rules settled with David
@@ -47,7 +47,7 @@ These refine the decisions in PLAN.md and are already applied in the data.
 - Face ids (`loadFaceIds`) load at start for the tooltip, search and detail panel, whatever the Faces switch says.
 
 - Deploy: `.github/workflows/pages.yml` builds `web/` from the committed data and publishes it; no Python in CI.
-- URL state: `from`, `to`, `a` (artist ids), `layout=fixed`, `members=0`, `mode=drift`, `speed`, `rank=<metric>`, `story=<id>` + `step=<n>`, `faces=1`; any of them skips the opening.
+- URL state: `from`, `to`, `a` (artist ids), `layout=fixed`, `members=0`, `mode=drift`, `speed` (years per second: 2, 5 or 10), `rank=<metric>`, `story=<id>` + `step=<n>`, `faces=1`; any of them skips the opening.
 
 - Credits, artists and membership are no longer built here: `foundational-billboard-hits-data` `make network` writes `data/input/`. A rebuild from it was byte-identical to before the move (graph.json md5 bde3855f…, layout.json 21e6b9aa…).
 - Python 3.9 in `.venv`; Node 20 in `web/` (TypeScript pinned to 5 for svelte-check).

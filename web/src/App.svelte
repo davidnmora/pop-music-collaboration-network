@@ -25,12 +25,15 @@
   import { STORIES, type Story, type StoryStep } from './lib/stories';
   import { EraTween, focusIds, stepTargets } from './lib/storyPlayer.svelte';
 
+  const SPEEDS = [2, 5, 10];
+  const DEFAULT_SPEED = 2;
   let graph = $state.raw<Graph | null>(null);
   let start = $state(1958);
   let end = $state(2027);
   let playing = $state(false);
   let mode = $state<'grow' | 'drift'>('grow');
-  let speed = $state(1);
+  /** Play speed, in years per second. */
+  let speed = $state(DEFAULT_SPEED);
   let showMembers = $state(true);
   /** Draw artists who have a photo as their head instead of a star. */
   let showFaces = $state(false);
@@ -55,7 +58,6 @@
   /** The open story and its step (0-based); the step drives the era, highlights, camera and rankings. */
   let story = $state.raw<Story | null>(null);
   let stepIndex = $state(0);
-  let chooserOpen = $state(false);
   let storyEl = $state<HTMLElement>();
   let footerH = $state(90);
 
@@ -63,7 +65,6 @@
   let headerEl = $state<HTMLElement>();
   let yearEl = $state<HTMLElement>();
   let footerEl = $state<HTMLElement>();
-  let storyButton = $state<HTMLButtonElement>();
   let width = $state(0);
   let height = $state(0);
   let renderer: Renderer;
@@ -72,7 +73,6 @@
   let opening = $state(false);
   let urlReady = false;
   let aboutEl = $state<HTMLDialogElement>();
-  const SPEEDS = [0.5, 1, 2, 4];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const view = $derived<EraView | null>(graph ? eraView(graph, start, end) : null);
@@ -245,7 +245,7 @@
         hoverNode,
         hoverLink,
         members,
-        avoid: [headerEl, yearEl, ...document.querySelectorAll('main > aside, main > .left > aside, main > .chooser')].filter(Boolean).map((el) => {
+        avoid: [headerEl, yearEl, ...document.querySelectorAll('main > aside, main > .left > aside')].filter(Boolean).map((el) => {
           const r = el!.getBoundingClientRect();
           return [r.left - 6, r.top - 6, r.right + 6, r.bottom + 6] as Box;
         }),
@@ -265,10 +265,6 @@
   function fit(g: Graph) {
     const k = Math.min(width / (g.size.width + 80), (height - 140) / (g.size.height + 80));
     return zoomIdentity.translate(width / 2, (height - 90) / 2).scale(k);
-  }
-
-  function resetView() {
-    if (graph) select(canvas).transition().duration(600).call(zoomBehavior.transform, fit(graph));
   }
 
   onMount(() => {
@@ -299,7 +295,7 @@
         start = g.minYear;
         end = g.minYear + 1;
         mode = 'grow';
-        speed = 4;
+        speed = 5;
         opening = true;
         togglePlay();
       }
@@ -364,7 +360,7 @@
     if (!showMembers) q.set('members', '0');
     if (showFaces) q.set('faces', '1');
     if (mode === 'drift') q.set('mode', 'drift');
-    if (speed !== 1) q.set('speed', String(speed));
+    if (speed !== DEFAULT_SPEED) q.set('speed', String(speed));
     if (playing) return;
     clearTimeout(urlTimer);
     urlTimer = setTimeout(() => {
@@ -441,14 +437,8 @@
     storyStep?.playFrom === undefined ? null : tween.kind === 'play' ? (tween.paused ? 'paused' : 'running') : 'done',
   );
 
-  function openStories() {
-    if (STORIES.length === 1) launchStory(STORIES[0]);
-    else chooserOpen = !chooserOpen;
-  }
-
   function launchStory(s: Story, at = 0, how: 'forward' | 'direct' = 'forward') {
     pause();
-    chooserOpen = false;
     if (!story)
       saved = { start, end, selected, mode, speed, showRankings, rankMetric, transform: { ...transform } };
     selected = [];
@@ -529,7 +519,6 @@
       const t = zoomIdentity.translate(s.transform.x, s.transform.y).scale(s.transform.k);
       select(canvas).transition().duration(reducedMotion ? 0 : 700).call(zoomBehavior.transform, t);
     }
-    nextTick().then(() => storyButton?.focus());
   }
 
   // Camera: fit the step's focus (or the whole graph) where it will be once the step settles, inside the part of the
@@ -656,10 +645,6 @@
     if (t instanceof HTMLElement && t.isContentEditable) return;
     if (optionsOpen && e.key === 'Escape') {
       optionsOpen = false;
-      return;
-    }
-    if (chooserOpen && e.key === 'Escape') {
-      chooserOpen = false;
       return;
     }
     if (story) {
@@ -938,7 +923,7 @@
           </div>
         {/if}
         {#if hoverInfo.names.length}
-          <div class="names">{hoverInfo.withFace.length ? 'And ' : ''}{hoverInfo.names.join(', ')}</div>
+          <div class="names">{hoverInfo.withFace.length ? 'and ' : ''}{hoverInfo.names.join(', ')}</div>
         {/if}
         {#if hoverInfo.memberNames.length}
           <div class="member">Members: {hoverInfo.memberNames.join(', ')}</div>
@@ -972,18 +957,6 @@
     />
   {/if}
 
-  {#if chooserOpen}
-    <ul class="chooser" aria-label="Stories" style="bottom:{footerH + 10}px">
-      {#each STORIES as s (s.id)}
-        <li>
-          <button onclick={() => launchStory(s)}>
-            <strong>{s.title}</strong>
-            <span>{s.blurb}</span>
-          </button>
-        </li>
-      {/each}
-    </ul>
-  {/if}
 
   <footer bind:this={footerEl} bind:offsetHeight={footerH}>
     <div class="controls">
@@ -1011,7 +984,7 @@
         </div>
         <div class="group" role="group" aria-label="Speed">
           {#each SPEEDS as sp (sp)}
-            <button aria-pressed={speed === sp} onclick={() => (speed = sp)} title="{sp} years per second">{sp}×</button>
+            <button aria-pressed={speed === sp} onclick={() => (speed = sp)} title="{sp} years per second, {Math.round((graph ? graph.maxYear - graph.minYear : 69) / sp)} s for the whole history">{sp} yrs/s</button>
           {/each}
         </div>
       </div>
@@ -1020,18 +993,9 @@
         onclick={() => (showRankings = !showRankings)}
         title="Rank the era's artists by collaborators, shared songs, go-between and closeness">Rankings</button
       >
-      <button
-        bind:this={storyButton}
-        aria-pressed={!!story}
-        aria-haspopup={STORIES.length > 1 ? 'true' : undefined}
-        aria-expanded={STORIES.length > 1 ? chooserOpen : undefined}
-        onclick={() => (story ? exitStory() : openStories())}
-        title={story ? 'Exit the story' : 'A guided walk through the graph'}>Story</button
-      >
-      <button onclick={resetView}>Reset view</button>
       <div class="options" bind:this={optionsEl}>
         <button aria-expanded={optionsOpen} aria-controls="options-menu" onclick={() => (optionsOpen = !optionsOpen)}
-          >Options ▾</button
+          >Options <span class="caret" aria-hidden="true">{optionsOpen ? '▾' : '▴'}</span></button
         >
         {#if optionsOpen}
           <div class="menu" id="options-menu" role="group" aria-label="Options">
@@ -1202,37 +1166,9 @@
     opacity: 1;
     text-decoration: underline;
   }
-  .story-link:focus-visible,
-  .chooser button:focus-visible {
+  .story-link:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-  }
-  .chooser {
-    position: absolute;
-    left: 20px;
-    width: min(420px, calc(100% - 40px));
-    margin: 0;
-    padding: 6px;
-    list-style: none;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-  }
-  .chooser button {
-    display: block;
-    width: 100%;
-    border: none;
-    background: none;
-    text-align: left;
-    padding: 6px 8px;
-  }
-  .chooser button:hover {
-    background: rgba(255, 255, 255, 0.06);
-  }
-  .chooser span {
-    display: block;
-    color: var(--dim);
-    font-size: 12px;
   }
   .year {
     position: absolute;
@@ -1595,6 +1531,9 @@
   }
   .options {
     position: relative;
+  }
+  .options > button {
+    white-space: nowrap;
   }
   .options .menu {
     position: absolute;

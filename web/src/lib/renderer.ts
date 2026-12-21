@@ -112,6 +112,8 @@ export class Renderer {
     const end = view.end;
     // Alpha multiplier for something outside `lit`, given its multiplier at full dimming.
     const fade = (full: number) => 1 + (full - 1) * f.dim;
+    // With faces on, the stars and threads step back so the photos read first.
+    const tone = f.faces ? 0.6 : 1;
 
     // Links: threads of light.
     ctx.globalCompositeOperation = 'lighter';
@@ -137,6 +139,7 @@ export class Renderer {
         a = 1;
         width += 1;
       }
+      if (!isStrong && l !== f.hoverLink) a *= tone;
       ctx.strokeStyle = isStrong || l === f.hoverLink ? `rgba(255,214,140,${a})` : `rgba(170,185,255,${a})`;
       ctx.lineWidth = width * Math.min(1.6, Math.pow(k, 0.3));
       const [cx, cy] = controlPoint(l);
@@ -212,10 +215,11 @@ export class Renderer {
         glowA += 0.5 * flare;
         glowR *= 1 + 1.2 * flare;
       }
-      ctx.globalAlpha = glowA;
+      const sel = f.selected.has(node);
+      ctx.globalAlpha = glowA * (sel ? 1 : tone);
       ctx.drawImage(this.glow, x - glowR, y - glowR, glowR * 2, glowR * 2);
-      ctx.globalAlpha = 1 - 0.7 * dim;
-      const core = f.selected.has(node) ? '#ffd88a' : '#f4f1ff';
+      ctx.globalAlpha = (1 - 0.7 * dim) * (sel ? 1 : tone);
+      const core = sel ? '#ffd88a' : f.faces ? '#c9cbe0' : '#f4f1ff';
       if (node.type === 'group') {
         ctx.strokeStyle = core;
         ctx.lineWidth = Math.max(1, r * 0.35);
