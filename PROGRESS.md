@@ -78,3 +78,4 @@ These refine the decisions in PLAN.md and are already applied in the data.
   and display names (ye -> Kanye West) are already in `aliases.csv`. `load_overrides` removed.
 - Source label in `meta.json` / graph.json is now `davidnmora/foundational-billboard-hits-data charts/ (through <date>)`.
   Nothing else in graph.json or layout.json changed (checked with the meta source normalized).
+- Rankings has a fifth measure, `eigenvector` (Eigenvector centrality, 0..1 shown as 0-100): power iteration on A + I in `stats.ts`; artists outside the largest cluster score near 0. Whole-range top 5: Lil Wayne, Drake, Kanye West, Nicki Minaj, Jay-Z.

@@ -16,14 +16,17 @@
   let { stats, selected, metric = $bindable(), ontoggle, onhover, onclose, faces }: Props = $props();
   // The plain measures on the first row; the graph-theory ones below, under their proper names.
   const BASIC = METRICS.filter((m) => m.key === 'collaborators' || m.key === 'songs');
-  const ADVANCED = METRICS.filter((m) => m.key === 'bridge' || m.key === 'reach');
+  const ADVANCED = METRICS.filter((m) => m.key === 'bridge' || m.key === 'reach' || m.key === 'eigenvector');
   const COL: Record<Metric, string> = {
     collaborators: 'Collaborators',
     songs: 'Shared songs',
     bridge: 'Betweenness',
     reach: 'Closeness',
+    eigenvector: 'Eigenvector centrality',
   };
-  const FULL: Partial<Record<Metric, string>> = { bridge: 'Betweenness centrality', reach: 'Closeness centrality' };
+  const FULL: Partial<Record<Metric, string>> = { bridge: 'Betweenness centrality', reach: 'Closeness centrality',
+    eigenvector: 'Eigenvector centrality',
+  };
 
   const TOP = 25;
   const info = $derived(METRICS.find((m) => m.key === metric) ?? METRICS[0]);
@@ -159,6 +162,7 @@
   }
   .row-btns {
     display: flex;
+    flex-wrap: wrap;
     gap: 3px;
   }
   .metrics button {

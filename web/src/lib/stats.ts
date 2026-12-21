@@ -1,8 +1,8 @@
-// Network statistics for the artists present in one era: collaborators, shared songs, bridge and reach.
+// Network statistics for the artists present in one era: collaborators, shared songs, bridge, reach and eigenvector centrality.
 import type { GNode } from './data';
 import type { EraView } from './era';
 
-export type Metric = 'collaborators' | 'songs' | 'bridge' | 'reach';
+export type Metric = 'collaborators' | 'songs' | 'bridge' | 'reach' | 'eigenvector';
 
 export interface NodeStats {
   /** Distinct collaborators in the era (degree). */
@@ -15,6 +15,9 @@ export interface NodeStats {
   bridge: number;
   /** Harmonic closeness, normalized 0..1: sum over other artists of 1/distance (0 if unreachable), divided by n-1. */
   reach: number;
+  /** Eigenvector centrality, scaled so the top artist is 1: each score is proportional to the sum of the
+   *  collaborators' scores (power iteration on A + I, unweighted). Artists outside the largest cluster tend toward 0. */
+  eigenvector: number;
   /** Size of the connected cluster the artist is in. */
   cluster: number;
   /** 1-based rank per metric among artists in the era; ties share the best rank (1, 2, 2, 4). */
@@ -32,7 +35,7 @@ export interface EraStats {
   largest: number;
 }
 
-const KEYS: Metric[] = ['collaborators', 'songs', 'bridge', 'reach'];
+const KEYS: Metric[] = ['collaborators', 'songs', 'bridge', 'reach', 'eigenvector'];
 const EPS = 1e-9;
 
 export function eraStats(view: EraView): EraStats {
@@ -122,6 +125,30 @@ export function eraStats(view: EraView): EraStats {
   // Each pair is counted from both ends, so betweenness is over (n-1)(n-2) rather than half that.
   const bNorm = n > 2 ? 1 / ((n - 1) * (n - 2)) : 0;
   const rNorm = n > 1 ? 1 / (n - 1) : 0;
+  // Eigenvector centrality: power iteration on (A + I), L2-normalized, then scaled to max 1.
+  let x: Float64Array = new Float64Array(n).fill(1);
+  let y: Float64Array = new Float64Array(n);
+  for (let it = 0; it < 300 && n > 0; it++) {
+    let norm = 0;
+    for (let v = 0; v < n; v++) {
+      let sum = x[v];
+      for (let e = off[v]; e < off[v + 1]; e++) sum += x[adj[e]];
+      y[v] = sum;
+      norm += sum * sum;
+    }
+    norm = Math.sqrt(norm) || 1;
+    let change = 0;
+    for (let v = 0; v < n; v++) {
+      y[v] /= norm;
+      change = Math.max(change, Math.abs(y[v] - x[v]));
+    }
+    [x, y] = [y, x];
+    if (change < 1e-9) break;
+  }
+  let xMax = 0;
+  for (let v = 0; v < n; v++) xMax = Math.max(xMax, x[v]);
+  const eig = xMax > 0 ? 1 / xMax : 0;
+
   const byNode = new Map<GNode, NodeStats>();
   nodes.forEach((node, i) => {
     byNode.set(node, {
@@ -129,8 +156,9 @@ export function eraStats(view: EraView): EraStats {
       songs: songSets[i].size,
       bridge: between[i] * bNorm,
       reach: harmonic[i] * rNorm,
+      eigenvector: x[i] * eig,
       cluster: compSize[comp[i]],
-      rank: { collaborators: 0, songs: 0, bridge: 0, reach: 0 },
+      rank: { collaborators: 0, songs: 0, bridge: 0, reach: 0, eigenvector: 0 },
     });
   });
 
@@ -186,6 +214,13 @@ export const METRICS: { key: Metric; label: string; blurb: string; term: string;
     label: 'Closeness',
     blurb: 'How few collaboration steps separate them from everyone else (0 to 100)',
     term: 'Harmonic closeness centrality (normalized): the mean of 1 / distance to every other artist in the era, unreachable artists counting 0',
+    format: (v) => String(Math.round(v * 100)),
+  },
+  {
+    key: 'eigenvector',
+    label: 'Eigenvector centrality',
+    blurb: 'Whether well-connected artists collaborate with them: high when their collaborators are themselves central',
+    term: 'Eigenvector centrality (unweighted, scaled so the top artist is 100): each artist\'s score is proportional to the sum of their collaborators\' scores; artists outside the largest connected cluster score near 0',
     format: (v) => String(Math.round(v * 100)),
   },
 ];
