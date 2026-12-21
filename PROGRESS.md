@@ -3,16 +3,15 @@
 The source of truth for what is done and what is next. To continue in a fresh session, read this
 file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit at the end of each stage.
 
-**Now:** stage 4 built; awaiting David's review of the motion (`make dev`, press play). 11 doubtful membership links still
-await David (`data/curated/doubtful_membership.csv`). Next: stage 5 (gender) once David likes the motion.
+**Now:** stage 4 done; no open questions for David. Next: stage 5 (gender).
 
 | Stage | State | Result |
 |---|---|---|
 | 0. Plan and repo | done | PLAN.md signed off 2026-12-20 |
-| 1. Correct graph | done 2026-12-20 | Top 20: 1,096 artists, 1,645 links, 1,311 collaborative songs. See `data/build/report.md` |
+| 1. Correct graph | done 2026-12-20 | Top 20: 1,094 artists, 1,644 links, 1,310 collaborative songs. See `data/build/report.md` |
 | 2. Working prototype | done 2026-12-20 | `make dev`: static layout, canvas renderer, era selector, play, search |
-| 3. Membership | done 2026-12-20 | 153 membership links (95 also in Wikidata); dotted tethers with a Members switch; gentle pull in the layout |
-| 4. Smooth motion | built 2026-12-20, awaiting David | 70 yearly keyframes; every year within the movement targets; Moving / Fixed switch; bloom-in |
+| 3. Membership | done 2026-12-20 | 151 membership links (95 also in Wikidata); dotted tethers with a Members switch; gentle pull in the layout |
+| 4. Smooth motion | done 2026-12-20 | 70 yearly keyframes; every year within the movement targets; Moving / Fixed switch; bloom-in |
 | 5. Gender | not started | |
 | 6. Polish and release | not started | |
 
@@ -132,6 +131,14 @@ await David (`data/curated/doubtful_membership.csv`). Next: stage 5 (gender) onc
 - Trade-off for David: the strong pull toward the final layout keeps the picture stable, but early decades sit as a ring
   around an empty centre that the 2000s hip-hop cluster fills later. A weaker `TO_FINAL` (e.g. 0.05) lets early acts
   use the centre, at the cost of more drift later and a last keyframe further from the fixed layout (median 3%).
+
+- 2026-12-20, David: likes the motion as built (strong pull to the final layout, early decades as a ring).
+- 2026-12-20: the 11 doubtful membership links were settled by web research (subagent), at David's request, as
+  `member` overrides. Kept: the seven Artists For Puerto Rico singers (they sang on the record). Dropped: Jonathan Groff /
+  Glee Cast (recurring guest, billed as featured), Mase / The Family (guest on No Way Out), Project Pat / Three 6 Mafia
+  (affiliate). Senator Bobby is Bill Minkin's own RFK impression, so the two are merged by an `alias` override (same
+  artist under two names); their only link was with each other, so the graph loses that pair (1,094 artists). An
+  override now removes a link from `doubtful_membership.csv`.
 
 ## Notes for the next session
 

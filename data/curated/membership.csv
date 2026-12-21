@@ -2,14 +2,14 @@ member_id,group_id,start,end,source,source_link
 tom-parker,apollo,1971,1973,ai adjudicated,
 ty-dolla-ign,artist-a5-24,,,wikidata P463 + ai,https://www.wikidata.org/wiki/Q124493747
 ye,artist-a5-24,,,wikidata P463 + ai,https://www.wikidata.org/wiki/Q124493747
-camila-cabello,artists-for-puerto-rico,2017,2017,ai adjudicated,
-fat-joe,artists-for-puerto-rico,2017,2017,ai adjudicated,
-gloria-estefan,artists-for-puerto-rico,2017,2017,ai adjudicated,
-jennifer-lopez,artists-for-puerto-rico,2017,2017,ai adjudicated,
+camila-cabello,artists-for-puerto-rico,2017,2017,override,
+fat-joe,artists-for-puerto-rico,2017,2017,override,
+gloria-estefan,artists-for-puerto-rico,2017,2017,override,
+jennifer-lopez,artists-for-puerto-rico,2017,2017,override,
 lin-manuel-miranda,artists-for-puerto-rico,2017,2017,ai x2,
-luis-fonsi,artists-for-puerto-rico,2017,2017,ai adjudicated,
-pitbull,artists-for-puerto-rico,2017,2017,ai adjudicated,
-ricky-martin,artists-for-puerto-rico,2017,2017,ai adjudicated,
+luis-fonsi,artists-for-puerto-rico,2017,2017,override,
+pitbull,artists-for-puerto-rico,2017,2017,override,
+ricky-martin,artists-for-puerto-rico,2017,2017,override,
 omarion,b2k,1998,2004,wikidata P463 + ai,https://www.wikidata.org/wiki/Q795279
 eminem,bad-meets-evil,1998,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q741532
 jennie,blackpink,2016,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q25056945
@@ -49,7 +49,6 @@ kidd-kidd,g-unit,2014,2018,wikidata P463+P527 + ai,https://www.wikidata.org/wiki
 lloyd-banks,g-unit,2002,2018,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q308644
 the-game,g-unit,2003,2003,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q308644
 young-buck,g-unit,2003,2008,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q308644
-jonathan-groff,glee-cast,2010,,ai adjudicated,
 travie-mccoy,gym-class-heroes,1997,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q818377
 audrey-nuna,huntr-x,2025,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q135921763
 ejae,huntr-x,2025,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q135921763
@@ -108,7 +107,6 @@ lil-jon,the-east-side-boyz,1997,,ai x2,
 dorothy-combs-morrison,the-edwin-hawkins-singers,1968,1970,ai x2,
 anita-humes,the-essex,1962,1964,ai x2,
 diddy,the-family,1997,,ai x2,
-mase,the-family,1997,1998,ai adjudicated,
 kenny-rogers,the-first-edition,1967,1976,wikidata P463 + ai,https://www.wikidata.org/wiki/Q7734124
 busta-rhymes,the-flipmode-squad,1992,,ai x2,
 marky-mark,the-funky-bunch,1990,1996,ai x2,

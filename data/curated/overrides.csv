@@ -19,3 +19,15 @@ member,mark-lindsay>paul-revere,drop,Paul Revere is a person; Mark Lindsay is li
 member,cult-jam>lisa-lisa,drop,reversed: Lisa Lisa is a member of Cult Jam (stage 3 check)
 member,dee-dee-ford>don-gardner,drop,Don Gardner is a person billed in a duo with Dee Dee Ford (stage 3 check)
 member,kandi-girl>xscape,1991-,"Kandi Girl is Kandi Burruss of Xscape (David, 2026-12-20)"
+alias,Senator Bobby,bill-minkin,"Senator Bobby is Bill Minkin's RFK impression, one person (https://en.wikipedia.org/wiki/Senator_Bobby)"
+member,bill-minkin>senator-bobby,drop,"same person, merged by alias"
+member,jonathan-groff>glee-cast,drop,"recurring guest star, billed as featured (https://en.wikipedia.org/wiki/Jonathan_Groff)"
+member,mase>the-family,drop,"guest on No Way Out, not described as a member of the Bad Boy Family"
+member,project-pat>three-6-mafia,drop,"Hypnotize Minds affiliate, never a member (https://en.wikipedia.org/wiki/Project_Pat)"
+member,camila-cabello>artists-for-puerto-rico,2017-2017,sang on Almost Like Praying
+member,fat-joe>artists-for-puerto-rico,2017-2017,sang on Almost Like Praying
+member,gloria-estefan>artists-for-puerto-rico,2017-2017,sang on Almost Like Praying
+member,jennifer-lopez>artists-for-puerto-rico,2017-2017,sang on Almost Like Praying
+member,luis-fonsi>artists-for-puerto-rico,2017-2017,sang on Almost Like Praying
+member,pitbull>artists-for-puerto-rico,2017-2017,sang on Almost Like Praying
+member,ricky-martin>artists-for-puerto-rico,2017-2017,sang on Almost Like Praying

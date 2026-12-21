@@ -352,6 +352,9 @@ def review():
     table = pd.DataFrame(rows, columns=COLUMNS).sort_values(["group_id", "member_id"])
     table.to_csv(MEMBERSHIP_PATH, index=False)
     pd.DataFrame(sorted(node_ids), columns=["artist_id"]).to_csv(SCOPE_PATH, index=False)
+    # A hand override settles a doubtful link, so only unsettled ones stay on the list.
+    settled = {tuple(k.split(">")) for k in load_overrides("member")}
+    doubtful = [d for d in doubtful if (d["member"], d["group"]) not in settled]
     pd.DataFrame(doubtful, columns=["member", "group", "kept", "question"]).to_csv(DOUBTFUL_PATH, index=False)
     in_wd = sum(1 for r in rows if r[4].startswith("wikidata"))
     print(f"membership: {len(rows)} links ({in_wd} also in Wikidata, {len(wd_rows) - in_wd} Wikidata claims rejected); "
