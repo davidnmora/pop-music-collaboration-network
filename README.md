@@ -12,9 +12,15 @@ release are next. Decisions and remaining work are in [PLAN.md](PLAN.md); curren
 
 ## Related repos
 
-| Repo | Relation |
+| Repo | Role |
 |---|---|
-| foundational-billboard-hits-data (private) | **Upstream.** Builds the weekly chart, song ids, credit splits, artist ids and group membership, and writes them into `data/input/` with `make network`. This repo never reads from it, so it builds on its own. |
+| [foundational-billboard-hits-data](https://github.com/davidnmora/foundational-billboard-hits-data) (private) | Builds every dataset: weekly chart, lyrics, love-song labels, artists (images planned). Writes each consumer's input files. |
+| [pop-love-songs](https://github.com/the-pudding/pop-love-songs) | Consumer. The live Pudding piece, "Is the Love Song Dying?"; its data file comes from `make piece`. |
+| [lyric-viz](https://github.com/davidnmora/lyric-viz) | Consumer. 2023 prototype: one point per lyric line of Top 10 hits (not maintained). |
+| [hot100](https://github.com/davidnmora/hot100) | Archived. Old home of the weekly chart; now `charts/` in the data repo. Kept for the Pudding piece's links. |
+| [pop-lyrics](https://github.com/davidnmora/pop-lyrics) | Archived (private). Old home of the lyrics; now `lyrics/`. |
+| [love-song-labels](https://github.com/davidnmora/love-song-labels) | Archived (private). Old home of the labels; now `labels/`. |
+| [billboard-lyric-exploration](https://github.com/davidnmora/billboard-lyric-exploration) | Archived (private). The first release's pipeline (2023-24). |
 
 ## Run the app locally
 
