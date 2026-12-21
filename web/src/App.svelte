@@ -16,7 +16,8 @@
     type Song,
   } from './lib/data';
   import { eraView, histogram, type EraView } from './lib/era';
-  import { Renderer, distToLink, nodeRadius, type Box, type Transform } from './lib/renderer';
+  import { Renderer, distToLink, drawRadius, type Box, type Transform } from './lib/renderer';
+  import { loadFaceCredits, loadFaces, sourceParts, type FaceCredit, type FaceSet } from './lib/faces';
   import Timeline from './lib/Timeline.svelte';
   import Search from './lib/Search.svelte';
   import Rankings from './lib/Rankings.svelte';
@@ -32,6 +33,10 @@
   let mode = $state<'grow' | 'drift'>('grow');
   let speed = $state(1);
   let showMembers = $state(true);
+  /** Draw artists who have a photo as their head instead of a star. */
+  let showFaces = $state(false);
+  let faceSet = $state.raw<FaceSet | null>(null);
+  let credits = $state.raw<FaceCredit[] | null>(null);
   /** Moving: positions follow the era's end through yearly keyframes. Fixed: every artist in its final place. */
   let layoutMode = $state<'moving' | 'fixed'>('moving');
   let selected = $state.raw<GNode[]>([]);
@@ -173,6 +178,17 @@
     layoutMode = m;
   }
 
+  // Faces load the first time they are switched on; images redraw as they arrive.
+  $effect(() => {
+    const g = graph;
+    if (!g || !showFaces || faceSet) return;
+    loadFaces(g, (set) => {
+      faceSet = set;
+      requestDraw();
+    }).catch(() => {});
+  });
+  const faceShown = (n: GNode | null | undefined) => !!n && showFaces && !!faceSet?.ids.has(n.id);
+
   let frameRequested = false;
   function requestDraw() {
     if (frameRequested || !renderer || !view) return;
@@ -201,13 +217,14 @@
         }),
         bottomBand: footerEl ? footerEl.offsetHeight + 4 : 100,
         flare: (playing || tween.kind === 'play') && !reducedMotion,
+        faces: showFaces && faceSet ? faceSet.images : null,
       });
     });
   }
 
   $effect(() => {
     // Redraw whenever anything drawn changes.
-    void [view, lit, strong, emphasis, hoverNode, hoverLink, width, height, selected, playing, tween.kind, members, layoutMode];
+    void [view, lit, strong, emphasis, hoverNode, hoverLink, width, height, selected, playing, tween.kind, members, layoutMode, showFaces, faceSet];
     requestDraw();
   });
 
@@ -279,6 +296,7 @@
     selected = found;
     if (q.get('layout') === 'fixed') layoutMode = 'fixed';
     if (q.get('members') === '0') showMembers = false;
+    if (q.get('faces') === '1') showFaces = true;
     if (q.get('mode') === 'drift') mode = 'drift';
     const sp = Number(q.get('speed'));
     if (SPEEDS.includes(sp)) speed = sp;
@@ -287,7 +305,7 @@
       showRankings = true;
       rankMetric = rk.key;
     }
-    return [...q.keys()].some((k) => ['from', 'to', 'a', 'layout', 'members', 'mode', 'speed', 'rank', 'story'].includes(k));
+    return [...q.keys()].some((k) => ['from', 'to', 'a', 'layout', 'members', 'faces', 'mode', 'speed', 'rank', 'story'].includes(k));
   }
 
   let urlTimer: ReturnType<typeof setTimeout>;
@@ -307,6 +325,7 @@
     }
     if (layoutMode === 'fixed') q.set('layout', 'fixed');
     if (!showMembers) q.set('members', '0');
+    if (showFaces) q.set('faces', '1');
     if (mode === 'drift') q.set('mode', 'drift');
     if (speed !== 1) q.set('speed', String(speed));
     if (playing) return;
@@ -531,10 +550,11 @@
     const card = r(storyEl);
     const foot = r(footerEl);
     const x0 = rank && !phone ? rank.right + 8 : 8;
-    const x1 = det && !phone ? det.left - 8 : width - 8;
+    // On desktop the story card is a column on the right; on phones it lies across the bottom.
+    const x1 = phone ? width - 8 : Math.min(det ? det.left - 8 : width - 8, card ? width - 20 - card.width - 8 : width - 8);
     const y0 = Math.max(head?.bottom ?? 0, phone ? 0 : (yr?.bottom ?? 0) - 20) + 8;
     // The card sits footer-height above the bottom; that height may not have reached it yet, so measure from the footer.
-    const y1 = (foot?.top ?? height) - (card ? card.height + 10 : 0) - 8;
+    const y1 = (foot?.top ?? height) - (card && phone ? card.height + 10 : 0) - 8;
     const m = whole ? 24 : Math.min(60, (x1 - x0) * 0.08 + 12);
     const bw = Math.max(1e-6, box[2] - box[0]);
     const bh = Math.max(1e-6, box[3] - box[1]);
@@ -555,9 +575,26 @@
     const py = e.clientY - rect.top;
     const lx = (px - transform.x) / transform.k;
     const ly = (py - transform.y) / transform.k;
+    // Faces first: they sit on top. Like the draw order, a lit head beats a dimmed one and a bigger a smaller one.
+    const faces = showFaces && faceSet ? faceSet.images : null;
+    if (faces) {
+      let hit: GNode | null = null;
+      let hitKey = 0;
+      for (const n of faces.keys()) {
+        const deg = view.degree.get(n);
+        if (deg === undefined) continue;
+        const r = drawRadius(deg, transform.k, true);
+        const key = r + (lit && !lit.has(n) ? 0 : 1e4);
+        if (key > hitKey && Math.hypot(n.x * transform.k + transform.x - px, n.y * transform.k + transform.y - py) <= r) {
+          hit = n;
+          hitKey = key;
+        }
+      }
+      if (hit) return { node: hit, link: null };
+    }
     const near = tree.find(lx, ly, 30 / transform.k);
     if (near) {
-      const r = nodeRadius(view.degree.get(near)!, transform.k);
+      const r = drawRadius(view.degree.get(near)!, transform.k, !!faces?.has(near));
       const d = Math.hypot(near.x * transform.k + transform.x - px, near.y * transform.k + transform.y - py);
       if (d <= Math.max(8, r + 4)) return { node: near, link: null };
     }
@@ -658,6 +695,10 @@
   function openAbout() {
     pause();
     aboutEl?.showModal();
+    if (graph && !credits)
+      loadFaceCredits(graph)
+        .then((c) => (credits = c))
+        .catch(() => {});
   }
 
   const year = (t: number) => Math.floor(t);
@@ -681,6 +722,10 @@
     return null;
   });
 </script>
+
+{#snippet head(n: GNode, size: number)}
+  <span class="head" style="--s:{size}px" aria-hidden="true"><img src="faces/{n.id}.webp" alt="" /></span>
+{/snippet}
 
 <svelte:window onkeydown={onKey} />
 
@@ -726,7 +771,10 @@
   {#if detail}
     <aside class="detail" aria-label="Artist details">
       <button class="close" aria-label="Close details" onclick={() => (selected = [])}>×</button>
-      <h2>{detail.node.name}</h2>
+      <div class="who">
+        {#if faceShown(detail.node)}{@render head(detail.node, 56)}{/if}
+        <h2>{detail.node.name}</h2>
+      </div>
       {#if detail.node.billedNames.filter((b) => b !== detail.node.name).length}
         <div class="billed">Also billed as {detail.node.billedNames.filter((b) => b !== detail.node.name).join(', ')}</div>
       {/if}
@@ -807,7 +855,10 @@
   {#if hoverInfo && !hoverFromList}
     <div class="tip" style="left:{pointer.x + 14}px;top:{pointer.y + 14}px">
       {#if hoverInfo.kind === 'node'}
-        <strong>{hoverInfo.node.name}</strong>
+        <div class="who">
+          {#if faceShown(hoverInfo.node)}{@render head(hoverInfo.node, 40)}{/if}
+          <strong>{hoverInfo.node.name}</strong>
+        </div>
         <div class="meta">
           {hoverInfo.names.length} collaborator{hoverInfo.names.length === 1 ? '' : 's'} in this era{#if hoverStats}{' · '}<span class={{ top: hoverStats.rank.collaborators <= 10 }}>#{hoverStats.rank.collaborators}</span>{/if}
         </div>
@@ -844,7 +895,7 @@
       index={stepIndex}
       play={storyPlay}
       left={phone ? 10 : showRankings ? 352 : 20}
-      right={phone ? 10 : detail ? 356 : 20}
+      right={phone ? 10 : 20}
       bottom={footerH + 10}
       bind:el={storyEl}
       onnext={nextStep}
@@ -889,6 +940,11 @@
         aria-pressed={showMembers}
         onclick={() => (showMembers = !showMembers)}
         title="Show dotted tethers between groups and their members (not collaborations)">Members</button
+      >
+      <button
+        aria-pressed={showFaces}
+        onclick={() => (showFaces = !showFaces)}
+        title="Show artists who have a photo as their head instead of a star">Faces</button
       >
       <button
         aria-pressed={showRankings}
@@ -956,6 +1012,28 @@
       Source: weekly Billboard Hot 100 charts{#if graph}, through {graph.meta.chartWeeksThrough}{/if}, compiled and
       checked by the author. Each credit was split into artists by two independent AI passes plus hand review.
     </p>
+    <p>
+      With Faces on, about a hundred artists appear as photo cut-outs, toned to one grey so the
+      mix of colour and black-and-white sources reads evenly. The photos come from Wikimedia Commons and other
+      sources under the licenses below.
+    </p>
+    <details class="credits">
+      <summary>Photo credits</summary>
+      {#if credits}
+        <ul>
+          {#each credits as c (c.id)}
+            <li>
+              <strong>{c.name}</strong>: {c.author}, {c.license}.
+              {#each sourceParts(c.url) as part, i (i)}{#if part.href}<a href={part.href} target="_blank" rel="noopener"
+                    >{part.text}</a
+                  >{:else}{part.text}{/if}{/each}
+            </li>
+          {/each}
+        </ul>
+      {:else}
+        <p>Loading…</p>
+      {/if}
+    </details>
     <p>
       Spotted a wrong link? Open an issue at
       <a href="https://github.com/davidnmora/pop-music-social-network/issues" target="_blank" rel="noopener"
@@ -1222,6 +1300,8 @@
   dialog.about {
     position: fixed;
     max-width: 520px;
+    max-height: calc(100dvh - 40px);
+    overflow: auto;
     padding: 18px 22px;
     color: var(--ink);
     background: #0a0e1e;
@@ -1245,6 +1325,45 @@
   dialog.about a {
     color: #ffe2a8;
     overflow-wrap: anywhere;
+  }
+  dialog.about .credits {
+    margin: 0 0 10px;
+  }
+  dialog.about summary {
+    cursor: pointer;
+    color: var(--dim);
+  }
+  dialog.about .credits ul {
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  dialog.about .credits li {
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+  }
+  .who {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  /* A head cut-out: the image is 1 / 0.3 face widths; show about twice the face box, centred on the head. */
+  .head {
+    position: relative;
+    flex: none;
+    width: var(--s);
+    height: var(--s);
+    overflow: hidden;
+  }
+  .head img {
+    position: absolute;
+    width: calc(var(--s) * 2);
+    height: calc(var(--s) * 2);
+    left: calc(var(--s) * -0.5);
+    top: calc(var(--s) * (0.5 - 0.43 * 2));
+    filter: grayscale(1) contrast(1.1);
   }
   .song span {
     color: var(--dim);

@@ -35,6 +35,8 @@ export interface FrameState {
   bottomBand: number;
   /** Flare new arrivals, bloom stars in and draw threads in (during play, unless the visitor asks for less motion). */
   flare: boolean;
+  /** Head cut-outs drawn in place of the star core, or null when Faces is off. */
+  faces: Map<GNode, CanvasImageSource> | null;
 }
 
 const FLARE_YEARS = 1.2;
@@ -47,11 +49,41 @@ export function nodeRadius(deg: number, k: number): number {
   return (1.4 + Math.sqrt(deg) * 1.15) * Math.pow(k, 0.45);
 }
 
+// Face geometry. Every cut-out is normalised: the face box is FACE_BOX of the image width, horizontally centred.
+const FACE_BOX = 0.3;
+/** Visual centre of the head (hair included), as a fraction of the image height; it sits on the node. */
+const HEAD_CY = 0.43;
+/** Radius of the head with its hair, in face widths: rings, labels and hit tests clear this. */
+const HEAD_R = 0.78;
+
+/**
+ * Width of the face box drawn for an artist, in CSS px: a little over twice the star radius, with a floor so a
+ * one-hit artist is still recognisable. The floor shrinks when zoomed far out (a story's whole-graph camera) so the
+ * dense centre stays readable, and grows a little when zoomed in.
+ */
+export function faceWidth(deg: number, k: number): number {
+  const floor = Math.min(22, Math.max(10, 18 * Math.sqrt(k)));
+  return Math.max(floor, 2.2 * nodeRadius(deg, k));
+}
+
+/** Radius an artist takes on screen: the star, or the head when it is drawn as a face. */
+export function drawRadius(deg: number, k: number, hasFace: boolean): number {
+  return hasFace ? faceWidth(deg, k) * HEAD_R : nodeRadius(deg, k);
+}
+
 export class Renderer {
   private ctx: CanvasRenderingContext2D;
   private glow: HTMLCanvasElement;
   private sky: HTMLCanvasElement | null = null;
   private skyKey = '';
+  // Faces to draw after the stars this frame, reused between frames.
+  private faceNodes: GNode[] = [];
+  private faceOrder: number[] = [];
+  private faceW: number[] = [];
+  private faceKey: number[] = [];
+  private faceX: number[] = [];
+  private faceY: number[] = [];
+  private faceDim: boolean[] = [];
 
   constructor(private canvas: HTMLCanvasElement) {
     this.ctx = canvas.getContext('2d')!;
@@ -134,16 +166,41 @@ export class Renderer {
     }
     ctx.setLineDash([]);
 
-    // Nodes: stars with a glow and a bright core; groups as rings.
+    // Nodes: stars with a glow and a bright core; groups as rings. Faces keep a softer glow here and are drawn
+    // after the loop.
+    let nFaces = 0;
     for (const node of view.nodes) {
       const deg = view.degree.get(node)!;
       const age = end - view.arrived.get(node)!;
       const bloom = f.flare && age < BLOOM_YEARS ? easeOut(Math.max(0, age) / BLOOM_YEARS) : 1;
-      const r = nodeRadius(deg, k) * bloom;
+      const face = f.faces !== null && f.faces.has(node);
+      const r = drawRadius(deg, k, face) * bloom;
       const x = sx(node.x);
       const y = sy(node.y);
-      if (x < -50 || y < -50 || x > f.width + 50 || y > f.height + 50) continue;
+      const margin = face ? 50 + r : 50;
+      if (x < -margin || y < -margin || x > f.width + margin || y > f.height + margin) continue;
       const dim = f.lit !== null && !f.lit.has(node);
+      if (face) {
+        const i = nFaces++;
+        this.faceNodes[i] = node;
+        this.faceW[i] = faceWidth(deg, k) * bloom;
+        this.faceX[i] = x;
+        this.faceY[i] = y;
+        this.faceDim[i] = dim;
+        // Draw order: dimmed under lit, ringed artists on top, smaller under bigger within each.
+        const ringed = node === f.hoverNode || f.selected.has(node) || f.emphasis.has(node);
+        this.faceKey[i] = this.faceW[i] + (dim ? 0 : 1e4) + (ringed ? 2e4 : 0);
+        let glowA = dim ? 0.05 : 0.3;
+        let glowR = r * 1.9;
+        if (age < FLARE_YEARS && f.flare && !dim) {
+          const flare = 1 - age / FLARE_YEARS;
+          glowA += 0.4 * flare;
+          glowR *= 1 + 0.6 * flare;
+        }
+        ctx.globalAlpha = glowA;
+        ctx.drawImage(this.glow, x - glowR, y - glowR, glowR * 2, glowR * 2);
+        continue;
+      }
       let glowA = dim ? 0.08 : 0.45;
       let glowR = r * 4;
       if (age < FLARE_YEARS && f.flare && !dim) {
@@ -178,7 +235,39 @@ export class Renderer {
     }
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
+    if (nFaces) this.drawFaces(f, nFaces);
     this.drawLabels(f, sx, sy);
+  }
+
+  /** Faces collected by the node loop, opaque: dimmed first, then lit, then ringed; smallest first within each. */
+  private drawFaces(f: FrameState, n: number): void {
+    const { ctx, faceOrder: order, faceW: fw, faceKey: key } = this;
+    order.length = n;
+    for (let i = 0; i < n; i++) order[i] = i;
+    order.sort((a, b) => key[a] - key[b]);
+    const quality = ctx.imageSmoothingQuality;
+    ctx.imageSmoothingQuality = 'high';
+    for (let j = 0; j < n; j++) {
+      const i = order[j];
+      const node = this.faceNodes[i];
+      const img = f.faces!.get(node)!;
+      const w = fw[i];
+      if (w < 0.5) continue;
+      const s = w / FACE_BOX;
+      const x = this.faceX[i], y = this.faceY[i];
+      ctx.globalAlpha = this.faceDim[i] ? 0.28 : 1;
+      ctx.drawImage(img, x - s / 2, y - s * HEAD_CY, s, s);
+      if (node === f.hoverNode || f.selected.has(node) || f.emphasis.has(node)) {
+        ctx.globalAlpha = 0.9;
+        ctx.strokeStyle = '#ffd88a';
+        ctx.lineWidth = f.selected.has(node) ? 2 : 1.4;
+        ctx.beginPath();
+        ctx.arc(x, y, w * HEAD_R + 3, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.imageSmoothingQuality = quality;
   }
 
   /**
@@ -210,7 +299,7 @@ export class Renderer {
       ctx.font = `${weight} ${size}px system-ui, sans-serif`;
       const tw = ctx.measureText(text).width;
       const x = sx(node.x), y = sy(node.y);
-      const r = nodeRadius(view.degree.get(node) ?? 1, k);
+      const r = drawRadius(view.degree.get(node) ?? 1, k, f.faces !== null && f.faces.has(node));
       for (const gap of rings) {
         const d = r + gap;
         const spots: [number, number][] = [

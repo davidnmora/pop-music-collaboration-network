@@ -39,7 +39,8 @@ To try a production build: `npm run build` writes static files to `web/dist`, an
 (http://localhost:4173). After `make graph` changes the data, reload the page to see it.
 
 In the app: press space or ▶ to play, drag the timeline handles to pick an era, search for artists, click stars to
-select them, use **Members** to show or hide group membership, and **Moving / Fixed** to let artists move through
+select them, hover one for its network stats, open **Rankings** for the most central artists of the era, **Story** for a
+guided walk, **Faces** to show photo cut-outs where there are any, use **Members** to show or hide group membership, and **Moving / Fixed** to let artists move through
 the years or keep each in its final place.
 
 ## Rebuild the graph
@@ -66,4 +67,5 @@ answers live there too.
 | Path | What |
 |---|---|
 | `data/input/` | Received from the private data repo: `catalog_top{N}.csv` (songs), `credits_top{N}.csv` and `credit_artists_top{N}.csv` (who is on each song; its `version` column is 0 for a single version, 1, 2, ... for each alternate version of an "X Featuring A Or B" credit), `aliases.csv` (`display_name` already has the display overrides applied, e.g. ye → Kanye West), `artists.csv`, `membership.csv` and `membership_scope.csv`, `chart_weeks.csv`, `meta.json` |
+| `web/public/faces/`, `web/public/data/faces.json` | Received from the private data repo's `make network-faces`: 256 px WebP heads and their source, license and author |
 | `data/build/report.md` | Counts, compared with the last build, and near-duplicate names |

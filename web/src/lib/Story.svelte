@@ -58,8 +58,8 @@
 <style>
   .story {
     position: absolute;
-    max-width: 560px;
-    margin: 0 auto;
+    max-width: 400px;
+    margin: 0 0 0 auto;
     max-height: calc(100% - 260px);
     overflow: auto;
     padding: 12px 16px 12px;
@@ -157,6 +157,8 @@
   }
   @media (max-width: 640px) {
     .story {
+      max-width: none;
+      margin: 0;
       max-height: calc(100% - 230px);
       padding: 10px 12px;
     }
