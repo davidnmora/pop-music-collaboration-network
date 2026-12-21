@@ -1,6 +1,9 @@
 // Canvas 2D renderer. Everything it needs arrives in one FrameState, so another renderer
 // (WebGL, say) can replace it behind the same draw() call.
-import { controlPoint, type GLink, type GMember, type GNode } from './data';
+import { controlPoint, countInRange, type GLink, type GMember, type GNode } from './data';
+
+export type Box = [number, number, number, number];
+const overlap = (a: Box, b: Box) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
 import type { EraView } from './era';
 
 export interface Transform {
@@ -24,6 +27,10 @@ export interface FrameState {
   hoverLink: GLink | null;
   /** Membership tethers to draw (both artists present in the era), or empty when switched off. */
   members: GMember[];
+  /** Screen boxes kept clear of labels (title, year, controls), in CSS px: [x0, y0, x1, y1]. */
+  avoid: Box[];
+  /** Height of the controls band at the bottom, in CSS px. */
+  bottomBand: number;
   /** Flare new arrivals, bloom stars in and draw threads in (during play, unless the visitor asks for less motion). */
   flare: boolean;
 }
@@ -172,52 +179,150 @@ export class Renderer {
     this.drawLabels(f, sx, sy);
   }
 
-  /** Names for the most connected artists, more as you zoom in, never overlapping. */
+  /**
+   * Labels in two tiers. Anchors, the most charted artists present in the era, get large type (larger for more
+   * popular ones), a short name where there is one ("Elvis"), the first pick of places, a leader line when they must
+   * sit further out, and a pin at the screen edge when their star is off screen. Other artists get small type, only
+   * when significant now (collaborators in the era, weighted to the last two years) and only where they fit.
+   */
   private drawLabels(f: FrameState, sx: (x: number) => number, sy: (y: number) => number): void {
-    const { ctx, view } = { ctx: this.ctx, view: f.view };
+    const { ctx } = this;
+    const { view } = f;
     const k = f.transform.k;
-    const must = new Set<GNode>([...f.selected].filter((n) => view.degree.has(n)));
-    if (f.hoverNode) must.add(f.hoverNode);
-    const ranked = [...view.nodes]
-      .filter((n) => !must.has(n) && (f.lit === null || f.lit.has(n)))
-      .sort((a, b) => view.degree.get(b)! - view.degree.get(a)! || (a.name < b.name ? -1 : 1));
-    const budget = Math.round(14 * k * k + 10);
-    const placed: [number, number, number, number][] = [];
-    const overlaps = (r: [number, number, number, number]) =>
-      placed.some((p) => r[0] < p[2] && r[2] > p[0] && r[1] < p[3] && r[3] > p[1]);
-    let count = 0;
-    for (const node of [...must, ...ranked]) {
-      const forced = must.has(node);
-      if (!forced && count >= budget) break;
-      const deg = view.degree.get(node)!;
-      const x = sx(node.x);
-      const y = sy(node.y);
-      if (x < 0 || y < 0 || x > f.width || y > f.height) continue;
-      const size = Math.min(15, 10 + Math.sqrt(deg) * 0.9);
-      ctx.font = `${forced ? 600 : 400} ${size}px system-ui, sans-serif`;
-      const r = nodeRadius(deg, k);
-      const tw = ctx.measureText(node.name).width;
-      // Right of the star, else left, else above or below.
-      const spots: [number, number][] = [
-        [x + r + 4, y],
-        [x - r - 4 - tw, y],
-        [x - tw / 2, y - r - size / 2 - 3],
-        [x - tw / 2, y + r + size / 2 + 3],
-      ];
-      const boxOf = ([lx, ly]: [number, number]): [number, number, number, number] => [
-        lx - 2, ly - size / 2 - 2, lx + tw + 2, ly + size / 2 + 2,
-      ];
-      const spot = spots.find((p) => !overlaps(boxOf(p))) ?? (forced ? spots[0] : null);
-      if (!spot) continue;
-      const [lx, ly] = spot;
-      placed.push(boxOf(spot));
-      count++;
-      ctx.fillStyle = forced ? '#ffe2a8' : `rgba(225,228,245,${0.55 + Math.min(0.4, deg / 40)})`;
-      ctx.textBaseline = 'middle';
-      ctx.shadowColor = 'rgba(0,0,0,0.9)';
-      ctx.shadowBlur = 4;
-      ctx.fillText(node.name, lx, ly);
+    const top = 0, bottom = f.height - f.bottomBand;
+    const placed: Box[] = [...f.avoid];
+    const free = (b: Box) => b[0] >= 0 && b[2] <= f.width && b[1] >= top && b[3] <= bottom && !placed.some((p) => overlap(b, p));
+    const visible = (n: GNode) => f.lit === null || f.lit.has(n);
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(0,0,0,0.9)';
+
+    const write = (text: string, lx: number, ly: number, size: number, weight: number, color: string) => {
+      ctx.font = `${weight} ${size}px system-ui, sans-serif`;
+      ctx.fillStyle = color;
+      ctx.shadowBlur = size > 12 ? 6 : 4;
+      ctx.fillText(text, lx, ly);
       ctx.shadowBlur = 0;
+    };
+    // Try places around a star, nearest first; returns the box used, or null.
+    const place = (node: GNode, text: string, size: number, weight: number, rings: number[]): Box | null => {
+      ctx.font = `${weight} ${size}px system-ui, sans-serif`;
+      const tw = ctx.measureText(text).width;
+      const x = sx(node.x), y = sy(node.y);
+      const r = nodeRadius(view.degree.get(node) ?? 1, k);
+      for (const gap of rings) {
+        const d = r + gap;
+        const spots: [number, number][] = [
+          [x + d, y], [x - d - tw, y], [x - tw / 2, y - d - size / 2], [x - tw / 2, y + d + size / 2],
+          [x + d * 0.7, y - d * 0.7 - size / 2], [x + d * 0.7, y + d * 0.7 + size / 2],
+          [x - d * 0.7 - tw, y - d * 0.7 - size / 2], [x - d * 0.7 - tw, y + d * 0.7 + size / 2],
+        ];
+        for (const [lx, ly] of gap > 6 ? spots : spots.slice(0, 4)) {
+          const b: Box = [lx - 2, ly - size / 2 - 1, lx + tw + 2, ly + size / 2 + 1];
+          if (!free(b)) continue;
+          placed.push(b);
+          if (gap > 6) {
+            // Leader line from the star to the near edge of the label.
+            const ex = Math.max(b[0], Math.min(b[2], x)), ey = Math.max(b[1], Math.min(b[3], y));
+            ctx.strokeStyle = 'rgba(220,225,245,0.35)';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(x + ((ex - x) * r) / Math.hypot(ex - x, ey - y), y + ((ey - y) * r) / Math.hypot(ex - x, ey - y));
+            ctx.lineTo(ex, ey);
+            ctx.stroke();
+          }
+          return b;
+        }
+      }
+      return null;
+    };
+    const onScreen = (n: GNode) => {
+      const x = sx(n.x), y = sy(n.y);
+      return x >= 0 && x <= f.width && y >= top && y <= bottom;
+    };
+
+    // 1. Selected and hovered artists: full name, always.
+    const must = [...f.selected].filter((n) => view.degree.has(n));
+    if (f.hoverNode && !must.includes(f.hoverNode)) must.push(f.hoverNode);
+    for (const n of must) {
+      if (!onScreen(n)) continue;
+      const b = place(n, n.name, 14, 600, [4, 18, 34]);
+      if (b) write(n.name, b[0] + 2, (b[1] + b[3]) / 2, 14, 600, '#ffe2a8');
+    }
+
+    // 2. Anchors.
+    const anchorCount = Math.max(8, Math.min(40, Math.round(16 * Math.pow(k, 0.7))));
+    // Ranked within the decade their chart career centres on, then taken in turn from each decade, so Elvis and the
+    // Beatles are anchors beside Drake and Taylor Swift. Type size is relative to the decade's leader.
+    const byDecade = new Map<number, GNode[]>();
+    for (const n of view.nodes) {
+      if (n.points <= 0 || must.includes(n)) continue;
+      // The few 1950s careers join the 1960s.
+      const d = Math.max(196, Math.floor((n.chartYear ?? 0) / 10));
+      if (!byDecade.has(d)) byDecade.set(d, []);
+      byDecade.get(d)!.push(n);
+    }
+    const decades = [...byDecade.values()].map((list) => list.sort((a, b) => b.points - a.points || (a.id < b.id ? -1 : 1)));
+    const anchors: GNode[] = [];
+    const lead = new Map<GNode, number>();
+    for (let rank = 0; anchors.length < anchorCount && decades.some((d) => d.length > rank); rank++)
+      for (const d of decades) {
+        if (rank >= d.length || anchors.length >= anchorCount) continue;
+        anchors.push(d[rank]);
+        lead.set(d[rank], d[0].points);
+      }
+    anchors.sort((a, b) => b.points / lead.get(b)! - a.points / lead.get(a)! || b.points - a.points);
+    const offscreen: GNode[] = [];
+    for (const n of anchors) {
+      if (!onScreen(n)) {
+        offscreen.push(n);
+        continue;
+      }
+      const text = n.short || n.name;
+      const size = Math.round(12 + 6 * Math.sqrt(n.points / lead.get(n)!));
+      const lit = visible(n);
+      const b = place(n, text, size, 500, [4, 16, 30, 46]);
+      if (b) write(text, b[0] + 2, (b[1] + b[3]) / 2, size, 500, lit ? 'rgba(246,242,232,0.95)' : 'rgba(246,242,232,0.3)');
+    }
+    // Off-screen anchors pin to the nearest edge, with an arrow toward the star.
+    for (const n of offscreen) {
+      if (!visible(n)) continue;
+      const text = n.short || n.name;
+      const size = 12;
+      ctx.font = `500 ${size}px system-ui, sans-serif`;
+      const x = sx(n.x), y = sy(n.y);
+      const cx = f.width / 2, cy = (top + bottom) / 2;
+      const dx = x - cx, dy = y - cy;
+      const s = Math.min((f.width / 2 - 14) / Math.abs(dx || 1e-6), ((bottom - top) / 2 - 12) / Math.abs(dy || 1e-6));
+      const px = cx + dx * s, py = cy + dy * s;
+      const arrow = Math.abs(dx) * ((bottom - top) / 2) > Math.abs(dy) * (f.width / 2) ? (dx > 0 ? '→' : '←') : dy > 0 ? '↓' : '↑';
+      const label = arrow === '←' || arrow === '↑' ? `${arrow} ${text}` : `${text} ${arrow}`;
+      const tw = ctx.measureText(label).width;
+      const lx = Math.max(6, Math.min(f.width - tw - 6, px - tw / 2));
+      const ly = Math.max(top + size, Math.min(bottom - size, py));
+      const b: Box = [lx - 2, ly - size / 2 - 1, lx + tw + 2, ly + size / 2 + 1];
+      if (placed.some((p) => overlap(b, p))) continue;
+      placed.push(b);
+      write(label, lx, ly, size, 500, 'rgba(246,242,232,0.55)');
+    }
+
+    // 3. Other artists significant now, small, only where they fit.
+    const recent = (n: GNode) => countInRange(n.times, view.end - 2, view.end);
+    const score = (n: GNode) => view.degree.get(n)! * (1 + recent(n));
+    const anchorSet = new Set(anchors);
+    const rest = view.nodes
+      .filter((n) => !anchorSet.has(n) && !must.includes(n) && visible(n) && onScreen(n))
+      .map((n) => [n, score(n)] as const)
+      .filter(([, s]) => s >= 3)
+      .sort((a, b) => b[1] - a[1] || (a[0].id < b[0].id ? -1 : 1));
+    const budget = Math.round(6 + 14 * k * k);
+    let count = 0;
+    for (const [n] of rest) {
+      if (count >= budget) break;
+      const size = 11;
+      const b = place(n, n.name, size, 400, [3]);
+      if (!b) continue;
+      count++;
+      write(n.name, b[0] + 2, (b[1] + b[3]) / 2, size, 400, 'rgba(205,210,232,0.7)');
     }
   }
 

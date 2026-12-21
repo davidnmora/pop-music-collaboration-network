@@ -139,6 +139,10 @@ def build(n=None):
             "lastCollab": dates[-1],
             "collaborators": len(collaborators[artist_id]),
             "collabSongs": len(artist_songs[artist_id]),
+            # Popularity on the whole Hot 100 (not only collaborations), and an optional short label such as "Elvis".
+            "points": int(info["chart_points"]) if pd.notna(info.get("chart_points")) else 0,
+            "short": info["short_name"] if isinstance(info.get("short_name"), str) else "",
+            "chartYear": int(info["chart_year"]) if pd.notna(info.get("chart_year")) else None,
         })
     link_list = [
         {"source": a, "target": b, "songs": sorted(ids, key=lambda s: (song_by_id[s]["debut"], s))}

@@ -26,6 +26,12 @@ export interface GNode {
   lastCollab: string;
   collaborators: number;
   collabSongs: number;
+  /** Popularity on the whole Hot 100: sum of (101 - position) over every chart week of the artist's Top N songs. */
+  points: number;
+  /** Short, instantly recognisable label for a major artist ("Elvis", "MJ"), or "". */
+  short: string;
+  /** The year the artist's chart points centre on; anchors are spread across decades by it. */
+  chartYear: number | null;
   /** Current position in layout units: set each frame by `applyPositions`. */
   x: number;
   y: number;

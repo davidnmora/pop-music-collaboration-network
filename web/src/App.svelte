@@ -16,7 +16,7 @@
     type Song,
   } from './lib/data';
   import { eraView, histogram, type EraView } from './lib/era';
-  import { Renderer, distToLink, nodeRadius, type Transform } from './lib/renderer';
+  import { Renderer, distToLink, nodeRadius, type Box, type Transform } from './lib/renderer';
   import Timeline from './lib/Timeline.svelte';
   import Search from './lib/Search.svelte';
 
@@ -36,6 +36,9 @@
   let ticker = $state<{ song: Song; key: number }[]>([]);
 
   let canvas: HTMLCanvasElement;
+  let headerEl = $state<HTMLElement>();
+  let yearEl = $state<HTMLElement>();
+  let footerEl = $state<HTMLElement>();
   let width = $state(0);
   let height = $state(0);
   let renderer: Renderer;
@@ -135,6 +138,11 @@
         hoverNode,
         hoverLink,
         members,
+        avoid: [headerEl, yearEl].filter(Boolean).map((el) => {
+          const r = el!.getBoundingClientRect();
+          return [r.left - 6, r.top - 6, r.right + 6, r.bottom + 6] as Box;
+        }),
+        bottomBand: footerEl ? footerEl.offsetHeight + 4 : 100,
         flare: playing && !reducedMotion,
       });
     });
@@ -315,7 +323,7 @@
     onclick={onClick}
   ></canvas>
 
-  <header>
+  <header bind:this={headerEl}>
     <h1>Hot 100 Constellations</h1>
     <p class="sub">
       Who shared a billing on a Billboard Top {graph?.meta.topN ?? 20} hit{#if view}: {view.nodes.length} artists,
@@ -326,7 +334,7 @@
     {/if}
   </header>
 
-  <div class="year" aria-live="polite">{yearLabel}</div>
+  <div class="year" aria-live="polite" bind:this={yearEl}>{yearLabel}</div>
 
   {#if ticker.length && playing}
     <ol class="ticker">
@@ -373,7 +381,7 @@
     </div>
   {/if}
 
-  <footer>
+  <footer bind:this={footerEl}>
     <div class="controls">
       <button class="play" onclick={togglePlay} aria-label={playing ? 'Pause' : 'Play'}>{playing ? '❚❚' : '▶'}</button>
       <div class="group" role="group" aria-label="Play mode">

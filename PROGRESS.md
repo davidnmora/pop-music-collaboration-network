@@ -30,11 +30,18 @@ These refine the decisions in PLAN.md and are already applied in the data.
 - Motion: a strong pull toward the final layout, so the picture stays stable; early decades sit as a ring around
   the centre that the 2000s fill later. David likes it as is.
 
+- Labels (2026-12-20, David): anchors are the most charted artists present, taken in turn from each decade their
+  chart career centres on (`chartYear`), in larger type with a short name where one exists ("Elvis", "MJ"); they get
+  the first pick of places, leader lines if pushed out, and a pin at the screen edge when off screen. Smaller artists
+  are labelled only when significant now (collaborators in the era, weighted to the last two years) and only where
+  they fit. Short names live in the data repo (`artists/data/curated/short_names.csv`).
+
 ## Notes for the next session
 
 - Credits, artists and membership are no longer built here: `foundational-billboard-hits-data` `make network` writes `data/input/`. A rebuild from it was byte-identical to before the move (graph.json md5 bde3855f…, layout.json 21e6b9aa…).
 - Python 3.9 in `.venv`; Node 20 in `web/` (TypeScript pinned to 5 for svelte-check).
-- `graph.json`: `nodes` (id, name, billedNames, type, gender, firstCollab, lastCollab, collaborators, collabSongs),
+- `graph.json`: `nodes` (id, name, billedNames, type, gender, firstCollab, lastCollab, collaborators, collabSongs,
+  points, short, chartYear),
   `links` (source, target, songs), `membership` (member, group, start, end), `songs` (id, title, credit, debut,
   firstTopN, peak, weeks, weeksTopN, artists with id, role and billed name).
 - Layout: `web/scripts/layout.mjs` writes the fixed layout (`layout.json` `positions`) and the keyframes
