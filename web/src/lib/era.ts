@@ -9,8 +9,10 @@ export interface EraView {
   linkSongs: Map<GLink, number>;
   /** Collaborators within the era per visible node. */
   degree: Map<GNode, number>;
-  /** Earliest in-era song per visible node, for the arrival flare. */
+  /** When each visible node, and each visible link, came into view: its first in-era song, or -Infinity if it
+   *  was already in view then (a sliding window that drops older songs is not an arrival). For bloom and flare. */
   arrived: Map<GNode, number>;
+  linkArrived: Map<GLink, number>;
   nodes: GNode[];
 }
 
@@ -19,24 +21,24 @@ export function eraView(g: Graph, start: number, end: number): EraView {
   const linkSongs = new Map<GLink, number>();
   const degree = new Map<GNode, number>();
   const arrived = new Map<GNode, number>();
+  const linkArrived = new Map<GLink, number>();
   for (const l of g.links) {
     const n = countInRange(l.times, start, end);
     if (n === 0) continue;
     links.push(l);
     linkSongs.set(l, n);
-    const firstIn = l.times.find((t) => t >= start)!;
-    for (const node of [l.source, l.target]) {
-      degree.set(node, (degree.get(node) ?? 0) + 1);
-      const a = arrived.get(node);
-      if (a === undefined || firstIn < a) arrived.set(node, firstIn);
-    }
+    linkArrived.set(l, arrival(l.times, start, end));
+    for (const node of [l.source, l.target]) degree.set(node, (degree.get(node) ?? 0) + 1);
   }
-  return { start, end, links, linkSongs, degree, arrived, nodes: [...degree.keys()] };
+  const nodes = [...degree.keys()];
+  for (const node of nodes) arrived.set(node, arrival(node.times, start, end));
+  return { start, end, links, linkSongs, degree, arrived, linkArrived, nodes };
 }
 
-/** First in-era song date of a visible link. */
-export function linkStartIn(l: GLink, start: number): number {
-  return l.times.find((t) => t >= start) ?? l.first;
+/** First date in [start, end), unless a date within one window-width before it kept the item in view already. */
+function arrival(times: number[], start: number, end: number): number {
+  const a = times.find((t) => t >= start)!;
+  return countInRange(times, Math.max(times[0], a - (end - start)), a) > 0 ? -Infinity : a;
 }
 
 /** New collaborations (links by first song) per whole year, for the timeline histogram. */

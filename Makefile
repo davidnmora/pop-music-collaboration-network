@@ -2,7 +2,7 @@ TOP_N ?= 20
 PY := .venv/bin/python -W ignore
 export TOP_N
 
-.PHONY: graph setup seed charts catalog credits review-credits artists review-aliases membership-wikidata review-membership web-data layout report check-rebuild clean-work site dev
+.PHONY: graph setup seed charts catalog credits review-credits artists review-aliases membership-wikidata review-membership web-data layout report check-rebuild check-motion clean-work site dev
 
 ## Rebuild the graph for TOP_N from chart data and the committed curated tables. No AI calls.
 graph: charts catalog credits artists web-data layout report
@@ -43,17 +43,22 @@ review-membership:
 web-data:
 	$(PY) -m pipeline.graph
 
-## One static layout of the whole graph (Node, deterministic).
+## The fixed layout plus yearly keyframes (Node, deterministic), then the movement check.
 layout:
 	cd web && npm run -s layout
+	cd web && node scripts/check-motion.mjs
+
+## Per-year movement of the keyframes against the targets in PLAN.md.
+check-motion:
+	cd web && node scripts/check-motion.mjs --years
 
 report:
 	$(PY) -m pipeline.report
 
 ## Rebuild twice and check the outputs are byte-identical.
 check-rebuild:
-	$(MAKE) -s graph > /dev/null && shasum web/public/data/graph.json web/public/data/layout.json data/build/report.json data/curated/*.csv > data/work/hash1
-	$(MAKE) -s graph > /dev/null && shasum web/public/data/graph.json web/public/data/layout.json data/build/report.json data/curated/*.csv > data/work/hash2
+	$(MAKE) -s graph > /dev/null && shasum web/public/data/graph.json web/public/data/layout.json web/public/data/layout.bin data/build/report.json data/curated/*.csv > data/work/hash1
+	$(MAKE) -s graph > /dev/null && shasum web/public/data/graph.json web/public/data/layout.json web/public/data/layout.bin data/build/report.json data/curated/*.csv > data/work/hash2
 	diff data/work/hash1 data/work/hash2 && echo "rebuild identical"
 
 clean-work:

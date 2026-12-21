@@ -4,7 +4,17 @@
   import 'd3-transition';
   import { zoom as d3zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
   import { quadtree, type Quadtree } from 'd3-quadtree';
-  import { loadGraph, other, type GLink, type GMember, type GNode, type Graph, type Song } from './lib/data';
+  import {
+    applyPositions,
+    loadGraph,
+    other,
+    positionsAt,
+    type GLink,
+    type GMember,
+    type GNode,
+    type Graph,
+    type Song,
+  } from './lib/data';
   import { eraView, histogram, type EraView } from './lib/era';
   import { Renderer, distToLink, nodeRadius, type Transform } from './lib/renderer';
   import Timeline from './lib/Timeline.svelte';
@@ -17,6 +27,8 @@
   let mode = $state<'grow' | 'drift'>('grow');
   let speed = $state(1);
   let showMembers = $state(true);
+  /** Moving: positions follow the era's end through yearly keyframes. Fixed: every artist in its final place. */
+  let layoutMode = $state<'moving' | 'fixed'>('moving');
   let selected = $state.raw<GNode[]>([]);
   let hoverNode = $state.raw<GNode | null>(null);
   let hoverLink = $state.raw<GLink | null>(null);
@@ -33,9 +45,6 @@
 
   const view = $derived<EraView | null>(graph ? eraView(graph, start, end) : null);
   const hist = $derived(graph ? histogram(graph) : []);
-  const tree = $derived<Quadtree<GNode> | null>(
-    view ? quadtree<GNode>().x((n) => n.x).y((n) => n.y).addAll(view.nodes) : null,
-  );
 
   // Membership tethers between artists present in the era.
   const members = $derived<GMember[]>(
@@ -74,13 +83,46 @@
     Math.floor(start) === Math.ceil(end) - 1 ? `${Math.floor(start)}` : `${Math.floor(start)}–${Math.ceil(end) - 1}`,
   );
 
+  // Positions: the moving layout at the era's end, or the fixed one. Switching glides between them.
+  let moving: Float32Array | null = null;
+  let glideFrom: Float32Array | null = null;
+  let glideStart = 0;
+  const GLIDE_MS = 900;
+
+  function placeNodes(g: Graph, now: number): boolean {
+    moving ??= new Float32Array(g.layout.fixed.length);
+    const target = layoutMode === 'fixed' ? g.layout.fixed : positionsAt(g.layout, end, moving);
+    if (!glideFrom) {
+      applyPositions(g.nodes, target);
+      return false;
+    }
+    const x = Math.min(1, (now - glideStart) / GLIDE_MS);
+    applyPositions(g.nodes, target, glideFrom, x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    if (x >= 1) glideFrom = null;
+    return x < 1;
+  }
+
+  function setLayoutMode(m: 'moving' | 'fixed') {
+    if (!graph || m === layoutMode) return;
+    glideFrom = new Float32Array(graph.layout.fixed.length);
+    for (const n of graph.nodes) {
+      glideFrom[n.index * 2] = n.x;
+      glideFrom[n.index * 2 + 1] = n.y;
+    }
+    glideStart = performance.now();
+    if (reducedMotion) glideFrom = null;
+    layoutMode = m;
+  }
+
   let frameRequested = false;
   function requestDraw() {
     if (frameRequested || !renderer || !view) return;
     frameRequested = true;
-    requestAnimationFrame(() => {
+    requestAnimationFrame((now) => {
       frameRequested = false;
-      if (!view) return;
+      if (!view || !graph) return;
+      const gliding = placeNodes(graph, now);
+      if (gliding) requestDraw();
       renderer.draw({
         width,
         height,
@@ -100,7 +142,7 @@
 
   $effect(() => {
     // Redraw whenever anything drawn changes.
-    void [view, lit, strong, hoverNode, hoverLink, width, height, selected, playing, members];
+    void [view, lit, strong, hoverNode, hoverLink, width, height, selected, playing, members, layoutMode];
     requestDraw();
   });
 
@@ -187,7 +229,9 @@
 
   // Hover and click.
   function pick(e: PointerEvent | MouseEvent): { node: GNode | null; link: GLink | null } {
-    if (!tree || !view) return { node: null, link: null };
+    if (!view) return { node: null, link: null };
+    // Positions move with time, so the tree is built from where nodes are now.
+    const tree: Quadtree<GNode> = quadtree<GNode>().x((n) => n.x).y((n) => n.y).addAll(view.nodes);
     const rect = canvas.getBoundingClientRect();
     const px = e.clientX - rect.left;
     const py = e.clientY - rect.top;
@@ -346,6 +390,18 @@
         onclick={() => (showMembers = !showMembers)}
         title="Show dotted tethers between groups and their members (not collaborations)">Members</button
       >
+      <div class="group" role="group" aria-label="Layout">
+        <button
+          aria-pressed={layoutMode === 'moving'}
+          onclick={() => setLayoutMode('moving')}
+          title="Artists move through the years as their collaborations form">Moving</button
+        >
+        <button
+          aria-pressed={layoutMode === 'fixed'}
+          onclick={() => setLayoutMode('fixed')}
+          title="Every artist already in their final place">Fixed</button
+        >
+      </div>
       <button onclick={resetView}>Reset view</button>
       <span class="hint">Drag to pan, scroll to zoom, click an artist to select</span>
     </div>

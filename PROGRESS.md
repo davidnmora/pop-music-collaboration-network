@@ -3,7 +3,8 @@
 The source of truth for what is done and what is next. To continue in a fresh session, read this
 file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit at the end of each stage.
 
-**Now:** stage 3 done; 11 doubtful membership links await David (`data/curated/doubtful_membership.csv`; Kandi Girl settled). Next: stage 4 (smooth motion).
+**Now:** stage 4 built; awaiting David's review of the motion (`make dev`, press play). 11 doubtful membership links still
+await David (`data/curated/doubtful_membership.csv`). Next: stage 5 (gender) once David likes the motion.
 
 | Stage | State | Result |
 |---|---|---|
@@ -11,7 +12,7 @@ file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit
 | 1. Correct graph | done 2026-12-20 | Top 20: 1,096 artists, 1,645 links, 1,311 collaborative songs. See `data/build/report.md` |
 | 2. Working prototype | done 2026-12-20 | `make dev`: static layout, canvas renderer, era selector, play, search |
 | 3. Membership | done 2026-12-20 | 153 membership links (95 also in Wikidata); dotted tethers with a Members switch; gentle pull in the layout |
-| 4. Smooth motion | not started | |
+| 4. Smooth motion | built 2026-12-20, awaiting David | 70 yearly keyframes; every year within the movement targets; Moving / Fixed switch; bloom-in |
 | 5. Gender | not started | |
 | 6. Polish and release | not started | |
 
@@ -109,6 +110,29 @@ file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit
   Groff in Glee Cast and Mase in The Family (kept), Project Pat in Three 6 Mafia and Bill Minkin in Senator Bobby (not kept).
 - 2026-12-20, David: Kandi Girl is Kandi Burruss, so she is a member of Xscape (`member` override, 1991–).
 
+## Stage 4 results
+
+- `web/scripts/layout.mjs` now writes the fixed layout (unchanged, `layout.json` `positions`) and 70 keyframes, one per
+  year boundary 1958–2027, to `web/public/data/layout.bin` (Int16 x, y × 10, keyframe-major, node order and years in
+  `layout.json` `keyframes`). Keyframe k holds every artist with a collaboration before `years[k]`; slots before an
+  artist's first keyframe repeat its first position.
+- Each keyframe starts from the previous one, with the same forces as the fixed layout (collaborations, membership pull,
+  charge, collide, centre pull), plus a pull toward the fixed position (`TO_FINAL` 0.2) and a penalty on moving from last
+  year (`STAY` 0.25). A soft cap (tanh, 3% of the width) limits any one artist's move per year; the rest carries over,
+  so joined clusters glide together over several years. A newcomer appears 14 units from a collaborator already placed,
+  on the side of its final position; a new island appears at its final place.
+- The centre pull matters: without it islands came to rest about 12% of the width further out than in the fixed layout.
+  With it the last keyframe is within 0.8% (median), 5.5% (p99) of the fixed layout.
+- `make check-motion` (also run by `make layout`): typical year median move 0.20% of width (target < 1%), p99 1.2%
+  (target < 5%); every year meets both; worst year p99 2.9%.
+- Site: `positionsAt` interpolates the keyframes on a Catmull-Rom curve at the era's end, every frame; link curves and the
+  hover quadtree use current positions. A Moving / Fixed switch glides between the two over 0.9 s. During play, stars
+  bloom in over 0.3 years of era time and new threads draw themselves out from the artist already present. A sliding
+  Drift window no longer re-flares artists that stay in view (`arrival` in `era.ts`).
+- Trade-off for David: the strong pull toward the final layout keeps the picture stable, but early decades sit as a ring
+  around an empty centre that the 2000s hip-hop cluster fills later. A weaker `TO_FINAL` (e.g. 0.05) lets early acts
+  use the centre, at the cost of more drift later and a last keyframe further from the fixed layout (median 3%).
+
 ## Notes for the next session
 
 - Stage 2 reads `web/public/data/graph.json`: `nodes` (id, name, billedNames, type, gender, firstCollab, lastCollab, collaborators,
@@ -117,7 +141,7 @@ file, then the matching stage in [PLAN.md](PLAN.md). Update this file and commit
 - If a later chart download adds new names, the alias step checks them only by rule unless the alias passes are rerun
   (`data/work/queue/aliases.jsonl` holds the full list).
 - Python is the system 3.9 in `.venv`. Node 20 in `web/` (TypeScript pinned to 5 for svelte-check).
-- Stage 4: reuse the membership force from `web/scripts/layout.mjs` (bridge vs gentle strength) in each keyframe.
-- Stage 4 adds yearly keyframes (PLAN calls them `layout.bin`) and keeps `layout.json` as the fixed option. Keep the renderer's
-  `FrameState` interface; positions are read from `node.x/y` today, so interpolation can set those per frame.
+- Node positions are mutable: `App.svelte` sets `node.x/y` each frame (`placeNodes`). Anything cached from positions
+  must be rebuilt per frame or computed on the fly (`controlPoint`, the quadtree in `pick`).
+- Layout knobs can be tried without editing: `TO_FINAL=0.05 STAY=0.25 CAP=0.03 make layout`.
 - Hold `GNode` objects in `$state.raw`, not `$state`: deep proxies break `Set`/`Map` lookups by node.

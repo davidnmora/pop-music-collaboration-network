@@ -1,7 +1,7 @@
 // Canvas 2D renderer. Everything it needs arrives in one FrameState, so another renderer
 // (WebGL, say) can replace it behind the same draw() call.
-import type { GLink, GMember, GNode } from './data';
-import { linkStartIn, type EraView } from './era';
+import { controlPoint, type GLink, type GMember, type GNode } from './data';
+import type { EraView } from './era';
 
 export interface Transform {
   k: number;
@@ -24,11 +24,15 @@ export interface FrameState {
   hoverLink: GLink | null;
   /** Membership tethers to draw (both artists present in the era), or empty when switched off. */
   members: GMember[];
-  /** Flare new arrivals (during play, unless the visitor asks for less motion). */
+  /** Flare new arrivals, bloom stars in and draw threads in (during play, unless the visitor asks for less motion). */
   flare: boolean;
 }
 
 const FLARE_YEARS = 1.2;
+/** A star grows to full size, and a thread draws itself across, over this many years of era time. */
+const BLOOM_YEARS = 0.3;
+
+const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
 
 export function nodeRadius(deg: number, k: number): number {
   return (1.4 + Math.sqrt(deg) * 1.15) * Math.pow(k, 0.45);
@@ -72,7 +76,7 @@ export class Renderer {
       const n = view.linkSongs.get(l)!;
       let a = 0.16 + 0.1 * Math.log2(1 + n);
       let width = 0.7 + 0.25 * Math.log2(1 + n);
-      const age = end - linkStartIn(l, view.start);
+      const age = end - view.linkArrived.get(l)!;
       if (age < FLARE_YEARS && f.flare) {
         const flare = 1 - age / FLARE_YEARS;
         a += 0.6 * flare;
@@ -90,9 +94,19 @@ export class Renderer {
       }
       ctx.strokeStyle = isStrong || l === f.hoverLink ? `rgba(255,214,140,${a})` : `rgba(170,185,255,${a})`;
       ctx.lineWidth = width * Math.min(1.6, Math.pow(k, 0.3));
+      const [cx, cy] = controlPoint(l);
+      let a0 = l.source, a1 = l.target;
+      const drawn = f.flare && age < BLOOM_YEARS ? easeOut(Math.max(0, age) / BLOOM_YEARS) : 1;
+      // A new thread draws itself out from the artist who was there first.
+      if (drawn < 1 && view.arrived.get(a1)! < view.arrived.get(a0)!) [a0, a1] = [a1, a0];
+      const x0 = a0.x, y0 = a0.y;
+      // Part of the quadratic curve from 0 to `drawn` (de Casteljau).
+      const qx = x0 + (cx - x0) * drawn, qy = y0 + (cy - y0) * drawn;
+      const ex = qx + (cx + (a1.x - cx) * drawn - qx) * drawn;
+      const ey = qy + (cy + (a1.y - cy) * drawn - qy) * drawn;
       ctx.beginPath();
-      ctx.moveTo(sx(l.source.x), sy(l.source.y));
-      ctx.quadraticCurveTo(sx(l.cx), sy(l.cy), sx(l.target.x), sy(l.target.y));
+      ctx.moveTo(sx(x0), sy(y0));
+      ctx.quadraticCurveTo(sx(qx), sy(qy), sx(ex), sy(ey));
       ctx.stroke();
     }
 
@@ -114,14 +128,15 @@ export class Renderer {
     // Nodes: stars with a glow and a bright core; groups as rings.
     for (const node of view.nodes) {
       const deg = view.degree.get(node)!;
-      const r = nodeRadius(deg, k);
+      const age = end - view.arrived.get(node)!;
+      const bloom = f.flare && age < BLOOM_YEARS ? easeOut(Math.max(0, age) / BLOOM_YEARS) : 1;
+      const r = nodeRadius(deg, k) * bloom;
       const x = sx(node.x);
       const y = sy(node.y);
       if (x < -50 || y < -50 || x > f.width + 50 || y > f.height + 50) continue;
       const dim = f.lit !== null && !f.lit.has(node);
       let glowA = dim ? 0.08 : 0.45;
       let glowR = r * 4;
-      const age = end - view.arrived.get(node)!;
       if (age < FLARE_YEARS && f.flare && !dim) {
         const flare = 1 - age / FLARE_YEARS;
         glowA += 0.5 * flare;
@@ -248,7 +263,8 @@ function makeGlow(): HTMLCanvasElement {
 /** Distance in screen px from a point to a link's curve, by sampling. */
 export function distToLink(l: GLink, px: number, py: number, t: Transform): number {
   const ax = l.source.x * t.k + t.x, ay = l.source.y * t.k + t.y;
-  const cx = l.cx * t.k + t.x, cy = l.cy * t.k + t.y;
+  const [lcx, lcy] = controlPoint(l);
+  const cx = lcx * t.k + t.x, cy = lcy * t.k + t.y;
   const bx = l.target.x * t.k + t.x, by = l.target.y * t.k + t.y;
   let best = Infinity;
   let prevX = ax, prevY = ay;
