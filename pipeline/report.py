@@ -13,7 +13,7 @@ from difflib import SequenceMatcher
 import pandas as pd
 
 from pipeline import config
-from pipeline.catalog import catalog_path, squash
+from pipeline.config import catalog_path, credits_path, squash
 
 REPORT_JSON = config.BUILD / "report.json"
 REPORT_MD = config.BUILD / "report.md"
@@ -65,9 +65,9 @@ def build(n=None):
     n = n or config.top_n()
     graph = json.loads((config.WEB_DATA / "graph.json").read_text())
     catalog = pd.read_csv(catalog_path(n), keep_default_na=False)
-    credits = pd.read_csv(config.WORK / f"credits_top{n}.csv", keep_default_na=False)
-    hot100 = pd.read_csv(config.HOT100_PATH, usecols=["chart_date", "source"])
-    aliases = pd.read_csv(config.CURATED / "aliases.csv", keep_default_na=False)
+    credits = pd.read_csv(credits_path(n), keep_default_na=False)
+    hot100 = pd.read_csv(config.INPUT / "chart_weeks.csv")
+    aliases = pd.read_csv(config.INPUT / "aliases.csv", keep_default_na=False)
 
     nodes = [node["id"] for node in graph["nodes"]]
     pairs = [(link["source"], link["target"]) for link in graph["links"]]

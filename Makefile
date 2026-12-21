@@ -2,43 +2,14 @@ TOP_N ?= 20
 PY := .venv/bin/python -W ignore
 export TOP_N
 
-.PHONY: graph setup seed charts catalog credits review-credits artists review-aliases membership-wikidata review-membership web-data layout report check-rebuild check-motion clean-work site dev
+.PHONY: graph setup web-data layout report check-rebuild check-motion clean-work site dev
 
-## Rebuild the graph for TOP_N from chart data and the committed curated tables. No AI calls.
-graph: charts catalog credits artists web-data layout report
+## Rebuild the graph for TOP_N from data/input/ (written by the private data repo's `make network`). No AI calls, no downloads.
+graph: web-data layout report
 
 setup:
 	python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
 	cd web && npm ci
-
-## Refresh data/seed/ from the sibling folders and the sheets named in .env. Run by hand only.
-seed:
-	$(PY) -m pipeline.seed
-
-charts:
-	$(PY) -m pipeline.charts
-
-catalog:
-	$(PY) -m pipeline.catalog
-
-credits:
-	$(PY) -m pipeline.credits
-
-review-credits:
-	$(PY) -m pipeline.credits review
-
-artists:
-	$(PY) -m pipeline.artists
-
-review-aliases:
-	$(PY) -m pipeline.artists review
-
-## Stage 3: refresh Wikidata membership claims and the agent queue (network; run by hand when artists change).
-membership-wikidata:
-	$(PY) -m pipeline.membership wikidata
-
-review-membership:
-	$(PY) -m pipeline.membership review
 
 web-data:
 	$(PY) -m pipeline.graph
@@ -57,8 +28,8 @@ report:
 
 ## Rebuild twice and check the outputs are byte-identical.
 check-rebuild:
-	$(MAKE) -s graph > /dev/null && shasum web/public/data/graph.json web/public/data/layout.json web/public/data/layout.bin data/build/report.json data/curated/*.csv > data/work/hash1
-	$(MAKE) -s graph > /dev/null && shasum web/public/data/graph.json web/public/data/layout.json web/public/data/layout.bin data/build/report.json data/curated/*.csv > data/work/hash2
+	$(MAKE) -s graph > /dev/null && shasum web/public/data/graph.json web/public/data/layout.json web/public/data/layout.bin data/build/report.json data/input/*.csv > data/work/hash1
+	$(MAKE) -s graph > /dev/null && shasum web/public/data/graph.json web/public/data/layout.json web/public/data/layout.bin data/build/report.json data/input/*.csv > data/work/hash2
 	diff data/work/hash1 data/work/hash2 && echo "rebuild identical"
 
 clean-work:

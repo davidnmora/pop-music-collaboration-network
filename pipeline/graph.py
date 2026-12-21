@@ -13,11 +13,9 @@ from itertools import combinations
 import pandas as pd
 
 from pipeline import config
-from pipeline.catalog import catalog_path
-from pipeline.credits import load_overrides
-from pipeline.membership import load_membership
+from pipeline.config import catalog_path, credit_artists_path, load_membership, load_overrides
 
-ARTISTS_PATH = config.CURATED / "artists.csv"
+ARTISTS_PATH = config.INPUT / "artists.csv"
 
 
 def load_artist_table(ids):
@@ -53,6 +51,7 @@ def drop_single_credit_islands(links, songs, song_by_id):
         root for root, credits in credits_of.items() if len(credits) == 1 and credits <= own_band_credits
     }
     dropped = [(root, next(iter(credits_of[root]))) for root in sorted(dropped_roots)]
+    config.WORK.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(
         [(credit, len([x for x in parent if find(x) == root])) for root, credit in dropped],
         columns=["credit", "artists"],
@@ -73,8 +72,8 @@ def billed_names(artist_id, song_ids, song_by_id):
 
 def build(n=None):
     n = n or config.top_n()
-    rows = pd.read_csv(config.WORK / f"credit_artists_top{n}.csv", keep_default_na=False)
-    aliases = pd.read_csv(config.CURATED / "aliases.csv", keep_default_na=False)
+    rows = pd.read_csv(credit_artists_path(n), keep_default_na=False)
+    aliases = pd.read_csv(config.INPUT / "aliases.csv", keep_default_na=False)
     display = dict(zip(aliases["artist_id"], aliases["display_name"]))
     display.update(load_overrides("display"))
     name_to_id = dict(zip(aliases["name"], aliases["artist_id"]))
@@ -148,8 +147,8 @@ def build(n=None):
     graph = {
         "meta": {
             "topN": n,
-            "chartWeeksThrough": pd.read_csv(config.HOT100_PATH, usecols=["chart_date"])["chart_date"].max(),
-            "sources": [f"davidnmora/hot100 {config.HOT100_VERSION}"],
+            "chartWeeksThrough": pd.read_csv(config.INPUT / "chart_weeks.csv")["chart_date"].max(),
+            "sources": json.loads((config.INPUT / "meta.json").read_text())["sources"],
         },
         "nodes": nodes,
         "links": link_list,

@@ -1,26 +1,14 @@
-"""Paths, sources and settings shared by every pipeline step."""
+"""Paths and settings shared by every pipeline step."""
 import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
 DATA = ROOT / "data"
-RAW = DATA / "raw"  # downloads, not committed
+INPUT = DATA / "input"  # who is on each song, artists and membership; received from the private data repo, committed
 WORK = DATA / "work"  # intermediate files, not committed
-SEED = DATA / "seed"  # snapshots of the older tables and sheets, committed
-CURATED = DATA / "curated"  # accepted answers and hand corrections, committed
-QUEUE = WORK / "queue"  # unresolved items waiting for an agent
-AI = CURATED / "ai"  # raw answers of each AI pass, committed
 BUILD = DATA / "build"  # build report, committed
 WEB_DATA = ROOT / "web" / "public" / "data"
-PROMPTS = ROOT / "pipeline" / "prompts"
-
-HOT100_VERSION = "v2026.12.19"  # tag of github.com/davidnmora/hot100; bump to pick up new weeks
-HOT100_URL = f"https://raw.githubusercontent.com/davidnmora/hot100/{HOT100_VERSION}/data/hot100.csv"
-HOT100_RAW_PATH = RAW / f"hot100_{HOT100_VERSION}.csv"
-HOT100_PATH = WORK / "hot100.csv"  # one row per position per week, with song_id
-DOWNLOAD_TIMEOUT_SECONDS = 120
-
 
 DEFAULT_TOP_N = 20
 
@@ -29,14 +17,53 @@ def top_n():
     return int(os.environ.get("TOP_N", DEFAULT_TOP_N))
 
 
-def load_env():
-    """Read KEY=VALUE lines from .env into os.environ, without overriding what is already set."""
-    path = ROOT / ".env"
+def catalog_path(n):
+    return INPUT / f"catalog_top{n}.csv"
+
+
+def credits_path(n):
+    return INPUT / f"credits_top{n}.csv"
+
+
+def credit_artists_path(n):
+    return INPUT / f"credit_artists_top{n}.csv"
+
+
+def squash(value):
+    import re
+    return re.sub(r"[^a-z0-9]+", "", str(value).lower())
+
+
+def load_overrides(kind):
+    import pandas as pd
+    path = INPUT / "overrides.csv"
     if not path.exists():
-        return
-    for line in path.read_text().splitlines():
-        line = line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        key, value = line.split("=", 1)
-        os.environ.setdefault(key.strip(), value.strip())
+        return {}
+    df = pd.read_csv(path, dtype=str, keep_default_na=False)
+    df = df.loc[df["kind"] == kind]
+    return dict(zip(df["key"], df["value"]))
+
+
+def load_membership(node_ids):
+    """Accepted membership links between artists in the graph. Stops if the graph has artists the membership
+    check never saw."""
+    import sys
+    import pandas as pd
+    if not (INPUT / "membership.csv").exists():
+        return []
+    scope = set(pd.read_csv(INPUT / "membership_scope.csv", keep_default_na=False)["artist_id"])
+    unchecked = sorted(set(node_ids) - scope)
+    if unchecked:
+        sys.exit(f"{len(unchecked)} artists were never checked for membership, e.g. {unchecked[:5]}.\n"
+                 f"Refresh membership in the private data repo (artists/), then run `make network` there.")
+    table = pd.read_csv(INPUT / "membership.csv", keep_default_na=False, dtype=str)
+    out = []
+    for r in table.itertuples(index=False):
+        if r.member_id in node_ids and r.group_id in node_ids:
+            link = {"member": r.member_id, "group": r.group_id}
+            if r.start:
+                link["start"] = int(r.start)
+            if r.end:
+                link["end"] = int(r.end)
+            out.append(link)
+    return out

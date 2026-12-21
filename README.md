@@ -6,15 +6,15 @@ grows over time. Artists are nodes and collaborations are links.
 **Status:** the graph, group membership and a working site with smooth motion through time are built; polish and
 release are next. Decisions and remaining work are in [PLAN.md](PLAN.md); current state is in [PROGRESS.md](PROGRESS.md).
 
-- `pipeline/`: a repeatable pipeline from Hot 100 chart data to a collaboration graph, for any Top N.
+- `data/input/`: who is on each song, artist ids and group membership, committed; written by the private data repo.
+- `pipeline/`: a repeatable pipeline from `data/input/` to a collaboration graph, for any Top N.
 - `web/`: the interactive site, and the layout scripts in `web/scripts/`.
 
 ## Related repos
 
 | Repo | Relation |
 |---|---|
-| [hot100](https://github.com/davidnmora/hot100) | **Upstream.** Weekly chart and `song_id`, pinned by `HOT100_VERSION` in `pipeline/config.py`; downloaded, so no sibling folder is needed. Songs are keyed by its `song_id`, so the graph joins with pop-lyrics and love-song-labels. |
-| [love-song-labels](https://github.com/davidnmora/love-song-labels), [billboard-lyric-exploration](https://github.com/davidnmora/billboard-lyric-exploration) | **Upstream, snapshots only.** `make seed` copies older credit splits and the gender table into `data/seed/`; the build reads only those copies. |
+| foundational-billboard-hits-data (private) | **Upstream.** Builds the weekly chart, song ids, credit splits, artist ids and group membership, and writes them into `data/input/` with `make network`. This repo never reads from it, so it builds on its own. |
 
 ## Run the app locally
 
@@ -43,45 +43,22 @@ Needs Python 3.9 or later and Node 20 or later.
 
 ```
 make setup            # once: virtual environment and packages
-make graph TOP_N=20   # download charts, rebuild, write graph.json, the layouts and the build report
+make graph TOP_N=20   # read data/input, write graph.json, the layouts and the build report
 make dev              # open the site locally (http://localhost:5173)
 make site             # build the static site to web/dist
 ```
 
-`make graph` makes no AI calls. It reads the committed tables in `data/curated/` and writes
+`make graph` makes no AI calls and downloads nothing. It reads the committed `data/input/` and writes
 `web/public/data/graph.json`, the layouts and `data/build/report.md`. `make check-rebuild` confirms two rebuilds are
 identical; `make check-motion` shows how far artists move each year.
 
-If new chart weeks bring credits or names the curated tables don't cover, the build stops and says what to do:
-
-1. Credits to split are written to `data/work/queue/credits.jsonl`. Two independent agents answer them using
-   `pipeline/prompts/split_credits.md` (`python -m pipeline.batches split|join` cuts and joins batches);
-   `make review-credits` accepts agreements and writes disagreements to a disputes file, which an agent settles
-   with `pipeline/prompts/adjudicate_credits.md`. Doubtful answers are listed in `data/curated/doubtful_*.csv` for a
-   person to settle with an override; the file exists only while something is open.
-2. Billed names without an artist id go to `data/work/queue/aliases.jsonl`, answered the same way with
-   `pipeline/prompts/aliases.md`, then `make review-aliases`.
-
-3. Membership (which artists belong to which groups) is refreshed by hand when artists change: `make membership-wikidata`
-   fetches Wikidata claims and writes `data/work/queue/membership.jsonl`; two agents answer it with
-   `pipeline/prompts/membership.md`, joined into `data/curated/ai/membership_pass{1,2}.jsonl`; `make review-membership`
-   accepts agreements and sends disputes to `pipeline/prompts/adjudicate_membership.md`.
-
-Hand corrections go in `data/curated/overrides.csv` and always win. Kinds: `credit` (a split, `Name:role|Name:role`),
-`alias` (name to artist id), `drop` (a name that is not an act), `groups` (credits that list alternate versions,
-`A;B|A;C`), `display` (artist id to display name), and `member` (`member_id>group_id`, value `start-end` to add or `drop`).
+New chart weeks, credit splits, aliases and membership are handled in the private data repo (its `artists/` folder);
+run `make network` there to refresh `data/input/`, commit it here, then `make graph`. Hand corrections and the AI
+answers live there too.
 
 ## Data
 
 | Path | What |
 |---|---|
-| `data/seed/` | Snapshots of the older credit splits, gender table and hand-fix sheets (`make seed` refreshes them; sheet addresses come from `.env`) |
-| `data/curated/credits.csv` | Every multi-artist credit: artist, position, role, source |
-| `data/curated/aliases.csv` | Every billed name and its artist id |
-| `data/curated/membership.csv` | Member, group, years, source (Wikidata and/or AI), source link |
-| `data/curated/artists.csv` | Artist id, display name, type; gender is `unknown` for now (a TODO in PLAN.md) |
-| `data/curated/overrides.csv` | Hand corrections, each with a reason |
-| `data/curated/ai/` | Raw answers of each AI pass, kept for audit |
+| `data/input/` | Received from the private data repo: `catalog_top{N}.csv` (songs), `credits_top{N}.csv` and `credit_artists_top{N}.csv` (who is on each song), `aliases.csv`, `artists.csv`, `membership.csv` and `membership_scope.csv`, `overrides.csv` (display names, alternate-version groups), `chart_weeks.csv`, `meta.json` |
 | `data/build/report.md` | Counts, compared with the last build, and near-duplicate names |
-
-New chart weeks: bump `HOT100_VERSION` and run `make graph`. Only derived facts are committed.

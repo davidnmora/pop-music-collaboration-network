@@ -20,6 +20,7 @@ Signed off by David on 2026-12-20.
 6. **One artist under two names is merged** (P. Diddy / Puff Daddy, Senator Bobby / Bill Minkin); each song keeps
    the name it was billed under.
 7. **Hand overrides always win**, and a rebuild with the same inputs makes no AI calls and gives identical files.
+   (Overrides now live in the private data repo; this repo receives the result in `data/input/`.)
 8. **Positions are computed in advance**, never simulated in the browser: yearly keyframes plus a fixed final layout,
    so the same date always looks the same.
 9. **The site is published on GitHub Pages.**
@@ -36,9 +37,18 @@ Signed off by David on 2026-12-20.
 
 Done when the live site is checked on desktop and phone.
 
-## TODO: gender (low priority)
+## Moved to the private data repo
 
-Not planned for now. Every node is `unknown` and there is no gender filter. If it is picked up later:
+Credit splitting, aliases, artist ids and group membership, with their prompts, AI answers and curated tables, are built
+in `foundational-billboard-hits-data/artists/`, which writes `data/input/` here (`make network`). This repo keeps graph
+building, layout, report and site. Gender (below) is a TODO there, not here.
+
+## TODO: gender (low priority, in the private data repo)
+
+Not planned for now. Every node is `unknown` and there is no gender filter. The data work (seed table, Wikidata, AI under
+two-pass review) belongs under `artists/` in the private repo; this repo would only receive the column and add the site
+colour and filter. If it is picked up later:
+
 
 - Values: female, male, non-binary/other, mixed group, or `unknown`.
 - Labels describe real people, so the bar is public self-identification. Use the seed table

@@ -3,13 +3,13 @@
 The source of truth for where the project stands. A fresh session reads this file, then [PLAN.md](PLAN.md).
 Stage-by-stage detail is in the git history.
 
-**Now:** stages 1–4 done; nothing waits on David. Next: polish and release (PLAN.md). Gender is a low-priority TODO.
+**Now:** the credit, alias, artist and membership steps moved to the private data repo (`artists/`); this repo reads `data/input/`. Stages 1–4 done; nothing waits on David. Next: polish and release (PLAN.md). Gender is a low-priority TODO.
 
 | Stage | State | Result |
 |---|---|---|
 | 1. Correct graph | done | Top 20: 1,094 artists, 1,644 links, 1,310 collaborative songs (`data/build/report.md`) |
 | 2. Working prototype | done | Canvas renderer, era selector, play (Grow / Drift), search, hover |
-| 3. Membership | done | 151 membership links (95 also in Wikidata), dotted tethers with a switch |
+| 3. Membership | done (now built in the private repo) | 151 membership links (95 also in Wikidata), dotted tethers with a switch |
 | 4. Smooth motion | done | 70 yearly keyframes within the movement targets; Moving / Fixed switch; bloom-in |
 | 5. Polish and release | next | |
 | Gender | TODO, low priority | Every node `unknown` |
@@ -32,8 +32,8 @@ These refine the decisions in PLAN.md and are already applied in the data.
 
 ## Notes for the next session
 
+- Credits, artists and membership are no longer built here: `foundational-billboard-hits-data` `make network` writes `data/input/`. A rebuild from it was byte-identical to before the move (graph.json md5 bde3855f…, layout.json 21e6b9aa…).
 - Python 3.9 in `.venv`; Node 20 in `web/` (TypeScript pinned to 5 for svelte-check).
-- Chart data comes from `davidnmora/hot100`, pinned by `HOT100_VERSION` in `pipeline/config.py`.
 - `graph.json`: `nodes` (id, name, billedNames, type, gender, firstCollab, lastCollab, collaborators, collabSongs),
   `links` (source, target, songs), `membership` (member, group, start, end), `songs` (id, title, credit, debut,
   firstTopN, peak, weeks, weeksTopN, artists with id, role and billed name).
@@ -43,4 +43,4 @@ These refine the decisions in PLAN.md and are already applied in the data.
 - Site: node positions are mutable; `App.svelte` sets `node.x/y` every frame, so anything derived from positions is
   computed on the fly (`controlPoint`, the hover quadtree). Hold `GNode` objects in `$state.raw`, not `$state`.
   The renderer draws one `FrameState`, so it can be swapped later.
-- If new chart weeks add names, the alias step checks them only by rule unless the alias passes are rerun.
+- If new chart weeks add names, the alias step in the private repo checks them only by rule unless the alias passes are rerun.
