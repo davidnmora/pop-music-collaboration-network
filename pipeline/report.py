@@ -13,7 +13,7 @@ from difflib import SequenceMatcher
 import pandas as pd
 
 from pipeline import config
-from pipeline.config import catalog_path, credits_path, squash
+from pipeline.config import catalog_path, credits_path
 
 REPORT_JSON = config.BUILD / "report.json"
 REPORT_MD = config.BUILD / "report.md"
@@ -31,6 +31,10 @@ def components(nodes, links):
     for a, b in links:
         parent[find(a)] = find(b)
     return Counter(find(n) for n in nodes)
+
+
+def squash(value):
+    return re.sub(r"[^a-z0-9]+", "", str(value).lower())
 
 
 def near_duplicates(names):

@@ -27,33 +27,3 @@ def credits_path(n):
 
 def credit_artists_path(n):
     return INPUT / f"credit_artists_top{n}.csv"
-
-
-def squash(value):
-    import re
-    return re.sub(r"[^a-z0-9]+", "", str(value).lower())
-
-
-def load_membership(node_ids):
-    """Accepted membership links between artists in the graph. Stops if the graph has artists the membership
-    check never saw."""
-    import sys
-    import pandas as pd
-    if not (INPUT / "membership.csv").exists():
-        return []
-    scope = set(pd.read_csv(INPUT / "membership_scope.csv", keep_default_na=False)["artist_id"])
-    unchecked = sorted(set(node_ids) - scope)
-    if unchecked:
-        sys.exit(f"{len(unchecked)} artists were never checked for membership, e.g. {unchecked[:5]}.\n"
-                 f"Refresh membership in the private data repo (artists/), then run `make network` there.")
-    table = pd.read_csv(INPUT / "membership.csv", keep_default_na=False, dtype=str)
-    out = []
-    for r in table.itertuples(index=False):
-        if r.member_id in node_ids and r.group_id in node_ids:
-            link = {"member": r.member_id, "group": r.group_id}
-            if r.start:
-                link["start"] = int(r.start)
-            if r.end:
-                link["end"] = int(r.end)
-            out.append(link)
-    return out

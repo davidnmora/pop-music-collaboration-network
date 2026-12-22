@@ -14,7 +14,7 @@ push to `main`). Decisions, settled rules and remaining work are in [PLAN.md](PL
 
 | Repo | Role |
 |---|---|
-| [foundational-billboard-hits-data](https://github.com/davidnmora/foundational-billboard-hits-data) (private) | Builds every dataset: weekly chart, lyrics, love-song labels, artists (images planned). Writes each consumer's input files. |
+| [foundational-billboard-hits-data](https://github.com/davidnmora/foundational-billboard-hits-data) (private) | Builds every dataset: weekly chart, lyrics, love-song labels, artists, images. Writes each consumer's input files. |
 | [pop-love-songs](https://github.com/the-pudding/pop-love-songs) | Consumer. The live Pudding piece, "Is the Love Song Dying?"; its data file comes from `make piece`. |
 | [lyric-viz](https://github.com/davidnmora/lyric-viz) | Consumer. 2023 prototype: one point per lyric line of Top 10 hits (not maintained). |
 
@@ -80,8 +80,7 @@ answers live there too.
 - Face ids (`loadFaceIds`) load at start for the tooltip, search and detail panel, whatever the Faces switch says.
 - Deploy: `.github/workflows/pages.yml` builds `web/` from the committed data and publishes it; no Python in CI.
 - URL state: `from`, `to`, `a` (artist ids), `layout=fixed`, `mode=drift`, `speed` (years per second: 2, 5 or 10), `rank=<metric>`, `story=<id>` + `step=<n>`, `faces=1`; any of them skips the opening.
-- Credits, artists and membership are no longer built here: `foundational-billboard-hits-data` `make network` writes `data/input/`. A rebuild from it was byte-identical to before the move (graph.json md5 bde3855f…, layout.json 21e6b9aa…).
-- Python 3.9 in `.venv`; Node 20 in `web/` (TypeScript pinned to 5 for svelte-check).
+- TypeScript is pinned to 5 in `web/` for svelte-check.
 - `graph.json`: `nodes` (id, name, billedNames, type, gender, firstCollab, lastCollab, collaborators, collabSongs, hits (debut dates of all Top N hits, solo included),
   points, short, chartYear),
   `links` (source, target, songs), `membership` (member, group, start, end), `songs` (id, title, credit, debut,
@@ -102,8 +101,4 @@ answers live there too.
   (also run by `make network`). `web/src/lib/faces.ts` loads them only when the Faces switch is first turned on; photo
   credits (author, license, source) are listed in About.
 - If new chart weeks add names, the alias step in the private repo checks them only by rule unless the alias passes are rerun.
-- `data/input/overrides.csv` is gone: alternate-version groups arrive as the `version` column of `credit_artists_top{N}.csv`
-  and display names (ye -> Kanye West) are already in `aliases.csv`. `load_overrides` removed.
-- Source label in `meta.json` / graph.json is now `davidnmora/foundational-billboard-hits-data charts/ (through <date>)`.
-  Nothing else in graph.json or layout.json changed (checked with the meta source normalized).
-- Rankings has a fifth measure, `eigenvector` (Eigenvector centrality, 0..1 shown as 0-100): power iteration on A + I in `stats.ts`; artists outside the largest cluster score near 0. Whole-range top 5: Lil Wayne, Drake, Kanye West, Nicki Minaj, Jay-Z.
+- Rankings has a fifth measure, `eigenvector` (Eigenvector centrality, 0..1 shown as 0-100): power iteration on A + I in `stats.ts`; artists outside the largest cluster score near 0.

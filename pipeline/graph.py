@@ -13,7 +13,7 @@ from itertools import combinations
 import pandas as pd
 
 from pipeline import config
-from pipeline.config import catalog_path, credit_artists_path, load_membership
+from pipeline.config import catalog_path, credit_artists_path
 
 ARTISTS_PATH = config.INPUT / "artists.csv"
 
@@ -29,8 +29,8 @@ def load_artist_table(ids):
 
 def drop_single_credit_islands(links, songs, song_by_id):
     """Drop every connected group whose links all come from one billing of a person with their own band, such as
-    "Gerry And The Pacemakers": splitting that credit made the group, and it connects to nothing else
-    (David, 2026-12-20). One-off duets between independent acts ("Brandy & Monica") are kept.
+    "Gerry And The Pacemakers": splitting that credit made the group, and it connects to nothing else.
+    One-off duets between independent acts ("Brandy & Monica") are kept.
     The dropped groups are written to data/work/dropped_islands.csv for the report."""
     parent = {}
 
@@ -70,12 +70,34 @@ def billed_names(artist_id, song_ids, song_by_id):
     return sorted(counts, key=lambda name: (-counts[name], name))
 
 
+def load_membership(node_ids):
+    """Accepted membership links between artists in the graph. Stops if the graph has artists the membership
+    check never saw."""
+    if not (config.INPUT / "membership.csv").exists():
+        return []
+    scope = set(pd.read_csv(config.INPUT / "membership_scope.csv", keep_default_na=False)["artist_id"])
+    unchecked = sorted(set(node_ids) - scope)
+    if unchecked:
+        sys.exit(f"{len(unchecked)} artists were never checked for membership, e.g. {unchecked[:5]}.\n"
+                 f"Refresh membership in the private data repo (artists/), then run `make network` there.")
+    table = pd.read_csv(config.INPUT / "membership.csv", keep_default_na=False, dtype=str)
+    out = []
+    for r in table.itertuples(index=False):
+        if r.member_id in node_ids and r.group_id in node_ids:
+            link = {"member": r.member_id, "group": r.group_id}
+            if r.start:
+                link["start"] = int(r.start)
+            if r.end:
+                link["end"] = int(r.end)
+            out.append(link)
+    return out
+
+
 def build(n=None):
     n = n or config.top_n()
     rows = pd.read_csv(credit_artists_path(n), keep_default_na=False)
     aliases = pd.read_csv(config.INPUT / "aliases.csv", keep_default_na=False)
     display = dict(zip(aliases["artist_id"], aliases["display_name"]))
-    catalog = pd.read_csv(catalog_path(n), keep_default_na=False).set_index("credit")
 
     # Credits that list alternate versions ("X Featuring A Or B") have version 1, 2, ... per artist row (0 = a single
     # version): link only artists on the same version. Artists on no version of such a credit get no links.
