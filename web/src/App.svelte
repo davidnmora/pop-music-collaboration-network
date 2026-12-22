@@ -987,10 +987,13 @@
             title="Keep the window's width and slide it forward through the years">Slide time window</button
           >
         </div>
-        <div class="group" role="group" aria-label="Speed">
-          {#each SPEEDS as sp, i (sp)}
-            <button aria-pressed={speed === sp} onclick={() => (speed = sp)} title="{sp} years per second, {Math.round((graph ? graph.maxYear - graph.minYear : 69) / sp)} s for the whole history">{SPEED_NAMES[i]}</button>
-          {/each}
+        <div class="labelled">
+          <span class="eyebrow" id="speed-label">Play speed</span>
+          <div class="group" role="group" aria-labelledby="speed-label">
+            {#each SPEEDS as sp, i (sp)}
+              <button aria-pressed={speed === sp} onclick={() => (speed = sp)} title="{sp} years per second, {Math.round((graph ? graph.maxYear - graph.minYear : 69) / sp)} s for the whole history">{SPEED_NAMES[i]}</button>
+            {/each}
+          </div>
         </div>
       </div>
       <button
@@ -1526,6 +1529,19 @@
   .group {
     display: flex;
     gap: 2px;
+  }
+  .labelled {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .eyebrow {
+    color: var(--dim);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    line-height: 1;
   }
   .options {
     position: relative;
