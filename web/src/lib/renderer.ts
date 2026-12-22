@@ -427,7 +427,8 @@ export class Renderer {
       .map((n) => [n, score(n)] as const)
       .filter(([, s]) => s >= 3)
       .sort((a, b) => b[1] - a[1] || (a[0].id < b[0].id ? -1 : 1));
-    const budget = Math.round((6 + 14 * k * k) * screen * screen);
+    // Zoomed out the small names are hard to read, so far fewer of them.
+    const budget = Math.round((k >= 1 ? 6 + 14 * k * k : 20 * k * k) * screen * screen);
     let count = 0;
     for (const [n] of rest) {
       if (count >= budget) break;

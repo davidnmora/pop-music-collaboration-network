@@ -67,6 +67,7 @@
 
   let canvas: HTMLCanvasElement;
   let headerEl = $state<HTMLElement>();
+  let headerH = $state(134);
   let yearEl = $state<HTMLElement>();
   let footerEl = $state<HTMLElement>();
   let width = $state(0);
@@ -819,7 +820,7 @@
     onclick={onClick}
   ></canvas>
 
-  <header bind:this={headerEl} onfocusin={() => opening && pause()}>
+  <header bind:this={headerEl} bind:offsetHeight={headerH} onfocusin={() => opening && pause()}>
     <h1>Pop Star Collabs</h1>
     <p class="sub">
       Who shared a billing on a Billboard Top {graph?.meta.topN ?? 20} hit{#if view}: {fmt(view.nodes.length)} artists,
@@ -877,7 +878,7 @@
     </aside>
   {/if}
 
-  <div class={['left', { 'detail-open': !!detail }]}>
+  <div class={['left', { 'detail-open': !!detail }]} style="--head:{headerH}px">
     {#if showRankings}
       <Rankings
         {stats}
@@ -1218,8 +1219,9 @@
   .left {
     position: absolute;
     left: 20px;
-    top: 150px;
-    max-height: calc(100% - 300px);
+    /* Below the header, which grows as chosen artists wrap onto more lines. */
+    top: calc(var(--head) + 28px);
+    max-height: calc(100% - var(--head) - 178px);
     width: 320px;
     display: flex;
     flex-direction: column;
