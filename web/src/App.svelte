@@ -16,7 +16,7 @@
     type Song,
   } from './lib/data';
   import { eraView, histogram, largestCluster, type EraView } from './lib/era';
-  import { Renderer, distToLink, drawRadius, type Box, type Transform } from './lib/renderer';
+  import { Renderer, distToLink, drawRadius, linkDrawKey, linkWidth, linkZoom, type Box, type Transform } from './lib/renderer';
   import { loadFaceCredits, loadFaceIds, loadFaces, sourceParts, type FaceCredit, type FaceSet } from './lib/faces';
   import Timeline from './lib/Timeline.svelte';
   import Search from './lib/Search.svelte';
@@ -46,6 +46,8 @@
   /** Moving: positions follow the era's end through yearly keyframes. Fixed: every artist in its final place. */
   let layoutMode = $state<'moving' | 'fixed'>('moving');
   let selected = $state.raw<GNode[]>([]);
+  /** Collaborations picked by a click on a thread or a song from search; their two artists light like a selection. */
+  let selectedLinks = $state.raw<GLink[]>([]);
   let hoverNode = $state.raw<GNode | null>(null);
   let hoverLink = $state.raw<GLink | null>(null);
   /** The hover came from the rankings list, not the canvas: light the star but show no tooltip. */
@@ -143,12 +145,17 @@
   // A story step can light the era's largest cluster as a whole (without rings or labels for all of it).
   const storyCluster = $derived(view && story?.steps[stepIndex].cluster ? largestCluster(view) : null);
 
-  // What stays lit: selected artists and their in-era collaborators, or the hovered artist's, plus the story's.
+  // Selected threads in the era, and their artists (labelled and ringed like a story's).
+  const pinned = $derived(view ? selectedLinks.filter((l) => view.linkSongs.has(l)) : []);
+  const pinnedEnds = $derived(new Set(pinned.flatMap((l) => [l.source, l.target])));
+
+  // What stays lit: selected artists and their in-era collaborators, or the hovered artist's, plus the story's and
+  // the ends of selected threads.
   const focus = $derived(hoverFocus && !selected.includes(hoverFocus) ? [...selected, hoverFocus] : selected);
   const lit = $derived.by(() => {
-    if (!view || (focus.length === 0 && emphasis.size === 0 && !storyCluster)) return null;
+    if (!view || (focus.length === 0 && emphasis.size === 0 && !storyCluster && pinned.length === 0)) return null;
     const around = [...focus, ...storyNodes];
-    const s = new Set<GNode>(around);
+    const s = new Set<GNode>([...around, ...pinnedEnds]);
     if (storyCluster) for (const n of storyCluster) s.add(n);
     for (const n of emphasis) s.add(n);
     for (const n of around) for (const l of n.links) if (view.linkSongs.has(l)) s.add(other(l, n));
@@ -157,8 +164,9 @@
   });
   // The hovered artist's own threads light at once; only the dimming of everything else waits (hoverFocus).
   const strong = $derived.by(() => {
-    if (!view || (focus.length === 0 && emphasis.size === 0 && !storyCluster && !hoverNode)) return null;
-    const s = new Set<GLink>(storyLinks);
+    if (!view || (focus.length === 0 && emphasis.size === 0 && !storyCluster && !hoverNode && pinned.length === 0))
+      return null;
+    const s = new Set<GLink>([...storyLinks, ...pinned]);
     if (hoverNode) for (const l of hoverNode.links) if (view.linkSongs.has(l)) s.add(l);
     if (storyCluster) for (const l of view.links) if (storyCluster.has(l.source)) s.add(l);
     const f = new Set(focus);
@@ -169,14 +177,16 @@
     for (const n of storyNodes) for (const l of n.links) if (view.linkSongs.has(l)) s.add(l);
     return s;
   });
+  // The collaborations panel: selected threads first, then those between selected artists.
   const betweenLinks = $derived.by(() => {
-    if (!view || selected.length < 2) return [];
+    if (!view) return [];
     const f = new Set(selected);
-    return view.links.filter((l) => f.has(l.source) && f.has(l.target));
+    const among = selected.length < 2 ? [] : view.links.filter((l) => f.has(l.source) && f.has(l.target));
+    return [...pinned, ...among.filter((l) => !pinned.includes(l))];
   });
 
   // A selection or a story dims the rest fully; a hover alone, only half as much. The level eases in the draw loop.
-  const dimTarget = $derived(lit === null ? 0 : selected.length || emphasis.size || storyCluster ? 1 : 0.65);
+  const dimTarget = $derived(lit === null ? 0 : selected.length || pinned.length || emphasis.size || storyCluster ? 1 : 0.65);
   let dimLevel = 0;
   let dimLit: Set<GNode> | null = null;
   let dimAt = 0;
@@ -259,7 +269,7 @@
         dim: dimLevel,
         strong,
         selected: new Set(selected),
-        emphasis,
+        emphasis: pinnedEnds.size ? new Set([...emphasis, ...pinnedEnds]) : emphasis,
         hoverNode,
         hoverLink,
         members,
@@ -276,7 +286,7 @@
 
   $effect(() => {
     // Redraw whenever anything drawn changes.
-    void [view, lit, strong, dimTarget, emphasis, hoverNode, hoverLink, width, height, selected, playing, tween.kind, members, layoutMode, showFaces, faceSet];
+    void [view, lit, strong, dimTarget, emphasis, pinnedEnds, hoverNode, hoverLink, width, height, selected, playing, tween.kind, members, layoutMode, showFaces, faceSet];
     requestDraw();
   });
 
@@ -345,6 +355,18 @@
     const ids = (q.get('a') ?? '').split(',').filter(Boolean);
     const found = [...new Set(ids.map((id) => g.nodeById.get(id)).filter((n): n is GNode => !!n))];
     selected = found;
+    // Threads as "a~b" pairs of artist ids.
+    selectedLinks = [
+      ...new Set(
+        (q.get('c') ?? '')
+          .split(',')
+          .map((pair) => {
+            const [a, b] = pair.split('~').map((id) => g.nodeById.get(id));
+            return a && b ? a.links.find((l) => other(l, a) === b) : undefined;
+          })
+          .filter((l): l is GLink => !!l),
+      ),
+    ];
     if (q.get('layout') === 'fixed') layoutMode = 'fixed';
     if (q.get('members') === '0') showMembers = false;
     if (q.get('faces') === '1') showFaces = true;
@@ -356,7 +378,7 @@
       showRankings = true;
       rankMetric = rk.key;
     }
-    return [...q.keys()].some((k) => ['from', 'to', 'a', 'layout', 'members', 'faces', 'mode', 'speed', 'rank', 'story'].includes(k));
+    return [...q.keys()].some((k) => ['from', 'to', 'a', 'c', 'layout', 'members', 'faces', 'mode', 'speed', 'rank', 'story'].includes(k));
   }
 
   let urlTimer: ReturnType<typeof setTimeout>;
@@ -372,6 +394,7 @@
       if (start > g.minYear) q.set('from', String(r1(start)));
       if (end < g.maxYear) q.set('to', String(r1(end)));
       if (selected.length) q.set('a', selected.map((n) => n.id).join(','));
+      if (selectedLinks.length) q.set('c', selectedLinks.map((l) => `${l.source.id}~${l.target.id}`).join(','));
       if (showRankings) q.set('rank', rankMetric);
     }
     if (layoutMode === 'fixed') q.set('layout', 'fixed');
@@ -442,6 +465,7 @@
     start: number;
     end: number;
     selected: GNode[];
+    selectedLinks: GLink[];
     mode: 'grow' | 'drift';
     speed: number;
     showRankings: boolean;
@@ -458,8 +482,9 @@
   function launchStory(s: Story, at = 0, how: 'forward' | 'direct' = 'forward') {
     pause();
     if (!story)
-      saved = { start, end, selected, mode, speed, showRankings, rankMetric, transform: { ...transform } };
+      saved = { start, end, selected, selectedLinks, mode, speed, showRankings, rankMetric, transform: { ...transform } };
     selected = [];
+    selectedLinks = [];
     // The story card shows its own short ranking; the panel would cover the graph.
     showRankings = false;
     story = s;
@@ -530,6 +555,7 @@
       start = s.start;
       end = s.end;
       selected = s.selected;
+      selectedLinks = s.selectedLinks;
       mode = s.mode;
       speed = s.speed;
       showRankings = s.showRankings;
@@ -627,14 +653,25 @@
       const d = Math.hypot(near.x * transform.k + transform.x - px, near.y * transform.k + transform.y - py);
       if (d <= Math.max(8, r + 4)) return { node: near, link: null };
     }
+    // Of the threads under the pointer, the one drawn on top: highlighted over plain, thicker over thinner (as
+    // the renderer orders them), the nearest on a tie. A thread is under the pointer within its half-width plus a
+    // little, and never less than 5 px, so hairlines stay easy to hit.
     let best: GLink | null = null;
-    let bestD = 5;
+    let bestKey = -1;
+    let bestD = Infinity;
+    const zoom = linkZoom(transform.k);
     for (const l of view.links) {
-      if (lit && !(strong?.has(l) || (lit.has(l.source) && lit.has(l.target)))) continue;
+      const isStrong = strong?.has(l) ?? false;
+      if (lit && !(isStrong || (lit.has(l.source) && lit.has(l.target)))) continue;
+      const songs = view.linkSongs.get(l)!;
+      const reach = Math.max(5, (linkWidth(songs) * zoom) / 2 + 2);
       const d = distToLink(l, px, py, transform);
-      if (d < bestD) {
-        bestD = d;
+      if (d > reach) continue;
+      const key = linkDrawKey(songs, isStrong);
+      if (key > bestKey || (key === bestKey && d < bestD)) {
         best = l;
+        bestKey = key;
+        bestD = d;
       }
     }
     return { node: null, link: best };
@@ -655,10 +692,14 @@
 
   function onClick(e: MouseEvent) {
     if (opening) pause();
-    const { node } = pick(e);
+    const { node, link } = pick(e);
+    if (link) {
+      toggleLink(link);
+      return;
+    }
     if (!node) {
       // A click (not a drag: d3-zoom swallows those) on empty sky clears the selection.
-      if (selected.length && !story) selected = [];
+      if (!story) clearSelection();
       return;
     }
     if (selected.includes(node)) {
@@ -694,7 +735,7 @@
       return;
     }
     if (e.key === 'Escape') {
-      if (selected.length === 1) selected = [];
+      if (selected.length <= 1) clearSelection();
       return;
     }
     if (e.key === ' ') {
@@ -705,6 +746,19 @@
 
   function toggleArtist(n: GNode) {
     selected = selected.includes(n) ? selected.filter((s) => s !== n) : [...selected, n];
+  }
+
+  function clearSelection() {
+    if (selected.length) selected = [];
+    if (selectedLinks.length) selectedLinks = [];
+  }
+
+  /** A click on a thread selects it, or deselects it; one between two selected artists deselects them too. */
+  function toggleLink(l: GLink) {
+    if (selected.includes(l.source) && selected.includes(l.target)) {
+      selected = selected.filter((n) => n !== l.source && n !== l.target);
+      selectedLinks = selectedLinks.filter((s) => s !== l);
+    } else selectedLinks = selectedLinks.includes(l) ? selectedLinks.filter((s) => s !== l) : [...selectedLinks, l];
   }
 
   function hoverFromRankings(n: GNode | null) {
@@ -822,7 +876,7 @@
   <canvas
     bind:this={canvas}
     style="width:{width}px;height:{height}px"
-    class={{ pointer: hoverNode }}
+    class={{ pointer: hoverNode || hoverLink }}
     onpointermove={onMove}
     onpointerleave={() => {
       hoverNode = null;
@@ -845,7 +899,7 @@
       </p>
     {/if}
     {#if graph}
-      <Search nodes={graph.nodes} faces={faceIds} bind:selected />
+      <Search nodes={graph.nodes} songs={graph.songs} faces={faceIds} bind:selected bind:links={selectedLinks} />
     {/if}
   </header>
 
@@ -901,7 +955,7 @@
     {/if}
     {#if betweenLinks.length}
       <aside class="between" aria-label="Between selected artists">
-        <h2>Between selected artists</h2>
+        <h2>{pinned.length ? 'Selected collaborations' : 'Between selected artists'}</h2>
         <ul>
           {#each betweenLinks as l (l.source.id + l.target.id)}
             <li>

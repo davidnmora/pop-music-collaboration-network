@@ -47,6 +47,20 @@ const BLOOM_YEARS = 0.3;
 
 const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
 
+/** A thread's base width in CSS px: grows with the square root of shared songs, so a one-off is a hairline and
+ * Drake × Lil Wayne a cable. */
+export function linkWidth(songs: number): number {
+  return Math.min(8, 0.6 + 1.5 * (Math.sqrt(songs) - 1));
+}
+
+/** Threads are drawn in ascending key: highlighted over plain, thicker over thinner. Picking prefers the highest. */
+export function linkDrawKey(songs: number, strong: boolean): number {
+  return (strong ? 1e3 : 0) + linkWidth(songs);
+}
+
+/** Scale of a thread's width with zoom. */
+export const linkZoom = (k: number) => Math.min(1.6, Math.pow(k, 0.3));
+
 export function nodeRadius(deg: number, k: number): number {
   return (1.4 + Math.sqrt(deg) * 1.15) * Math.pow(k, 0.45);
 }
@@ -121,11 +135,16 @@ export class Renderer {
     ctx.globalCompositeOperation = 'lighter';
     ctx.setTransform(f.dpr, 0, 0, f.dpr, 0, 0);
     ctx.lineCap = 'round';
-    for (const l of view.links) {
+    // Draw order: thin under thick, and lit threads (strong, then hovered) over the rest, so what is on top is also
+    // what the pointer picks (see linkDrawKey).
+    const order = view.links.slice();
+    const drawKey = new Map<GLink, number>();
+    for (const l of order) drawKey.set(l, linkDrawKey(view.linkSongs.get(l)!, f.strong?.has(l) ?? false) + (l === f.hoverLink ? 2e3 : 0));
+    order.sort((p, q) => drawKey.get(p)! - drawKey.get(q)!);
+    for (const l of order) {
       const n = view.linkSongs.get(l)!;
-      // Width grows with the square root of shared songs, so a one-off is a hairline and Drake × Lil Wayne a cable.
       let a = 0.2 + 0.14 * Math.log2(1 + n);
-      let width = Math.min(8, 0.6 + 1.5 * (Math.sqrt(n) - 1));
+      let width = linkWidth(n);
       const age = end - view.linkArrived.get(l)!;
       if (age < FLARE_YEARS && f.flare) {
         const flare = 1 - age / FLARE_YEARS;
@@ -144,7 +163,7 @@ export class Renderer {
       }
       if (!isStrong && l !== f.hoverLink) a *= tone;
       ctx.strokeStyle = isStrong || l === f.hoverLink ? `rgba(255,214,140,${a})` : `rgba(170,185,255,${a})`;
-      ctx.lineWidth = width * Math.min(1.6, Math.pow(k, 0.3));
+      ctx.lineWidth = width * linkZoom(k);
       const [cx, cy] = controlPoint(l);
       let a0 = l.source, a1 = l.target;
       const drawn = f.flare && age < BLOOM_YEARS ? easeOut(Math.max(0, age) / BLOOM_YEARS) : 1;
