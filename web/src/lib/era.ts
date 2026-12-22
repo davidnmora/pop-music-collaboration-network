@@ -16,6 +16,32 @@ export interface EraView {
   nodes: GNode[];
 }
 
+/** Artists in the era's largest cluster (connected component). */
+export function largestCluster(view: EraView): Set<GNode> {
+  const adj = new Map<GNode, GNode[]>();
+  for (const l of view.links) {
+    if (!adj.has(l.source)) adj.set(l.source, []);
+    if (!adj.has(l.target)) adj.set(l.target, []);
+    adj.get(l.source)!.push(l.target);
+    adj.get(l.target)!.push(l.source);
+  }
+  const seen = new Set<GNode>();
+  let best: GNode[] = [];
+  for (const n of adj.keys()) {
+    if (seen.has(n)) continue;
+    const comp = [n];
+    seen.add(n);
+    for (let i = 0; i < comp.length; i++)
+      for (const m of adj.get(comp[i])!)
+        if (!seen.has(m)) {
+          seen.add(m);
+          comp.push(m);
+        }
+    if (comp.length > best.length) best = comp;
+  }
+  return new Set(best);
+}
+
 export function eraView(g: Graph, start: number, end: number): EraView {
   const links: GLink[] = [];
   const linkSongs = new Map<GLink, number>();

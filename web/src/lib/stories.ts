@@ -18,6 +18,8 @@ export interface StoryStep {
   links?: [string, string][];
   /** Camera: fit these artists and their collaborators ('highlight' = the highlighted ones); default, the whole graph. */
   focus?: string[] | 'highlight';
+  /** Light the era's largest cluster (connected component) as a whole. */
+  cluster?: boolean;
   /** Show the top artists by this measure in the story card. */
   rank?: Metric;
 }
@@ -139,10 +141,9 @@ export const STORIES: Story[] = [
         rank: 'bridge',
       },
       {
-        title: '2017: more than half',
+        title: '2017: one song, one more bridge',
         text: [
-          '"Despacito" brings Luis Fonsi and Daddy Yankee together with Justin Bieber, and Daddy Yankee\u2019s cluster of six joins the rest.',
-          'By the end of that year, more than half of all artists who ever shared a Top 20 hit are connected to each other in a single cluster (connected component).',
+          '"Despacito" brings Luis Fonsi and Daddy Yankee together with Justin Bieber, and Daddy Yankee\u2019s cluster (connected component) of six joins the rest.',
         ],
         era: [1958, 2018],
         playFrom: 2013,
@@ -153,6 +154,15 @@ export const STORIES: Story[] = [
           ['daddy-yankee', 'justin-bieber'],
         ],
         focus: ['luis-fonsi', 'daddy-yankee', 'justin-bieber'],
+      },
+      {
+        title: 'More than half in one cluster',
+        text: [
+          'By the end of 2017, 457 of the 904 artists on the map so far, just over half, are joined in a single cluster (connected component): from any one of them, a chain of shared hits leads to any other.',
+          'The other 447 are spread across 171 small clusters: 118 of them are just a pair of artists, and the next largest holds only 17.',
+        ],
+        era: [1958, 2018],
+        cluster: true,
       },
       {
         title: 'The 2000s alone: Lil Wayne and Ludacris',

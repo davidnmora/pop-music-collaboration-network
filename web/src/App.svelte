@@ -14,7 +14,7 @@
     type GNode,
     type Graph,
   } from './lib/data';
-  import { eraView, histogram, type EraView } from './lib/era';
+  import { eraView, histogram, largestCluster, type EraView } from './lib/era';
   import { Renderer, distToLink, drawRadius, type Box, type Transform } from './lib/renderer';
   import { loadFaceCredits, loadFaceIds, loadFaces, sourceParts, type FaceCredit, type FaceSet } from './lib/faces';
   import Timeline from './lib/Timeline.svelte';
@@ -136,20 +136,25 @@
     return () => clearTimeout(t);
   });
 
+  // A story step can light the era's largest cluster as a whole (without rings or labels for all of it).
+  const storyCluster = $derived(view && story?.steps[stepIndex].cluster ? largestCluster(view) : null);
+
   // What stays lit: selected artists and their in-era collaborators, or the hovered artist's, plus the story's.
   const focus = $derived(hoverFocus && !selected.includes(hoverFocus) ? [...selected, hoverFocus] : selected);
   const lit = $derived.by(() => {
-    if (!view || (focus.length === 0 && emphasis.size === 0)) return null;
+    if (!view || (focus.length === 0 && emphasis.size === 0 && !storyCluster)) return null;
     const around = [...focus, ...storyNodes];
     const s = new Set<GNode>(around);
+    if (storyCluster) for (const n of storyCluster) s.add(n);
     for (const n of emphasis) s.add(n);
     for (const n of around) for (const l of n.links) if (view.linkSongs.has(l)) s.add(other(l, n));
     for (const n of around) for (const m of n.members) if (shownMembers.has(m)) s.add(m.member === n ? m.group : m.member);
     return s;
   });
   const strong = $derived.by(() => {
-    if (!view || (focus.length === 0 && emphasis.size === 0)) return null;
+    if (!view || (focus.length === 0 && emphasis.size === 0 && !storyCluster)) return null;
     const s = new Set<GLink>(storyLinks);
+    if (storyCluster) for (const l of view.links) if (storyCluster.has(l.source)) s.add(l);
     const f = new Set(focus);
     const between = selected.length >= 2;
     for (const n of focus)
@@ -165,7 +170,7 @@
   });
 
   // A selection or a story dims the rest fully; a hover alone, only half as much. The level eases in the draw loop.
-  const dimTarget = $derived(lit === null ? 0 : selected.length || emphasis.size ? 1 : 0.5);
+  const dimTarget = $derived(lit === null ? 0 : selected.length || emphasis.size || storyCluster ? 1 : 0.5);
   let dimLevel = 0;
   let dimLit: Set<GNode> | null = null;
   let dimAt = 0;
