@@ -154,9 +154,11 @@
     for (const n of around) for (const m of n.members) if (shownMembers.has(m)) s.add(m.member === n ? m.group : m.member);
     return s;
   });
+  // The hovered artist's own threads light at once; only the dimming of everything else waits (hoverFocus).
   const strong = $derived.by(() => {
-    if (!view || (focus.length === 0 && emphasis.size === 0 && !storyCluster)) return null;
+    if (!view || (focus.length === 0 && emphasis.size === 0 && !storyCluster && !hoverNode)) return null;
     const s = new Set<GLink>(storyLinks);
+    if (hoverNode) for (const l of hoverNode.links) if (view.linkSongs.has(l)) s.add(l);
     if (storyCluster) for (const l of view.links) if (storyCluster.has(l.source)) s.add(l);
     const f = new Set(focus);
     const between = selected.length >= 2;
@@ -254,7 +256,7 @@
         view,
         lit: dimLit,
         dim: dimLevel,
-        strong: lit ? strong : null,
+        strong,
         selected: new Set(selected),
         emphasis,
         hoverNode,

@@ -123,8 +123,9 @@ export class Renderer {
     ctx.lineCap = 'round';
     for (const l of view.links) {
       const n = view.linkSongs.get(l)!;
-      let a = 0.16 + 0.1 * Math.log2(1 + n);
-      let width = 0.7 + 0.25 * Math.log2(1 + n);
+      // Width grows with the square root of shared songs, so a one-off is a hairline and Drake × Lil Wayne a cable.
+      let a = 0.14 + 0.12 * Math.log2(1 + n);
+      let width = Math.min(5.5, 0.55 + 1.05 * (Math.sqrt(n) - 1));
       const age = end - view.linkArrived.get(l)!;
       if (age < FLARE_YEARS && f.flare) {
         const flare = 1 - age / FLARE_YEARS;
