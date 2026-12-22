@@ -1,4 +1,4 @@
-song_id,song,credit,chart_debut,first_top_n_date,peak_position,weeks_on_chart,weeks_in_top_n
+song_id,song,credit,chart_debut,first_top20_date,peak_position,weeks_on_chart,weeks_top20
 Are You Really MineJimmie Rodgers,Are You Really Mine,Jimmie Rodgers,1958-08-02,1958-08-23,10,13,4
 Bird DogThe Everly Brothers,Bird Dog,The Everly Brothers,1958-08-02,1958-08-16,2,18,13
 Born Too LatePoni-Tails,Born Too Late,Poni-Tails,1958-08-02,1958-08-09,7,14,9
@@ -2928,7 +2928,7 @@ breaking up is hard to do|neil sedaka|1975 re-recording,Breaking Up Is Hard To D
 50 Ways To Leave Your LoverPaul Simon,50 Ways To Leave Your Lover,Paul Simon,1975-12-20,1976-01-10,1,17,10
 All By MyselfEric Carmen,All By Myself,Eric Carmen,1975-12-20,1976-02-07,2,19,10
 Take It To The LimitEagles,Take It To The Limit,Eagles,1975-12-20,1976-02-07,4,23,9
-"December, 1963 (Oh, What a Night)The 4 Seasons","December 1963 (Oh, What A Night)",The 4 Seasons,1975-12-27,1976-02-14,1,54,21
+"December, 1963 (Oh, What a Night)The 4 Seasons","December, 1963 (Oh, What a Night)",The 4 Seasons,1975-12-27,1976-02-14,1,54,21
 Fanny (Be Tender With My Love)Bee Gees,Fanny (Be Tender With My Love),Bee Gees,1975-12-27,1976-02-21,12,16,6
 Sweet LoveCommodores,Sweet Love,Commodores,1975-12-27,1976-03-27,5,23,6
 The White KnightCledus Maggard And The Citizen's Band,The White Knight,Cledus Maggard And The Citizen's Band,1975-12-27,1976-03-06,19,15,2

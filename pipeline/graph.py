@@ -146,10 +146,10 @@ def build(n=None):
             "title": song.song,
             "credit": song.credit,
             "debut": debut,
-            "firstTopN": song.first_top_n_date,
+            "firstTopN": getattr(song, f"first_top{n}_date"),
             "peak": int(song.peak_position),
             "weeks": int(song.weeks_on_chart),
-            "weeksTopN": int(song.weeks_in_top_n),
+            "weeksTopN": int(getattr(song, f"weeks_top{n}")),
             "artists": [{"id": a, "role": r, "billed": billed[a]} for a, r in artists],
         })
         for key in sorted(pairs):
