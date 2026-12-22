@@ -1223,6 +1223,10 @@
     left: 20px;
     pointer-events: none;
   }
+  /* While searching, the results list drops over the panels below the header (it is only open with focus). */
+  header:focus-within {
+    z-index: 3;
+  }
   header :global(.search) {
     pointer-events: auto;
   }
