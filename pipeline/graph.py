@@ -112,20 +112,20 @@ def build(n=None):
     billed_as = {(c, a): name for c, a, name in zip(rows["credit"], rows["artist_id"], rows["artist"])}
 
     songs, links, hits = [], {}, {}
-    for song in pd.read_csv(catalog_path(n), keep_default_na=False).sort_values(["debut_date", "song_id"]).itertuples(index=False):
+    for song in pd.read_csv(catalog_path(n), keep_default_na=False).sort_values(["chart_debut", "song_id"]).itertuples(index=False):
         artists = by_credit.get(song.credit, [])
         # Every Top N hit counts toward an artist's hits, solo ones included.
         for a, _ in artists:
-            hits.setdefault(a, []).append(song.debut_date)
+            hits.setdefault(a, []).append(song.chart_debut)
         if len(artists) < 2:
             continue
         songs.append({
             "id": song.song_id,
-            "title": song.title,
+            "title": song.song,
             "credit": song.credit,
-            "debut": song.debut_date,
+            "debut": song.chart_debut,
             "firstTopN": song.first_top_n_date,
-            "peak": int(song.peak),
+            "peak": int(song.peak_position),
             "weeks": int(song.weeks_on_chart),
             "weeksTopN": int(song.weeks_in_top_n),
             "artists": [{"id": a, "role": r, "billed": billed_as[(song.credit, a)]} for a, r in artists],

@@ -1,4 +1,4 @@
-credit,artist,position,role,source,title,debut_date,artist_id,version
+credit,artist,position,role,source,song,chart_debut,artist_id,version
 """Little"" Jimmy Dickens","""Little"" Jimmy Dickens",0,lead,rule,May The Bird Of Paradise Fly Up Your Nose,1965-10-16,little-jimmy-dickens,0
 """Weird Al"" Yankovic","""Weird Al"" Yankovic",0,lead,rule,Eat It,1984-03-10,weird-al-yankovic,0
 """Weird Al"" Yankovic","""Weird Al"" Yankovic",0,lead,rule,White & Nerdy,2006-10-14,weird-al-yankovic,0

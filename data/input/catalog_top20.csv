@@ -1,4 +1,4 @@
-song_id,title,credit,debut_date,first_top_n_date,peak,weeks_on_chart,weeks_in_top_n
+song_id,song,credit,chart_debut,first_top_n_date,peak_position,weeks_on_chart,weeks_in_top_n
 Are You Really MineJimmie Rodgers,Are You Really Mine,Jimmie Rodgers,1958-08-02,1958-08-23,10,13,4
 Bird DogThe Everly Brothers,Bird Dog,The Everly Brothers,1958-08-02,1958-08-16,2,18,13
 Born Too LatePoni-Tails,Born Too Late,Poni-Tails,1958-08-02,1958-08-09,7,14,9
