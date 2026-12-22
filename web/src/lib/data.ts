@@ -26,6 +26,10 @@ export interface GNode {
   lastCollab: string;
   collaborators: number;
   collabSongs: number;
+  /** Debut dates of all the artist's Top N hits, solo ones included, ascending. */
+  hits: string[];
+  /** The same as fractional years, for counting within an era. */
+  hitTimes: number[];
   /** Popularity on the whole Hot 100: sum of (101 - position) over every chart week of the artist's Top N songs. */
   points: number;
   /** Short, instantly recognisable label for a major artist ("Elvis", "MJ"), or "". */
@@ -129,6 +133,7 @@ export async function loadGraph(): Promise<Graph> {
       y: fixed[index * 2 + 1],
       index,
       times: [],
+      hitTimes: n.hits.map(toYear),
       links: [],
       members: [],
       search: [n.name, ...n.billedNames].join(' | ').toLowerCase(),

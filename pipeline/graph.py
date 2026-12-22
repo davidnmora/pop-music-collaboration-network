@@ -89,9 +89,12 @@ def build(n=None):
     # The name each artist was billed under on each credit, shown with the song for context.
     billed_as = {(c, a): name for c, a, name in zip(rows["credit"], rows["artist_id"], rows["artist"])}
 
-    songs, links = [], {}
+    songs, links, hits = [], {}, {}
     for song in pd.read_csv(catalog_path(n), keep_default_na=False).sort_values(["debut_date", "song_id"]).itertuples(index=False):
         artists = by_credit.get(song.credit, [])
+        # Every Top N hit counts toward an artist's hits, solo ones included.
+        for a, _ in artists:
+            hits.setdefault(a, []).append(song.debut_date)
         if len(artists) < 2:
             continue
         songs.append({
@@ -139,6 +142,8 @@ def build(n=None):
             "lastCollab": dates[-1],
             "collaborators": len(collaborators[artist_id]),
             "collabSongs": len(artist_songs[artist_id]),
+            # Debut dates of all the artist's Top N hits, solo ones included, ascending.
+            "hits": sorted(hits.get(artist_id, [])),
             # Popularity on the whole Hot 100 (not only collaborations), and an optional short label such as "Elvis".
             "points": int(info["chart_points"]) if pd.notna(info.get("chart_points")) else 0,
             "short": info["short_name"] if isinstance(info.get("short_name"), str) else "",

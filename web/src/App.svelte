@@ -20,6 +20,7 @@
   import Timeline from './lib/Timeline.svelte';
   import Search from './lib/Search.svelte';
   import Rankings from './lib/Rankings.svelte';
+  import Scatter from './lib/Scatter.svelte';
   import { METRICS, eraStats, type EraStats, type Metric } from './lib/stats';
   import StoryCard from './lib/Story.svelte';
   import { STORIES, type Story, type StoryStep } from './lib/stories';
@@ -49,6 +50,7 @@
   /** The hover came from the rankings list, not the canvas: light the star but show no tooltip. */
   let hoverFromList = $state(false);
   let showRankings = $state(false);
+  let showScatter = $state(false);
   let rankMetric = $state<Metric>('collaborators');
   let pointer = $state({ x: 0, y: 0 });
   /** Artists with a face cut-out, known without loading the images (tooltip, search). */
@@ -655,6 +657,10 @@
     const t = e.target;
     if (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement) return;
     if (t instanceof HTMLElement && t.isContentEditable) return;
+    if (showScatter && e.key === 'Escape') {
+      showScatter = false;
+      return;
+    }
     if (optionsOpen && e.key === 'Escape') {
       optionsOpen = false;
       return;
@@ -945,6 +951,20 @@
     </div>
   {/if}
 
+  {#if showScatter && view && graph}
+    <Scatter
+      {view}
+      topN={graph.meta.topN}
+      {eraNote}
+      faces={faceIds}
+      onpick={(n) => {
+        showScatter = false;
+        selected = [n];
+      }}
+      onclose={() => (showScatter = false)}
+    />
+  {/if}
+
   {#if story}
     <StoryCard
       {story}
@@ -999,7 +1019,12 @@
       <button
         aria-pressed={showRankings}
         onclick={() => (showRankings = !showRankings)}
-        title="Rank the era's artists by collaborators, shared songs, go-between and closeness">Rankings</button
+        title="Rank the era's artists by collaborators, shared songs and network centrality">Rankings</button
+      >
+      <button
+        aria-pressed={showScatter}
+        onclick={() => (showScatter = !showScatter)}
+        title="Plot each artist's Top {graph?.meta.topN ?? 20} hits against their distinct collaborators">Hits vs collaborators</button
       >
       <div class="options" bind:this={optionsEl}>
         <button aria-expanded={optionsOpen} aria-controls="options-menu" onclick={() => (optionsOpen = !optionsOpen)}
@@ -1051,7 +1076,6 @@
         {/if}
       </div>
       {#if opening && playing}<span class="opening">Press space to pause</span>{/if}
-      <span class="hint">Drag to pan, scroll to zoom, click an artist to select</span>
     </div>
     {#if graph}
       <Timeline
@@ -1591,10 +1615,6 @@
   .about-btn {
     width: 100%;
   }
-  .hint {
-    color: var(--dim);
-    margin-left: auto;
-  }
   /* Phones: smaller title and year, controls that wrap, panels across the width. */
   @media (max-width: 640px) {
     header {
@@ -1641,9 +1661,6 @@
       right: 10px;
       bottom: 150px;
       width: auto;
-    }
-    .hint {
-      display: none;
     }
     .detail,
     .left {
