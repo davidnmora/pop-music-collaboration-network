@@ -66,7 +66,7 @@ answers live there too.
 
 | Path | What |
 |---|---|
-| `data/input/` | Received from the private data repo: `catalog_top{N}.csv` (songs), `credits_top{N}.csv` and `credit_artists_top{N}.csv` (who is on each song; its `version` column is 0 for a single version, 1, 2, ... for each alternate version of an "X Featuring A Or B" credit), `aliases.csv` (`display_name` already has the display overrides applied, e.g. ye → Kanye West), `artists.csv`, `membership.csv` and `membership_scope.csv`, `chart_weeks.csv`, `meta.json` |
+| `data/input/` | Received from the private data repo: `catalog_top{N}.csv` (songs), `song_credits_top{N}.csv` (every billing of each song, with its first week; a song's artists and links are the union over its billings), `credits_top{N}.csv` and `credit_artists_top{N}.csv` (who is on each song; its `version` column is 0 for a single version, 1, 2, ... for each alternate version of an "X Featuring A Or B" credit), `aliases.csv` (`display_name` already has the display overrides applied, e.g. ye → Kanye West), `artists.csv`, `membership.csv` and `membership_scope.csv`, `chart_weeks.csv`, `meta.json` |
 | `web/public/faces/`, `web/public/data/faces.json` | Received from the private data repo's `make network-faces`: 256 px WebP heads and their source, license and author |
 | `data/build/report.md` | Counts, compared with the last build, and near-duplicate names |
 
@@ -81,9 +81,9 @@ answers live there too.
 - Deploy: `.github/workflows/pages.yml` builds `web/` from the committed data and publishes it; no Python in CI.
 - URL state: `from`, `to`, `a` (artist ids), `layout=fixed`, `mode=drift`, `speed` (years per second: 2, 5 or 10), `rank=<metric>`, `story=<id>` + `step=<n>`, `faces=1`; any of them skips the opening.
 - TypeScript is pinned to 5 in `web/` for svelte-check.
-- `graph.json`: `nodes` (id, name, billedNames, type, gender, firstCollab, lastCollab, collaborators, collabSongs, hits (debut dates of all Top N hits, solo included),
+- `graph.json`: `nodes` (id, name, billedNames, type, gender, firstCollab, lastCollab, collaborators, collabSongs, hits (debut dates of all Top N hits, solo included: the first week the artist was billed on each),
   points, short, chartYear),
-  `links` (source, target, songs), `membership` (member, group, start, end), `songs` (id, title, credit, debut,
+  `links` (source, target, songs), `membership` (member, group, start, end), `songs` (id, title, credit, debut (first week on the Hot 100, or of the first billing naming two or more artists),
   firstTopN, peak, weeks, weeksTopN, artists with id, role and billed name).
 - Layout: `web/scripts/layout.mjs` writes the fixed layout (`layout.json` `positions`) and the keyframes
   (`layout.bin`, indexed by `layout.json` `keyframes`). Knobs: `TO_FINAL=0.2 STAY=0.25 CAP=0.03 make layout`.

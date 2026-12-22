@@ -1,7 +1,9 @@
 """Build the collaboration graph and write the file the site loads.
 
-A link joins every two artists on one credit. Artists with no link are dropped. Link dates come
-from the song's first week anywhere on the Hot 100 (debut), the first Top N week is kept too.
+A link joins every two artists on one credit. A song billed under several credits (a remix that adds a guest) has
+the union of their artists and links. Artists with no link are dropped. Link dates come from the song's debut: its
+first week anywhere on the Hot 100, or, for a song first billed to one act alone, the first week of a billing that
+names two or more; the first Top N week is kept too. An artist's hit dates are the first week they were billed on it.
 
 Output: web/public/data/graph.json, and data/work/graph_top{N}_*.csv for the report.
 The file holds no build time, so the same inputs give the same bytes.
@@ -13,7 +15,7 @@ from itertools import combinations
 import pandas as pd
 
 from pipeline import config
-from pipeline.config import catalog_path, credit_artists_path
+from pipeline.config import catalog_path, credit_artists_path, song_credits_path
 
 ARTISTS_PATH = config.INPUT / "artists.csv"
 
@@ -111,30 +113,45 @@ def build(n=None):
     # The name each artist was billed under on each credit, shown with the song for context.
     billed_as = {(c, a): name for c, a, name in zip(rows["credit"], rows["artist_id"], rows["artist"])}
 
+    # Every billing of each song, the catalog credit first, then by first week.
+    billings = pd.read_csv(song_credits_path(n), keep_default_na=False).sort_values(["song_id", "first_week", "credit"])
+    billings_of = {sid: list(zip(g["credit"], g["first_week"])) for sid, g in billings.groupby("song_id", sort=False)}
+
     songs, links, hits = [], {}, {}
     for song in pd.read_csv(catalog_path(n), keep_default_na=False).sort_values(["chart_debut", "song_id"]).itertuples(index=False):
-        artists = by_credit.get(song.credit, [])
+        own = billings_of[song.song_id]
+        credits = sorted(own, key=lambda b: b[0] != song.credit)
+        artists, billed, first_billed, pairs, debut = [], {}, {}, set(), None
+        for credit, first_week in credits:
+            for a, r in by_credit.get(credit, []):
+                if a not in billed:
+                    artists.append((a, r))
+                    billed[a] = billed_as[(credit, a)]
+                first_billed[a] = min(first_billed.get(a, first_week), first_week)
+            by_version = versions.get(credit, {})
+            if " Or " in credit and set(by_version) <= {0} and len(by_credit.get(credit, [])) > 1:
+                sys.exit(f"credit lists alternate versions but has no versions in credit_artists: {credit!r}")
+            groups = [ids for version, ids in sorted(by_version.items()) if version] or [by_version.get(0, [])]
+            credit_pairs = {tuple(sorted(p)) for group in groups for p in combinations(group, 2) if p[0] != p[1]}
+            if credit_pairs:
+                debut = min(debut or first_week, first_week)
+            pairs |= credit_pairs
         # Every Top N hit counts toward an artist's hits, solo ones included.
         for a, _ in artists:
-            hits.setdefault(a, []).append(song.chart_debut)
-        if len(artists) < 2:
+            hits.setdefault(a, []).append(first_billed[a])
+        if not pairs:
             continue
         songs.append({
             "id": song.song_id,
             "title": song.song,
             "credit": song.credit,
-            "debut": song.chart_debut,
+            "debut": debut,
             "firstTopN": song.first_top_n_date,
             "peak": int(song.peak_position),
             "weeks": int(song.weeks_on_chart),
             "weeksTopN": int(song.weeks_in_top_n),
-            "artists": [{"id": a, "role": r, "billed": billed_as[(song.credit, a)]} for a, r in artists],
+            "artists": [{"id": a, "role": r, "billed": billed[a]} for a, r in artists],
         })
-        by_version = versions[song.credit]
-        if " Or " in song.credit and set(by_version) <= {0}:
-            sys.exit(f"credit lists alternate versions but has no versions in credit_artists: {song.credit!r}")
-        groups = [ids for version, ids in sorted(by_version.items()) if version] or [by_version[0]]
-        pairs = {tuple(sorted(p)) for group in groups for p in combinations(group, 2) if p[0] != p[1]}
         for key in sorted(pairs):
             links.setdefault(key, []).append(song.song_id)
 

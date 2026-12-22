@@ -27,3 +27,7 @@ def credits_path(n):
 
 def credit_artists_path(n):
     return INPUT / f"credit_artists_top{n}.csv"
+
+
+def song_credits_path(n):
+    return INPUT / f"song_credits_top{n}.csv"

@@ -6,28 +6,28 @@ Chart weeks through 2026-12-19.
 |---|---|---|
 | chart weeks | 3,569 | 3,569 |
 | chart weeks from second source | 31 | 31 |
-| songs top n | 8,595 | 8,595 |
-| credits | 3,746 | 3,746 |
-| credits multi artist | 1,208 | 1,208 |
-| billed names | 3,371 | 3,371 |
-| artist ids | 3,289 | 3,289 |
-| artists with link | 1,094 | 1,094 |
-| links | 1,645 | 1,645 |
+| songs top n | 8,587 | 8,587 |
+| credits | 3,743 | 3,743 |
+| credits multi artist | 1,212 | 1,212 |
+| billed names | 3,372 | 3,372 |
+| artist ids | 3,290 | 3,290 |
+| artists with link | 1,098 | 1,098 |
+| links | 1,647 | 1,647 |
 | collaborative songs | 1,311 | 1,311 |
-| components | 177 | 177 |
+| components | 179 | 179 |
 | largest component | 630 | 630 |
-| two artist components | 119 | 119 |
+| two artist components | 121 | 121 |
 | links only own band | 48 | 48 |
 | islands dropped single credit | 91 | 91 |
 | artists dropped in islands | 183 | 183 |
 | membership links | 151 | 151 |
-| components with membership | 160 | 160 |
+| components with membership | 162 | 162 |
 | links first before 1990 | 193 | 193 |
-| links first from 2000 | 1,278 | 1,278 |
+| links first from 2000 | 1,280 | 1,280 |
 
-**Credit sources:** ai adjudicated 183, ai x2 444, ai x2 + seed 719, override 8, rule 2,392
+**Credit sources:** ai adjudicated 183, ai x2 447, ai x2 + seed 719, override 9, rule 2,392
 
-**Roles on collaborative songs:** backing act 52, co-lead 454, featured 992, lead 1,244, own band 123, producer/DJ 104
+**Roles on collaborative songs:** backing act 52, co-lead 454, featured 991, lead 1,245, own band 123, producer/DJ 103
 
 **Most collaborators:** Lil Wayne 59, Drake 48, Nicki Minaj 42, Kanye West 38, Justin Bieber 32, Jay-Z 28, Kendrick Lamar 26, Travis Scott 25, Chris Brown 24, Diddy 24, Ludacris 23, Future 21, Post Malone 21, T-Pain 21, Cardi B 20, Rihanna 20, DJ Khaled 18, Eminem 18, Lil' Kim 16, R. Kelly 16, Usher 16, 21 Savage 15, Akon 15, Bruno Mars 15, Lil Baby 15
 

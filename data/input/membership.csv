@@ -14,7 +14,9 @@ omarion,b2k,1998,2004,wikidata P463 + ai,https://www.wikidata.org/wiki/Q795279
 eminem,bad-meets-evil,1998,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q741532
 jennie,blackpink,2016,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q25056945
 rose,blackpink,2016,,ai x2,
+ian-whitcomb,bluesville,1964,,ai adjudicated,
 krayzie-bone,bone-thugs-n-harmony,1993,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q4444669
+sergio-mendes,brasil-66,1966,,ai x2,
 joe-esposito,brooklyn-dreams,1975,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q4974817
 jung-kook,bts,2013,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q13580495
 f-williams,c-c-music-factory,1990,,ai x2,
@@ -50,6 +52,8 @@ lloyd-banks,g-unit,2002,2018,wikidata P463+P527 + ai,https://www.wikidata.org/wi
 the-game,g-unit,2003,2003,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q308644
 young-buck,g-unit,2003,2008,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q308644
 travie-mccoy,gym-class-heroes,1997,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q818377
+commander-cody,his-lost-planet-airmen,,,ai x2,
+jimmy-clanton,his-rockets,,,ai adjudicated,
 audrey-nuna,huntr-x,2025,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q135921763
 ejae,huntr-x,2025,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q135921763
 rei-ami,huntr-x,2025,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q135921763
@@ -64,6 +68,9 @@ quavo,migos,2008,2022,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q157
 bone-thugs-n-harmony,mo-thugs-family,1996,,wikidata P527 + ai,https://www.wikidata.org/wiki/Q6886280
 krayzie-bone,mo-thugs-family,1996,,wikidata P527 + ai,https://www.wikidata.org/wiki/Q6886280
 justin-timberlake,n-sync,1995,2002,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q154454
+edie-brickell,new-bohemians,,,wikidata P463 + ai,https://www.wikidata.org/wiki/Q3719134
+chris-thompson,night,,,ai x2,
+lisa-loeb,nine-stories,,,ai x2,
 gwen-stefani,no-doubt,1986,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q43259
 ryan-tedder,onerepublic,2002,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q1438730
 miranda-lambert,pistol-annies,2011,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q3905806
@@ -71,6 +78,7 @@ john-lennon,plastic-ono-band,1969,1980,wikidata P463+P527 + ai,https://www.wikid
 yoko-ono,plastic-ono-band,1969,,wikidata P527 + ai,https://www.wikidata.org/wiki/Q731721
 2-chainz,playaz-circle,,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q544403
 swae-lee,rae-sremmurd,2013,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q18123226
+ray-parker-jr,raydio,1977,1981,wikidata P463 + ai,https://www.wikidata.org/wiki/Q3495808
 fetty-wap,remy-boyz,2013,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q63405888
 monty,remy-boyz,2013,,ai x2,
 rich-homie-quan,rich-gang,2013,,ai x2,
@@ -86,58 +94,138 @@ patty-smyth,scandal,1981,1987,ai x2,
 anderson-paak,silk-sonic,2021,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q105813956
 bruno-mars,silk-sonic,2021,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q105813956
 caron-wheeler,soul-ii-soul,1988,1990,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q977786
+michael-franti,spearhead,,,ai x2,
 linda-ronstadt,stone-poneys,1964,1968,wikidata P463 + ai,https://www.wikidata.org/wiki/Q3496169
 jerry-corbetta,sugarloaf,1968,,ai x2,
 roger-hodgson,supertramp,1969,1983,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q176457
+jimmy-harnen,synch,,,ai adjudicated,
 felly,technotronic,1989,1990,ai x2,
 ya-kid-k,technotronic,1989,1992,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q1344793
 luke,the-2-live-crew,1984,,wikidata P463 + ai,https://www.wikidata.org/wiki/Q222856
 frankie-valli,the-4-seasons,1960,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q687785
+desmond-dekker,the-aces,,,ai x2,
 jr-walker,the-all-stars,,,ai x2,
 louis-armstrong,the-all-stars,1947,1971,ai adjudicated,
 jay,the-americans,1962,1973,ai adjudicated,
 eric-burdon,the-animals,1962,1968,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q131422
+billy-vera,the-beaters,,,ai x2,
 john-lennon,the-beatles,1960,1970,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q1299
 paul-mccartney,the-beatles,1960,1970,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q1299
+john-cafferty,the-beaver-brown-band,,,ai x2,
+joe-south,the-believers,,,ai adjudicated,
+dion,the-belmonts,1957,1960,ai x2,
+walter-murphy,the-big-apple-band,,,ai x2,
+b-rock,the-bizz,,,ai x2,
+joan-jett,the-blackhearts,,,ai x2,
+bob-b-soxx,the-blue-jeans,,,ai x2,
+harold-melvin,the-blue-notes,,,ai x2,
+heavy-d,the-boyz,,,ai x2,
 jim-edward-brown,the-browns,1954,1967,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q2410071
+roy-orbison,the-candy-men,,,ai adjudicated,
+j-frank-wilson,the-cavaliers,1964,,ai adjudicated,
+billy-joe,the-checkmates,,,ai adjudicated,
+sonny-charles,the-checkmates-ltd,,,ai x2,
+cledus-maggard,the-citizen-s-band,,,ai x2,
 jay-bird-uzzell,the-corsairs,1960,,ai x2,
+alvin-cash,the-crawlers,1964,,ai adjudicated,
+bobby-boris-pickett,the-crypt-kickers,,,ai x2,
+paul-evans,the-curls,,,ai adjudicated,
+billy-j-kramer,the-dakotas,1963,,ai adjudicated,
+ronny,the-daytonas,,,ai x2,
 tony-defranco,the-defranco-family,1973,1976,wikidata P463 + ai,https://www.wikidata.org/wiki/Q16829246
+thomas-wayne,the-delons,,,ai x2,
+dennis-coffey,the-detroit-guitar-band,,,ai x2,
+mitch-ryder,the-detroit-wheels,,,wikidata P527 + ai,https://www.wikidata.org/wiki/Q7729877
+freddie,the-dreamers,,,ai x2,
+archie-bell,the-drells,,,ai x2,
 joey-vann,the-duprees,1962,,ai adjudicated,
 lil-jon,the-east-side-boyz,1997,,ai x2,
 dorothy-combs-morrison,the-edwin-hawkins-singers,1968,1970,ai x2,
+garnet-mimms,the-enchanters,,,ai x2,
 anita-humes,the-essex,1962,1964,ai x2,
+dante,the-evergreens,,,ai x2,
 diddy,the-family,1997,,ai x2,
+sly,the-family-stone,1966,1975,ai x2,
+jimmy-gilmer,the-fireballs,,,ai x2,
 kenny-rogers,the-first-edition,1967,1976,wikidata P463 + ai,https://www.wikidata.org/wiki/Q7734124
 busta-rhymes,the-flipmode-squad,1992,,ai x2,
 marky-mark,the-funky-bunch,1990,1996,ai x2,
+kool,the-gang,,,ai x2,
 tom-petty,the-heartbreakers,1976,,ai x2,
+bo-donaldson,the-heywoods,,,ai x2,
+ronnie,the-hi-lites,,,ai x2,
+johnny,the-hurricanes,,,ai x2,
+little-anthony,the-imperials,,,ai x2,
 jerry-butler,the-impressions,1957,1960,wikidata P527 + ai,https://www.wikidata.org/wiki/Q580823
+jon-robin,the-in-crowd,,,ai adjudicated,
+bob-kuban,the-in-men,,,ai x2,
 ronald-isley,the-isley-brothers,1954,,ai x2,
+franke,the-knockouts,,,ai x2,
+shep,the-limelites,,,ai x2,
 jadakiss,the-lox,1994,,wikidata P463 + ai,https://www.wikidata.org/wiki/Q2300842
 styles-p,the-lox,1994,,wikidata P463 + ai,https://www.wikidata.org/wiki/Q2300842
+mama-cass,the-mamas-the-papas,1965,1968,wikidata P463 + ai,https://www.wikidata.org/wiki/Q211277
+jive-bunny,the-mastermixers,,,ai adjudicated,
+mike,the-mechanics,,,ai x2,
+booker-t,the-mg-s,1962,1971,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q893007
+hank-ballard,the-midnighters,,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q2412837
+wayne-fontana,the-mindbenders,1963,1965,wikidata P463 + ai,https://www.wikidata.org/wiki/Q2261428
 smokey-robinson,the-miracles,1955,1972,ai x2,
+artist-3f,the-mysterians,,,wikidata P463 + ai,https://www.wikidata.org/wiki/Q1887722
 prince,the-new-power-generation,1990,,wikidata P463 + ai,https://www.wikidata.org/wiki/Q1757838
 eve-graham,the-new-seekers,1969,1974,wikidata P463 + ai,https://www.wikidata.org/wiki/Q934498
+huey-lewis,the-news,1979,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q657093
+wayne-newton,the-newton-brothers,,,ai x2,
+king-curtis,the-noble-knights,,,ai x2,
+rosie,the-originals,,,ai x2,
+donny-osmond,the-osmonds,,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q1543041
+gerry,the-pacemakers,,,ai x2,
 david-cassidy,the-partridge-family,1970,1974,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q62278589
 shirley-jones,the-partridge-family,1970,1974,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q62278589
+sam-the-sham,the-pharaohs,,,ai x2,
+gladys-knight,the-pips,1952,1989,ai x2,
 gary-lewis,the-playboys,1964,,ai x2,
 john-fred,the-playboys,1956,1969,ai adjudicated,
 susan-jacks,the-poppy-family,1968,1973,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q7757776
 nicole-scherzinger,the-pussycat-dolls,2003,2010,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q102385
 mark-lindsay,the-raiders,1958,1975,ai x2,
 paul-revere,the-raiders,1958,2014,ai x2,
+randy,the-rainbows,,,ai x2,
+bruce-hornsby,the-range,,,ai x2,
 duane-eddy,the-rebels,1958,,ai adjudicated,
+jimmy-charles,the-revelletts,,,ai x2,
 prince,the-revolution,1979,1986,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q519725
+little-caesar,the-romans,,,ai x2,
+ruby,the-romantics,,,ai x2,
+cathy-jean,the-roommates,,,ai x2,
 kid-cudi,the-scotts,2020,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q92088695
 travis-scott,the-scotts,2020,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q92088695
+disco-tex,the-sex-o-lettes,,,ai x2,
 leon-russell,the-shelter-people,1970,,ai x2,
+tommy-james,the-shondells,,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q1932040
+bob-seger,the-silver-bullet-band,,,ai x2,
+ivo-robic,the-song-masters,,,ai adjudicated,
+van-mccoy,the-soul-city-symphony,,,ai x2,
+joey-dee,the-starliters,,,ai x2,
+ricky-nelson,the-stone-canyon-band,,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q122969764
+bobby-vee,the-strangers,,,ai x2,
 russell-thompkins-jr,the-stylistics,1968,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q2307426
+sunny,the-sunglows,,,ai x2,
 kc,the-sunshine-band,1973,,ai x2,
 diana-ross,the-supremes,1959,1970,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q218837
+brenda,the-tabulations,1966,,ai adjudicated,
 jay-z,the-throne,2011,,wikidata P527 + ai,https://www.wikidata.org/wiki/Q10381845
 ye,the-throne,2011,,wikidata P527 + ai,https://www.wikidata.org/wiki/Q10381845
+ron-holden,the-thunderbirds,,,ai x2,
+herb-alpert,the-tijuana-brass,,,ai x2,
+roy-head,the-traits,,,ai x2,
+b-j-thomas,the-triumphs,,,ai x2,
+merrilee-rush,the-turnabouts,,,ai x2,
 gary-puckett,the-union-gap,1967,1971,wikidata P463 + ai,https://www.wikidata.org/wiki/Q1494942
 martha-reeves,the-vandellas,,1972,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q1326522
+charles-wright,the-watts-103rd-street-rhythm-band,,,ai x2,
+katrina,the-waves,,,ai x2,
+maurice-williams,the-zodiacs,,,ai x2,
 juicy-j,three-6-mafia,1991,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q1027165
 eric-burdon,war,1969,1971,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q2295871
 george-michael,wham,1981,1986,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q744087

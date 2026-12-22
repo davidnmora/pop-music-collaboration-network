@@ -1739,6 +1739,8 @@ Gary Wright,Gary Wright,0,lead,rule
 Gavin DeGraw,Gavin DeGraw,0,lead,rule
 Gene And Debbe,Gene And Debbe,0,lead,ai x2
 Gene Autry,Gene Autry,0,lead,rule
+Gene Autry & The Pinafores,Gene Autry,0,lead,ai x2
+Gene Autry & The Pinafores,The Pinafores,1,backing act,ai x2
 Gene Chandler,Gene Chandler,0,lead,rule
 Gene McDaniels,Gene McDaniels,0,lead,rule
 Gene Pitney,Gene Pitney,0,lead,rule
@@ -2255,6 +2257,8 @@ John Cafferty & The Beaver Brown Band,The Beaver Brown Band,1,own band,ai adjudi
 John Cougar,John Cougar,0,lead,rule
 John Cougar Mellencamp,John Cougar Mellencamp,0,lead,rule
 John Denver,John Denver,0,lead,rule
+John Denver With Fat City,John Denver,0,lead,override
+John Denver With Fat City,Fat City,1,backing act,override
 John Fogerty,John Fogerty,0,lead,rule
 John Fred And The Playboys,John Fred,0,lead,ai adjudicated
 John Fred And The Playboys,The Playboys,1,own band,ai adjudicated
@@ -3471,6 +3475,8 @@ Olivia Rodrigo & Chappell Roan,Olivia Rodrigo,0,lead,ai x2 + seed
 Olivia Rodrigo & Chappell Roan,Chappell Roan,1,co-lead,ai x2 + seed
 Olivia Rodrigo & Robert Smith,Olivia Rodrigo,0,lead,ai x2
 Olivia Rodrigo & Robert Smith,Robert Smith,1,co-lead,ai x2
+Olivia Rodrigo Featuring Chappell Roan,Olivia Rodrigo,0,lead,ai x2
+Olivia Rodrigo Featuring Chappell Roan,Chappell Roan,1,featured,ai x2
 Ollie And Jerry,Ollie And Jerry,0,lead,ai x2 + seed
 Omarion,Omarion,0,lead,rule
 Omarion Featuring Chris Brown & Jhene Aiko,Omarion,0,lead,ai x2
@@ -3591,6 +3597,8 @@ Percy Sledge,Percy Sledge,0,lead,rule
 Perez Prado And His Orchestra,Perez Prado,0,lead,ai adjudicated
 Perfect Gentlemen,Perfect Gentlemen,0,lead,rule
 Perry Como,Perry Como,0,lead,rule
+Perry Como & The Fontane Sisters,Perry Como,0,lead,ai x2
+Perry Como & The Fontane Sisters,The Fontane Sisters,1,backing act,ai x2
 Perry Como And The Fontane Sisters With Mitchell Ayres And His Orchestra,Perry Como,0,lead,ai adjudicated
 Perry Como And The Fontane Sisters With Mitchell Ayres And His Orchestra,The Fontane Sisters,1,co-lead,ai adjudicated
 Perry Como And The Fontane Sisters With Mitchell Ayres And His Orchestra,Mitchell Ayres,2,backing act,ai adjudicated

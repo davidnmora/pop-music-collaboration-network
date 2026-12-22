@@ -4,39 +4,39 @@
   "counts": {
     "chart_weeks": 3569,
     "chart_weeks_from_second_source": 31,
-    "songs_top_n": 8595,
-    "credits": 3746,
-    "credits_multi_artist": 1208,
-    "billed_names": 3371,
-    "artist_ids": 3289,
-    "artists_with_link": 1094,
-    "links": 1645,
+    "songs_top_n": 8587,
+    "credits": 3743,
+    "credits_multi_artist": 1212,
+    "billed_names": 3372,
+    "artist_ids": 3290,
+    "artists_with_link": 1098,
+    "links": 1647,
     "collaborative_songs": 1311,
-    "components": 177,
+    "components": 179,
     "largest_component": 630,
-    "two_artist_components": 119,
+    "two_artist_components": 121,
     "links_only_own_band": 48,
     "islands_dropped_single_credit": 91,
     "artists_dropped_in_islands": 183,
     "membership_links": 151,
-    "components_with_membership": 160,
+    "components_with_membership": 162,
     "links_first_before_1990": 193,
-    "links_first_from_2000": 1278
+    "links_first_from_2000": 1280
   },
   "credit_sources": {
     "ai adjudicated": 183,
-    "ai x2": 444,
+    "ai x2": 447,
     "ai x2 + seed": 719,
-    "override": 8,
+    "override": 9,
     "rule": 2392
   },
   "roles": {
     "backing act": 52,
     "co-lead": 454,
-    "featured": 992,
-    "lead": 1244,
+    "featured": 991,
+    "lead": 1245,
     "own band": 123,
-    "producer/DJ": 104
+    "producer/DJ": 103
   },
   "most_connected": [
     [
