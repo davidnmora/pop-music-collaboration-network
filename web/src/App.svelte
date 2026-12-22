@@ -88,7 +88,7 @@
   let statsView: EraView | null = null;
   let statsAt = 0;
   const STATS_MS = 350;
-  const needStats = $derived(showRankings || !!hoverNode || selected.length === 1 || !!(story && story.steps[stepIndex].rank));
+  const needStats = $derived(showRankings || !!hoverNode || !!(story && story.steps[stepIndex].rank));
   function computeStats(v: EraView) {
     stats = eraStats(v);
     statsView = v;
@@ -172,7 +172,7 @@
   });
 
   // A selection or a story dims the rest fully; a hover alone, only half as much. The level eases in the draw loop.
-  const dimTarget = $derived(lit === null ? 0 : selected.length || emphasis.size || storyCluster ? 1 : 0.5);
+  const dimTarget = $derived(lit === null ? 0 : selected.length || emphasis.size || storyCluster ? 1 : 0.65);
   let dimLevel = 0;
   let dimLit: Set<GNode> | null = null;
   let dimAt = 0;
@@ -636,10 +636,14 @@
     return { node: null, link: best };
   }
 
+  // An artist just deselected by a click stays unhovered until the pointer leaves it.
+  let hoverMuted: GNode | null = null;
+
   function onMove(e: PointerEvent) {
     if (e.buttons) return;
     const hit = pick(e);
-    hoverNode = hit.node;
+    if (hit.node !== hoverMuted) hoverMuted = null;
+    hoverNode = hit.node === hoverMuted ? null : hit.node;
     hoverLink = hit.link;
     hoverFromList = false;
     pointer = { x: e.clientX, y: e.clientY };
@@ -648,7 +652,16 @@
   function onClick(e: MouseEvent) {
     if (opening) pause();
     const { node } = pick(e);
-    if (!node) return;
+    if (!node) {
+      // A click (not a drag: d3-zoom swallows those) on empty sky clears the selection.
+      if (selected.length && !story) selected = [];
+      return;
+    }
+    if (selected.includes(node)) {
+      hoverMuted = node;
+      hoverNode = null;
+      hoverLink = null;
+    }
     toggleArtist(node);
   }
 
@@ -718,7 +731,6 @@
     return { node, collabs, songCount, groups, people };
   });
 
-  const detailStats = $derived(nodeStats(detail?.node));
   const hoverStats = $derived(nodeStats(hoverNode));
 
   function openAbout() {
@@ -801,6 +813,7 @@
     onpointermove={onMove}
     onpointerleave={() => {
       hoverNode = null;
+      hoverMuted = null;
       hoverLink = null;
     }}
     onclick={onClick}
@@ -838,23 +851,6 @@
       <div class="meta">
         {detail.collabs.length} collaborator{detail.collabs.length === 1 ? '' : 's'} · {detail.songCount} song{detail.songCount === 1 ? '' : 's'}{eraNote}
       </div>
-      {#if detailStats && stats}
-        <table class="stats">
-          <tbody>
-            {#each METRICS as m (m.key)}
-              <tr title="{m.blurb}. {m.term}.">
-                <th scope="row">{m.label}{#if m.stat}<span class="stat"> ({m.stat})</span>{/if}</th>
-                <td class="v">{m.format(detailStats[m.key])}</td>
-                <td class={['r', { top: detailStats.rank[m.key] <= 10 }]}>#{detailStats.rank[m.key]} of {stats.n.toLocaleString('en-US')}</td>
-              </tr>
-            {/each}
-          </tbody>
-        </table>
-        <div class="cluster">
-          {#if detailStats.cluster === stats.largest}In the largest cluster (connected component), {detailStats.cluster.toLocaleString('en-US')} artists{:else}In a
-            cluster (connected component) of {detailStats.cluster.toLocaleString('en-US')} artist{detailStats.cluster === 1 ? '' : 's'}{/if}
-        </div>
-      {/if}
       {#if detail.groups.length}
         <div class="member">
           Member of
@@ -926,7 +922,7 @@
         {#if hoverStats && stats}
           <div class="rankline">
             <span class={{ top: hoverStats.rank.collaborators <= 10 }}>#{hoverStats.rank.collaborators}</span> for most
-            collaborators (degree), of {fmt(stats.n)} artists
+            distinct collaborators, of {fmt(stats.n)} artists
           </div>
         {/if}
         <div class="count">
@@ -1287,37 +1283,7 @@
     margin-top: 4px;
     color: rgb(150, 230, 215);
   }
-  .detail table.stats {
-    margin-top: 8px;
-    border-collapse: collapse;
-    font-variant-numeric: tabular-nums;
-  }
-  .detail .stats th {
-    padding: 1px 12px 1px 0;
-    font-weight: 400;
-    text-align: left;
-    color: var(--dim);
-  }
-  .detail .stats td {
-    padding: 1px 0;
-  }
-  .detail .stats td.v {
-    padding-right: 12px;
-    text-align: right;
-  }
-  .detail .stats td.r {
-    color: var(--dim);
-  }
-  .detail .stats .stat {
-    font-size: 11px;
-    opacity: 0.75;
-  }
-  .detail .cluster {
-    margin-top: 4px;
-    color: var(--dim);
-  }
-  .top,
-  .detail .stats td.r.top {
+  .top {
     color: #ffe2a8;
   }
   .detail ul {

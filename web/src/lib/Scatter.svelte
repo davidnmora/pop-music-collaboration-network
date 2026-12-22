@@ -65,7 +65,7 @@
   <button class="close" aria-label="Close" onclick={onclose}>×</button>
   <h2>Hits vs collaborators{eraNote}</h2>
   <p class="sub">
-    Each artist on the map: Top {topN} hits (solo ones included) across, distinct collaborators (degree) up. Both
+    Each artist on the map: Top {topN} hits (solo ones included) across, distinct collaborators up. Both
     scales are logarithmic. Click an artist to find them on the map.
   </p>
   <div class="plot" bind:clientWidth={w} bind:clientHeight={h}>

@@ -5,7 +5,7 @@ import type { EraView } from './era';
 export type Metric = 'collaborators' | 'songs' | 'bridge' | 'reach' | 'eigenvector';
 
 export interface NodeStats {
-  /** Distinct collaborators in the era (degree). */
+  /** Distinct collaborators in the era (the graph's degree). */
   collaborators: number;
   /** Distinct collaborative songs in the era (song ids over the node's in-era links, songs with start <= t < end). */
   songs: number;
@@ -191,10 +191,9 @@ const count = (v: number) => String(Math.round(v));
 export const METRICS: { key: Metric; label: string; stat?: string; blurb: string; term: string; format: (v: number) => string }[] = [
   {
     key: 'collaborators',
-    label: 'Collaborators',
-    stat: 'degree',
-    blurb: 'Artists they shared a billing with',
-    term: 'Degree: the number of distinct artists linked to this one',
+    label: 'Distinct collaborators',
+    blurb: 'The number of different artists they shared a billing with',
+    term: 'Each collaborator counts once, however many songs they share',
     format: count,
   },
   {

@@ -57,6 +57,8 @@ const FACE_BOX = 0.3;
 const HEAD_CY = 0.43;
 /** Radius of the head with its hair, in face widths: rings, labels and hit tests clear this. */
 const HEAD_R = 0.78;
+/** Half the head's width, hair included, in face widths: side labels clear this. */
+const HEAD_HALF_W = 0.6;
 
 /**
  * Width of the face box drawn for an artist, in CSS px: a little over twice the star radius, with a floor so a
@@ -130,7 +132,7 @@ export class Renderer {
         width += 1.2 * flare;
       }
       const isStrong = f.strong?.has(l) ?? false;
-      if (f.lit && !isStrong && !(f.lit.has(l.source) && f.lit.has(l.target))) a *= fade(0.15);
+      if (f.lit && !isStrong && !(f.lit.has(l.source) && f.lit.has(l.target))) a *= fade(0.08);
       if (isStrong) {
         a = Math.max(a, 0.75);
         width += 0.6;
@@ -164,7 +166,7 @@ export class Renderer {
     ctx.lineWidth = 1;
     for (const m of f.members) {
       let a = 0.4;
-      if (f.lit && !(f.lit.has(m.member) && f.lit.has(m.group))) a *= fade(0.2);
+      if (f.lit && !(f.lit.has(m.member) && f.lit.has(m.group))) a *= fade(0.12);
       ctx.strokeStyle = `rgba(150,230,215,${a})`;
       ctx.beginPath();
       ctx.moveTo(sx(m.member.x), sy(m.member.y));
@@ -197,7 +199,7 @@ export class Renderer {
         // Draw order: dimmed under lit, ringed artists on top, smaller under bigger within each.
         const ringed = node === f.hoverNode || f.selected.has(node) || f.emphasis.has(node);
         this.faceKey[i] = this.faceW[i] + (dim > 0 ? 0 : 1e4) + (ringed ? 2e4 : 0);
-        let glowA = 0.3 - 0.25 * dim;
+        let glowA = 0.3 - 0.27 * dim;
         let glowR = r * 1.9;
         if (age < FLARE_YEARS && f.flare && dim < 0.5) {
           const flare = 1 - age / FLARE_YEARS;
@@ -208,7 +210,7 @@ export class Renderer {
         ctx.drawImage(this.glow, x - glowR, y - glowR, glowR * 2, glowR * 2);
         continue;
       }
-      let glowA = 0.45 - 0.37 * dim;
+      let glowA = 0.45 - 0.41 * dim;
       let glowR = r * 4;
       if (age < FLARE_YEARS && f.flare && dim < 0.5) {
         const flare = 1 - age / FLARE_YEARS;
@@ -218,7 +220,7 @@ export class Renderer {
       const sel = f.selected.has(node);
       ctx.globalAlpha = glowA * (sel ? 1 : tone);
       ctx.drawImage(this.glow, x - glowR, y - glowR, glowR * 2, glowR * 2);
-      ctx.globalAlpha = (1 - 0.7 * dim) * (sel ? 1 : tone);
+      ctx.globalAlpha = (1 - 0.82 * dim) * (sel ? 1 : tone);
       const core = sel ? '#ffd88a' : f.faces ? '#c9cbe0' : '#f4f1ff';
       if (node.type === 'group') {
         ctx.strokeStyle = core;
@@ -263,7 +265,7 @@ export class Renderer {
       if (w < 0.5) continue;
       const s = w / FACE_BOX;
       const x = this.faceX[i], y = this.faceY[i];
-      ctx.globalAlpha = 1 - 0.72 * this.faceDim[i];
+      ctx.globalAlpha = 1 - 0.84 * this.faceDim[i];
       ctx.drawImage(img, x - s / 2, y - s * HEAD_CY, s, s);
       if (node === f.hoverNode || f.selected.has(node) || f.emphasis.has(node)) {
         ctx.globalAlpha = 0.9;
@@ -293,8 +295,8 @@ export class Renderer {
     const free = (b: Box) => b[0] >= 0 && b[2] <= f.width && b[1] >= top && b[3] <= bottom && !placed.some((p) => overlap(b, p));
     const visible = (n: GNode) => f.lit === null || f.lit.has(n);
     // Under a light dim (hover) the unlit keep their labels, faded; under a full one (selection, story) they drop.
-    const hideUnlit = f.dim > 0.6;
-    const labelAlpha = (n: GNode, a: number) => (visible(n) ? a : a * (1 - 0.7 * f.dim));
+    const hideUnlit = f.dim > 0.8;
+    const labelAlpha = (n: GNode, a: number) => (visible(n) ? a : a * (1 - 0.8 * f.dim));
     ctx.textBaseline = 'middle';
     ctx.shadowColor = 'rgba(0,0,0,0.9)';
 
@@ -310,13 +312,18 @@ export class Renderer {
       ctx.font = `${weight} ${size}px system-ui, sans-serif`;
       const tw = ctx.measureText(text).width;
       const x = sx(node.x), y = sy(node.y);
-      const r = drawRadius(view.degree.get(node) ?? 1, k, f.faces !== null && f.faces.has(node));
+      // Labels hug what is drawn: a head is narrower than it is tall (hair), and a star's core is smaller than r.
+      const deg = view.degree.get(node) ?? 1;
+      const face = f.faces !== null && f.faces.has(node);
+      const rx = face ? faceWidth(deg, k) * HEAD_HALF_W : nodeRadius(deg, k) * 0.75;
+      const ry = face ? faceWidth(deg, k) * HEAD_R : rx;
+      const r = rx;
       for (const gap of rings) {
-        const d = r + gap;
+        const d = rx + gap, e = ry + gap;
         const spots: [number, number][] = [
-          [x + d, y], [x - d - tw, y], [x - tw / 2, y - d - size / 2], [x - tw / 2, y + d + size / 2],
-          [x + d * 0.7, y - d * 0.7 - size / 2], [x + d * 0.7, y + d * 0.7 + size / 2],
-          [x - d * 0.7 - tw, y - d * 0.7 - size / 2], [x - d * 0.7 - tw, y + d * 0.7 + size / 2],
+          [x + d, y], [x - d - tw, y], [x - tw / 2, y - e - size / 2], [x - tw / 2, y + e + size / 2],
+          [x + d * 0.7, y - e * 0.7 - size / 2], [x + d * 0.7, y + e * 0.7 + size / 2],
+          [x - d * 0.7 - tw, y - e * 0.7 - size / 2], [x - d * 0.7 - tw, y + e * 0.7 + size / 2],
         ];
         for (const [lx, ly] of gap > 6 ? spots : spots.slice(0, 4)) {
           const b: Box = [lx - 2, ly - size / 2 - 1, lx + tw + 2, ly + size / 2 + 1];
@@ -348,7 +355,7 @@ export class Renderer {
     if (f.hoverNode && !must.includes(f.hoverNode)) must.push(f.hoverNode);
     for (const n of must) {
       if (!onScreen(n)) continue;
-      const b = place(n, n.name, 14, 600, [4, 18, 34]);
+      const b = place(n, n.name, 14, 600, [2, 18, 34]);
       if (b) write(n.name, b[0] + 2, (b[1] + b[3]) / 2, 14, 600, '#ffe2a8');
     }
 
@@ -376,23 +383,25 @@ export class Renderer {
         lead.set(d[rank], d[0].points);
       }
     anchors.sort((a, b) => b.points / lead.get(b)! - a.points / lead.get(a)! || b.points - a.points);
+    // Only the most popular anchors (each decade's leaders first) pin to the screen edge when off screen.
+    const PINS = 7;
     const offscreen: GNode[] = [];
-    for (const n of anchors) {
+    for (const [i, n] of anchors.entries()) {
       if (!onScreen(n)) {
-        offscreen.push(n);
+        if (i < PINS) offscreen.push(n);
         continue;
       }
       const text = n.short || n.name;
       const size = Math.round((12 + 6 * Math.sqrt(n.points / lead.get(n)!)) * screen);
-      const b = place(n, text, size, 500, [4, 16, 30, 46]);
+      const b = place(n, text, size, 500, [2, 16, 30, 46]);
       if (b) write(text, b[0] + 2, (b[1] + b[3]) / 2, size, 500, `rgba(246,242,232,${labelAlpha(n, 0.95)})`);
     }
     // Off-screen anchors pin to the nearest edge, with an arrow toward the star.
     for (const n of offscreen) {
       if (!visible(n) && hideUnlit) continue;
       const text = n.short || n.name;
-      const size = 12;
-      ctx.font = `500 ${size}px system-ui, sans-serif`;
+      const size = Math.round(13 * Math.max(0.9, screen));
+      ctx.font = `600 ${size}px system-ui, sans-serif`;
       const x = sx(n.x), y = sy(n.y);
       const cx = f.width / 2, cy = (top + bottom) / 2;
       const dx = x - cx, dy = y - cy;
@@ -406,7 +415,7 @@ export class Renderer {
       const b: Box = [lx - 2, ly - size / 2 - 1, lx + tw + 2, ly + size / 2 + 1];
       if (placed.some((p) => overlap(b, p))) continue;
       placed.push(b);
-      write(label, lx, ly, size, 500, `rgba(246,242,232,${labelAlpha(n, 0.55)})`);
+      write(label, lx, ly, size, 600, `rgba(255,232,190,${labelAlpha(n, 0.85)})`);
     }
 
     // 3. Other artists significant now, small, only where they fit.
@@ -423,7 +432,7 @@ export class Renderer {
     for (const [n] of rest) {
       if (count >= budget) break;
       const size = Math.round(11 * Math.max(0.9, screen));
-      const b = place(n, n.name, size, 400, [3]);
+      const b = place(n, n.name, size, 400, [2]);
       if (!b) continue;
       count++;
       write(n.name, b[0] + 2, (b[1] + b[3]) / 2, size, 400, `rgba(205,210,232,${labelAlpha(n, 0.7)})`);

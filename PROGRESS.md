@@ -34,9 +34,10 @@ These refine the decisions in PLAN.md and are already applied in the data.
 
 - Labels (2026-12-20, David): anchors are the most charted artists present, taken in turn from each decade their
   chart career centres on (`chartYear`), in larger type with a short name where one exists ("Elvis", "MJ"); they get
-  the first pick of places, leader lines if pushed out, and a pin at the screen edge when off screen. Smaller artists
+  the first pick of places, leader lines if pushed out, and (only the 7 most popular, in gold) a pin at the screen edge when off screen. Smaller artists
   are labelled only when significant now (collaborators in the era, weighted to the last two years) and only where
-  they fit. Short names live in the data repo (`artists/data/curated/short_names.csv`).
+  they fit. Labels hug the star or head (2026-12-21). "Distinct collaborators" is the one measure shown without its
+  technical name (degree). The artist panel has no stats table. Short names live in the data repo (`artists/data/curated/short_names.csv`).
 
 ## Notes for the next session
 
