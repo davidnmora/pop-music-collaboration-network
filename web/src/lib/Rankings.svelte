@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { flip } from 'svelte/animate';
+  import { fade } from 'svelte/transition';
+  import { cubicOut } from 'svelte/easing';
   import type { GNode } from './data';
   import { METRICS, type EraStats, type Metric } from './stats';
 
@@ -29,6 +32,8 @@
   };
 
   const TOP = 25;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const move = { duration: still ? 0 : 600, easing: cubicOut };
   const info = $derived(METRICS.find((m) => m.key === metric) ?? METRICS[0]);
   const chosen = $derived(new Set(selected));
 
@@ -55,7 +60,6 @@
 </script>
 
 {#snippet item(r: { node: GNode; rank: number; value: string; share: number })}
-  <li>
     <button
       class={['row', { sel: chosen.has(r.node) }]}
       aria-pressed={chosen.has(r.node)}
@@ -77,7 +81,6 @@
           style="width:{(r.share * 100).toFixed(1)}%;--mix:{Math.round(r.share * 100)}%"
         ></span></span>
     </button>
-  </li>
 {/snippet}
 
 <aside class="rankings" aria-label="Rankings">
@@ -103,14 +106,14 @@
     </div>
     <ol>
       {#each rows.top as r (r.node.id)}
-        {@render item(r)}
+        <li animate:flip={move} in:fade={{ duration: still ? 0 : 250, delay: still ? 0 : 300 }}>{@render item(r)}</li>
       {/each}
     </ol>
     {#if rows.extra.length}
       <hr />
       <ol>
         {#each rows.extra as r (r.node.id)}
-          {@render item(r)}
+          <li animate:flip={move}>{@render item(r)}</li>
         {/each}
       </ol>
     {/if}
@@ -263,6 +266,9 @@
     height: 100%;
     /* Gold for the leaders, fading to grey as the bar shortens. */
     background: color-mix(in srgb, #f3c46b var(--mix), rgba(200, 210, 255, 0.4));
+    transition:
+      width 0.6s cubic-bezier(0.215, 0.61, 0.355, 1),
+      background-color 0.6s;
     border-radius: 1px;
   }
   .row.sel .name,
