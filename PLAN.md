@@ -35,7 +35,7 @@ These refine the decisions above and are already applied in the data and the sit
   & The Mastermixers", "Billy Joe & The Checkmates"). Unnamed backing units ("His Orchestra") are dropped. A group of
   its own that backed a singer is a backing act, and the singer is not its member ("Billy J. Kramer With The Dakotas",
   "Roy Orbison And The Candy Men"); nor is a duo a member of its backing band (Jon & Robin, The In Crowd).
-- A component whose links all come from one billing of a person with their own band is dropped (91 groups). One-off
+- A component whose links all come from one billing of a person with their own band is dropped (85 groups). One-off
   duets between independent acts ("Brandy & Monica") stay.
 - Credits listing alternate versions ("X Featuring A Or B") link only acts on the same version (the `version` column of `credit_artists_top{N}.csv`, set in the private repo).
 - Roles set per credit where they differ: Timbaland is producer/DJ on "Apologize" and a performer elsewhere; Moby
