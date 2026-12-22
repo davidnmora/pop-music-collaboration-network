@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount, tick as nextTick } from 'svelte';
+  import { onMount, tick as nextTick, type Snippet } from 'svelte';
   import { select } from 'd3-selection';
   import 'd3-transition';
   import { zoom as d3zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
@@ -13,6 +13,7 @@
     type GMember,
     type GNode,
     type Graph,
+    type Song,
   } from './lib/data';
   import { eraView, histogram, largestCluster, type EraView } from './lib/era';
   import { Renderer, distToLink, drawRadius, type Box, type Transform } from './lib/renderer';
@@ -802,6 +803,15 @@
   });
 </script>
 
+<!-- One collaboration: who (a name or a link), the song count when there is more than one, then the songs. Shared by
+     the artist panel, the between panel and the thread tooltip. -->
+{#snippet pair(title: Snippet, songs: Song[], credit = false, limit = Infinity)}
+  {@render title()}{#if songs.length > 1}<span class="n">{songs.length}</span>{/if}
+  {#each songs.slice(0, limit) as s (s.id)}
+    <div class="song">{s.title} <span>{credit ? `· ${s.credit} · ` : ''}{year(s.t)} · #{s.peak}</span></div>
+  {/each}
+{/snippet}
+
 {#snippet head(n: GNode, size: number)}
   <span class="head" style="--s:{size}px" aria-hidden="true"><img src="faces/{n.id}.webp" alt="" /></span>
 {/snippet}
@@ -869,11 +879,8 @@
       <ul>
         {#each detail.collabs as c (c.node.id)}
           <li>
-            <button class="link" onclick={() => addArtist(c.node)}>{c.node.name}</button>
-            <span class="n">{c.songs.length}</span>
-            {#each c.songs as s (s.id)}
-              <div class="song">{s.title} <span>{year(s.t)} · #{s.peak}</span></div>
-            {/each}
+            {#snippet who()}<button class="link" onclick={() => addArtist(c.node)}>{c.node.name}</button>{/snippet}
+            {@render pair(who, c.songs)}
           </li>
         {/each}
       </ul>
@@ -898,10 +905,8 @@
         <ul>
           {#each betweenLinks as l (l.source.id + l.target.id)}
             <li>
-              <strong>{l.source.name} × {l.target.name}</strong>
-              {#each l.songs.filter((s) => s.t >= start && s.t < end) as s (s.id)}
-                <div class="song">{s.title} <span>{year(s.t)} · #{s.peak}</span></div>
-              {/each}
+              {#snippet who()}<strong>{l.source.name} × {l.target.name}</strong>{/snippet}
+              {@render pair(who, l.songs.filter((s) => s.t >= start && s.t < end))}
             </li>
           {/each}
         </ul>
@@ -942,10 +947,8 @@
           <div class="names">{hoverInfo.withFace.length ? 'and ' : ''}{hoverInfo.names.join(', ')}</div>
         {/if}
       {:else}
-        <strong>{hoverInfo.link.source.name} × {hoverInfo.link.target.name}</strong>
-        {#each hoverInfo.songs.slice(0, 6) as s (s.id)}
-          <div class="song">{s.title} <span>· {s.credit} · {year(s.t)} · peak #{s.peak}</span></div>
-        {/each}
+        {#snippet who()}<strong>{hoverInfo.link.source.name} × {hoverInfo.link.target.name}</strong>{/snippet}
+        {@render pair(who, hoverInfo.songs, true, 6)}
       {/if}
     </div>
   {/if}
@@ -1298,9 +1301,9 @@
   .detail li {
     margin-bottom: 8px;
   }
-  .detail .n {
+  .n {
     color: var(--dim);
-    margin-left: 4px;
+    margin-left: 6px;
   }
   .close {
     position: absolute;
