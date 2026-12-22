@@ -201,13 +201,11 @@
     outline: 2px solid #ffd88a;
     outline-offset: 1px;
   }
+  /* The whole cut-out (it is transparent around the head), not a crop. */
   .head {
     position: absolute;
     inset: 0;
-    overflow: hidden;
-    border-radius: 50%;
-    background: #1a2040;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+    pointer-events: none;
   }
   .head img {
     position: absolute;
@@ -215,7 +213,7 @@
     height: 60px;
     left: -15px;
     top: -10.8px;
-    filter: grayscale(1) contrast(1.1);
+    filter: grayscale(1) contrast(1.1) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8));
   }
   .label {
     position: absolute;
