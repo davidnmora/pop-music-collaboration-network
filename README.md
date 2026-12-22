@@ -1,9 +1,9 @@
-# Pop Music Social Network
+# Pop Music Collaboration Network
 
 Who has shared a credit on a Billboard hit, from 1958 to today, drawn as a constellation that
 grows over time. Artists are nodes and collaborations are links.
 
-**Live:** https://davidnmora.github.io/pop-music-social-network/ (rebuilt and published by GitHub Actions on every
+**Live:** https://davidnmora.github.io/pop-music-collaboration-network/ (rebuilt and published by GitHub Actions on every
 push to `main`). Decisions, settled rules and remaining work are in [PLAN.md](PLAN.md).
 
 - `data/input/`: who is on each song, artist ids and group membership, committed; written by the private data repo.

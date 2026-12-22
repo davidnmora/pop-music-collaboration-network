@@ -68,7 +68,7 @@ the plain label (`METRICS[].term`).
 
 ## Next: optional polish
 
-Released on GitHub Pages (https://davidnmora.github.io/pop-music-social-network/) with labels for anchor artists, a
+Released on GitHub Pages (https://davidnmora.github.io/pop-music-collaboration-network/) with labels for anchor artists, a
 detail panel, shareable URLs, an opening sequence, an About dialog and a phone layout. Left, all optional:
 
 - **Shimmer:** a faint twinkle at rest (none when the visitor asks for less motion).

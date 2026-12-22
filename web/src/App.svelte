@@ -1240,8 +1240,8 @@
     </details>
     <p>
       Spotted a wrong link? Open an issue at
-      <a href="https://github.com/davidnmora/pop-music-social-network/issues" target="_blank" rel="noopener"
-        >github.com/davidnmora/pop-music-social-network/issues</a
+      <a href="https://github.com/davidnmora/pop-music-collaboration-network/issues" target="_blank" rel="noopener"
+        >github.com/davidnmora/pop-music-collaboration-network/issues</a
       >.
     </p>
   </dialog>
