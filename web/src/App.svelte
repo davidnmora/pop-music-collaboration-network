@@ -912,15 +912,15 @@
         {#if hoverInfo.groups.length}
           <div class="member">Member of {hoverInfo.groups.join(', ')}</div>
         {/if}
-        <div class="count">
-          <strong>{hoverInfo.count} collaborator{hoverInfo.count === 1 ? '' : 's'}</strong><span class="when">{eraNote}</span>
-        </div>
         {#if hoverStats && stats}
           <div class="rankline">
             <span class={{ top: hoverStats.rank.collaborators <= 10 }}>#{hoverStats.rank.collaborators}</span> for most
             collaborators, of {fmt(stats.n)} artists
           </div>
         {/if}
+        <div class="count">
+          <strong>{hoverInfo.count} collaborator{hoverInfo.count === 1 ? '' : 's'}</strong><span class="when">{eraNote}</span>
+        </div>
         {#if hoverInfo.withFace.length}
           <div class="faces">
             {#each hoverInfo.withFace as n (n.id)}
@@ -1409,7 +1409,9 @@
     font-size: 15px;
   }
   .tip .count {
-    margin-top: 2px;
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
   }
   .tip .count strong {
     color: #ffd88a;
@@ -1417,9 +1419,13 @@
     font-weight: 600;
   }
   .tip .count .when,
-  .tip .rankline,
-  .tip .names {
+  .tip .rankline {
     color: var(--dim);
+  }
+  .tip .names {
+    margin-top: 3px;
+    color: rgba(243, 236, 220, 0.9);
+    line-height: 1.4;
   }
   .tip .rankline {
     font-size: 12px;
@@ -1428,7 +1434,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 4px 6px;
-    margin: 6px 0 4px;
+    margin: 4px 0 2px;
   }
   .tip .face {
     display: flex;
