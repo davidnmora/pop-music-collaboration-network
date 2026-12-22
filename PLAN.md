@@ -11,8 +11,8 @@ Signed off by David on 2026-12-20.
 
 1. **Every shared billing is a collaboration, at the finest level.** "Paul McCartney And Wings" links Paul McCartney
    and Wings, with the role "own band".
-2. **Group membership is a second kind of link.** It only joins artists already in the graph, is drawn as a dotted
-   tether, and never counts as a collaboration. It pulls harder in the layout than any collaboration, so members sit
+2. **Group membership is a second kind of tie, kept apart from links.** It only joins artists already in the graph,
+   is drawn as a dotted tether, and never counts as a collaboration. It pulls harder in the layout than any collaboration, so members sit
    beside their groups (2026-12-21, David); the tether is always drawn.
 3. **Fixed duos are one node** (Daryl Hall & John Oates). A member later billed alone is a separate node, linked by membership.
 4. **A link dates from the credit's first week anywhere on the Hot 100.**
@@ -47,6 +47,24 @@ These refine the decisions above and are already applied in the data and the sit
   are labelled only when significant now (collaborators in the era, weighted to the last two years) and only where
   they fit. Labels hug the star or head (2026-12-21). "Distinct collaborators" is the one measure shown without its
   technical name (degree). The artist panel has no stats table. Short names live in the data repo (`artists/data/curated/short_names.csv`).
+
+## Vocabulary (2026-12-21, David)
+
+Code, data and dev notes use graph terms; everything a visitor reads uses music terms. Never mix them in one place.
+
+| Concept | Code / data / dev notes | Site, stories, About |
+|---|---|---|
+| The whole structure, and the picture of it | graph | collaboration network (then "network") |
+| A vertex | node | artist (groups and duos are artists too) |
+| A collaboration tie | link | collaboration |
+| A neighbour | neighbour | collaborator |
+| Number of neighbours | degree | distinct collaborators |
+| Group and member | membership (never "link") | member of / members |
+| Connected component | component | cluster, with "(connected component)" on first use |
+| Shortest path | path | chain |
+
+Not "map", "connections", "pairs" or "entity" on the site. Graph-statistics names appear only in parentheses after
+the plain label (`METRICS[].term`).
 
 ## Next: optional polish
 

@@ -40,7 +40,7 @@ export const STORIES: Story[] = [
     blurb: 'From a sky of scattered duets to one connected continent, and the artists who hold it together.',
     steps: [
       {
-        title: 'A sky of pairs',
+        title: 'A sky of duets',
         text: [
           'Through the 1960s, sharing a billing on a hit is rare, and it mostly happens once. By the end of 1969 there are 91 artists here in 39 separate clusters (connected components), and no cluster holds more than four.',
           'There is nothing to be at the center of yet.',
@@ -50,10 +50,10 @@ export const STORIES: Story[] = [
         seconds: 7,
       },
       {
-        title: 'Many songs, few connections',
+        title: 'Many songs, few collaborators',
         text: [
           'Elvis Presley has 25 shared hits, more than anyone else until the 2010s. But 24 of them are with one group, the Jordanaires.',
-          'So counting songs is not enough. To find a center we need to ask how many distinct artists someone connects, and whether they join parts of the graph that would otherwise stay apart (betweenness centrality).',
+          'So counting songs is not enough. To find a center we need to ask how many distinct artists someone connects, and whether they join parts of the network that would otherwise stay apart (betweenness centrality).',
         ],
         era: [1958, 1970],
         highlight: ['elvis-presley'],
@@ -77,7 +77,7 @@ export const STORIES: Story[] = [
         title: 'The 1980s: a chain of duets',
         text: [
           'The duet ballad links a few more. Kenny Rogers and James Ingram reach six distinct collaborators each, and they meet on one song in 1984.',
-          'Their cluster grows to 17 artists by the end of the decade, with Quincy Jones, Linda Ronstadt and Kim Carnes in it. That is still only 6% of the artists on the map: pop collaboration remains an archipelago.',
+          'Their cluster grows to 17 artists by the end of the decade, with Quincy Jones, Linda Ronstadt and Kim Carnes in it. That is still only 6% of the artists in the collaboration network: pop collaboration remains an archipelago.',
         ],
         era: [1958, 1990],
         playFrom: 1975,
@@ -91,7 +91,7 @@ export const STORIES: Story[] = [
         title: 'The late 1990s: the guest verse',
         text: [
           'Hip-hop and R&B make the featured guest a habit. Between 1996 and 1999 Diddy shares hits with ten different artists, among them Mase, The Notorious B.I.G., Faith Evans and Lil\u2019 Kim.',
-          'The largest cluster (connected component) jumps from 17 artists to 74. For the first time the graph has a middle, and Diddy is in it.',
+          'The largest cluster (connected component) jumps from 17 artists to 74. For the first time the network has a middle, and Diddy is in it.',
         ],
         era: [1958, 2000],
         playFrom: 1990,
@@ -158,7 +158,7 @@ export const STORIES: Story[] = [
       {
         title: 'More than half in one cluster',
         text: [
-          'By the end of 2017, 457 of the 904 artists on the map so far, just over half, are joined in a single cluster (connected component): from any one of them, a chain of shared hits leads to any other.',
+          'By the end of 2017, 457 of the 904 artists in the collaboration network so far, just over half, are joined in a single cluster (connected component): from any one of them, a chain of shared hits leads to any other.',
           'The other 447 are spread across 171 small clusters: 118 of them are just a pair of artists, and the next largest holds only 17.',
         ],
         era: [1958, 2018],
@@ -190,7 +190,7 @@ export const STORIES: Story[] = [
         title: 'The 2020s: Drake',
         text: [
           'So far this decade the center is Drake, with 30 distinct collaborators, almost twice as many as anyone else (Travis Scott and Kendrick Lamar have 16), and 15.5% of the shortest chains (betweenness centrality).',
-          'Next as go-betweens are The Weeknd and Post Malone. They have fewer collaborators, 11 and 8, but theirs are spread across parts of the graph that are otherwise far apart.',
+          'Next as go-betweens are The Weeknd and Post Malone. They have fewer collaborators, 11 and 8, but theirs are spread across parts of the network that are otherwise far apart.',
         ],
         era: [2020, 2027],
         highlight: ['drake', 'the-weeknd', 'post-malone'],

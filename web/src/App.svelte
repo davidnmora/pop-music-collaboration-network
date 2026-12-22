@@ -1129,7 +1129,7 @@
               onclick={() => {
                 optionsOpen = false;
                 openAbout();
-              }}>About this map</button
+              }}>About the collaboration network</button
             >
           </div>
         {/if}
