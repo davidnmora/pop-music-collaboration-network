@@ -124,8 +124,8 @@ export class Renderer {
     for (const l of view.links) {
       const n = view.linkSongs.get(l)!;
       // Width grows with the square root of shared songs, so a one-off is a hairline and Drake × Lil Wayne a cable.
-      let a = 0.14 + 0.12 * Math.log2(1 + n);
-      let width = Math.min(5.5, 0.55 + 1.05 * (Math.sqrt(n) - 1));
+      let a = 0.2 + 0.14 * Math.log2(1 + n);
+      let width = Math.min(8, 0.6 + 1.5 * (Math.sqrt(n) - 1));
       const age = end - view.linkArrived.get(l)!;
       if (age < FLARE_YEARS && f.flare) {
         const flare = 1 - age / FLARE_YEARS;
