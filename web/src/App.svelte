@@ -151,6 +151,17 @@
   // What stays lit: selected artists and their in-era collaborators, or the hovered artist's, plus the story's and
   // the ends of selected threads.
   const focus = $derived(hoverFocus && !selected.includes(hoverFocus) ? [...selected, hoverFocus] : selected);
+  // A focused artist's collaborations as part of a group: the in-era threads of each group they belong to. Lit in
+  // the tether's colour, never counted as the artist's own.
+  const via = $derived.by(() => {
+    const s = new Set<GLink>();
+    if (!view) return s;
+    for (const n of focus)
+      for (const m of n.members)
+        if (m.member === n && shownMembers.has(m))
+          for (const l of m.group.links) if (view.linkSongs.has(l) && other(l, m.group) !== n) s.add(l);
+    return s;
+  });
   const lit = $derived.by(() => {
     if (!view || (focus.length === 0 && emphasis.size === 0 && !storyCluster && pinned.length === 0)) return null;
     const around = [...focus, ...storyNodes];
@@ -159,6 +170,7 @@
     for (const n of emphasis) s.add(n);
     for (const n of around) for (const l of n.links) if (view.linkSongs.has(l)) s.add(other(l, n));
     for (const n of around) for (const m of n.members) if (shownMembers.has(m)) s.add(m.member === n ? m.group : m.member);
+    for (const l of via) s.add(l.source).add(l.target);
     return s;
   });
   // The hovered artist's own threads light at once; only the dimming of everything else waits (hoverFocus).
@@ -275,6 +287,7 @@
         lit: dimLit,
         dim: dimLevel,
         strong,
+        via,
         selected: new Set(selected),
         emphasis: pinnedEnds.size ? new Set([...emphasis, ...pinnedEnds]) : emphasis,
         hoverNode,
@@ -293,7 +306,7 @@
 
   $effect(() => {
     // Redraw whenever anything drawn changes.
-    void [view, lit, strong, dimTarget, emphasis, pinnedEnds, hoverNode, hoverLink, width, height, selected, playing, tween.kind, members, layoutMode, showFaces, faceSet];
+    void [view, lit, strong, via, dimTarget, emphasis, pinnedEnds, hoverNode, hoverLink, width, height, selected, playing, tween.kind, members, layoutMode, showFaces, faceSet];
     requestDraw();
   });
 
@@ -793,7 +806,17 @@
     const songCount = new Set(collabs.flatMap((c) => c.songs.map((s) => s.id))).size;
     const groups = node.members.filter((m) => m.member === node && view.degree.has(m.group)).map((m) => m.group);
     const people = node.members.filter((m) => m.group === node && view.degree.has(m.member)).map((m) => m.member);
-    return { node, collabs, songCount, groups, people };
+    // What each of those groups did with others: shown under the artist's own collaborations.
+    const viaGroups = groups
+      .map((group) => ({
+        group,
+        collabs: group.links
+          .filter((l) => view.linkSongs.has(l) && other(l, group) !== node)
+          .map((l) => ({ node: other(l, group), songs: l.songs.filter((s) => s.t >= start && s.t < end) }))
+          .sort((a, b) => b.songs.length - a.songs.length || a.node.name.localeCompare(b.node.name)),
+      }))
+      .filter((v) => v.collabs.length);
+    return { node, collabs, songCount, groups, people, viaGroups };
   });
 
   const hoverStats = $derived(nodeStats(hoverNode));
@@ -854,7 +877,14 @@
       const ms = hoverNode.members.filter((m) => shownMembers.has(m));
       const groups = ms.filter((m) => m.member === hoverNode).map((m) => m.group.name);
       const memberNames = ms.filter((m) => m.group === hoverNode).map((m) => m.member.name);
-      return { kind: 'node' as const, node: hoverNode, count: collabs.length, withFace, names, groups, memberNames };
+      const viaGroups = ms
+        .filter((m) => m.member === hoverNode)
+        .map((m) => ({
+          name: m.group.name,
+          names: m.group.links.filter((l) => view.linkSongs.has(l) && other(l, m.group) !== hoverNode).map((l) => other(l, m.group).name),
+        }))
+        .filter((v) => v.names.length);
+      return { kind: 'node' as const, node: hoverNode, count: collabs.length, withFace, names, groups, memberNames, viaGroups };
     }
     if (hoverLink) {
       const songs = hoverLink.songs.filter((s) => s.t >= start && s.t < end);
@@ -945,6 +975,17 @@
           </li>
         {/each}
       </ul>
+      {#each detail.viaGroups as v (v.group.id)}
+        <div class="member via">As part of <button class="link" onclick={() => addArtist(v.group)}>{v.group.name}</button></div>
+        <ul>
+          {#each v.collabs as c (c.node.id)}
+            <li>
+              {#snippet who()}<button class="link" onclick={() => addArtist(c.node)}>{c.node.name}</button>{/snippet}
+              {@render pair(who, c.songs)}
+            </li>
+          {/each}
+        </ul>
+      {/each}
     </aside>
   {/if}
 
@@ -1010,6 +1051,9 @@
         {#if hoverInfo.names.length}
           <div class="names">{hoverInfo.withFace.length ? 'and ' : ''}{hoverInfo.names.join(', ')}</div>
         {/if}
+        {#each hoverInfo.viaGroups as v (v.name)}
+          <div class="member">As part of {v.name}: {v.names.join(', ')}</div>
+        {/each}
       {:else}
         {#snippet who()}<strong>{hoverInfo.link.source.name} × {hoverInfo.link.target.name}</strong>{/snippet}
         {@render pair(who, hoverInfo.songs, true, 6)}
@@ -1353,6 +1397,12 @@
   .detail .member {
     margin-top: 4px;
     color: rgb(150, 230, 215);
+  }
+  .detail .member.via {
+    margin-top: 14px;
+  }
+  .detail .member.via + ul {
+    margin-top: 4px;
   }
   .top {
     color: #ffe2a8;

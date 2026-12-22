@@ -24,6 +24,8 @@ export interface FrameState {
   dim: number;
   /** Links drawn brightest (between selected artists, or around the hovered one). */
   strong: Set<GLink> | null;
+  /** Threads of the groups a focused artist belongs to: lit in the tether's colour, less bright than `strong`. */
+  via: Set<GLink>;
   selected: Set<GNode>;
   /** Artists a story points at: labelled and ringed like selected ones, without the gold core. */
   emphasis: Set<GNode>;
@@ -165,8 +167,11 @@ export class Renderer {
         a = 1;
         width += 1;
       }
-      if (!isStrong && l !== f.hoverLink) a *= tone;
-      ctx.strokeStyle = isStrong || l === f.hoverLink ? `rgba(255,214,140,${a})` : `rgba(170,185,255,${a})`;
+      const isVia = !isStrong && l !== f.hoverLink && f.via.has(l);
+      if (isVia) a = Math.max(a, 0.6);
+      else if (!isStrong && l !== f.hoverLink) a *= tone;
+      ctx.strokeStyle =
+        isStrong || l === f.hoverLink ? `rgba(255,214,140,${a})` : isVia ? `rgba(150,230,215,${a})` : `rgba(170,185,255,${a})`;
       ctx.lineWidth = width * linkZoom(k);
       const [cx, cy] = controlPoint(l);
       let a0 = l.source, a1 = l.target;
