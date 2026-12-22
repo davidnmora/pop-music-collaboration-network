@@ -653,8 +653,8 @@
       const d = Math.hypot(near.x * transform.k + transform.x - px, near.y * transform.k + transform.y - py);
       if (d <= Math.max(8, r + 4)) return { node: near, link: null };
     }
-    // Of the threads under the pointer, the one drawn on top: highlighted over plain, thicker over thinner (as
-    // the renderer orders them), the nearest on a tie. A thread is under the pointer within its half-width plus a
+    // Of the threads under the pointer, dimmed ones included, the one drawn on top: highlighted over lit over
+    // dimmed, thicker over thinner (as the renderer orders them), the nearest on a tie. A thread is under the pointer within its half-width plus a
     // little, and never less than 5 px, so hairlines stay easy to hit.
     let best: GLink | null = null;
     let bestKey = -1;
@@ -662,12 +662,11 @@
     const zoom = linkZoom(transform.k);
     for (const l of view.links) {
       const isStrong = strong?.has(l) ?? false;
-      if (lit && !(isStrong || (lit.has(l.source) && lit.has(l.target)))) continue;
       const songs = view.linkSongs.get(l)!;
       const reach = Math.max(5, (linkWidth(songs) * zoom) / 2 + 2);
       const d = distToLink(l, px, py, transform);
       if (d > reach) continue;
-      const key = linkDrawKey(songs, isStrong);
+      const key = linkDrawKey(songs, isStrong, !!lit && !(lit.has(l.source) && lit.has(l.target)));
       if (key > bestKey || (key === bestKey && d < bestD)) {
         best = l;
         bestKey = key;
@@ -753,12 +752,15 @@
     if (selectedLinks.length) selectedLinks = [];
   }
 
-  /** A click on a thread selects it, or deselects it; one between two selected artists deselects them too. */
+  /** A click on a selected thread (picked itself, or between two selected artists) deselects it and whichever of
+   * its artists are selected; on any other thread it selects it. */
   function toggleLink(l: GLink) {
-    if (selected.includes(l.source) && selected.includes(l.target)) {
-      selected = selected.filter((n) => n !== l.source && n !== l.target);
+    const both = selected.includes(l.source) && selected.includes(l.target);
+    if (selectedLinks.includes(l) || both) {
       selectedLinks = selectedLinks.filter((s) => s !== l);
-    } else selectedLinks = selectedLinks.includes(l) ? selectedLinks.filter((s) => s !== l) : [...selectedLinks, l];
+      if (selected.includes(l.source) || selected.includes(l.target))
+        selected = selected.filter((n) => n !== l.source && n !== l.target);
+    } else selectedLinks = [...selectedLinks, l];
   }
 
   function hoverFromRankings(n: GNode | null) {
