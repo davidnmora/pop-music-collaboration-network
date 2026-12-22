@@ -178,7 +178,7 @@ export const STORIES: Story[] = [
       {
         title: 'The 2010s: Nicki Minaj',
         text: [
-          'Nicki Minaj shares hits with 34 different artists in ten years and is on 16.6% of the shortest chains (betweenness centrality), the highest share anyone reaches in any decade.',
+          'Nicki Minaj shares hits with 34 different artists in ten years and is on 16.5% of the shortest chains (betweenness centrality), the highest share anyone reaches in any decade.',
           'Lil Wayne is second, and Justin Bieber third, with collaborators from Ed Sheeran and Dan + Shay to Daddy Yankee and Skrillex.',
         ],
         era: [2010, 2020],

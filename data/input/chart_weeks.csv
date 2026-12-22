@@ -177,7 +177,6 @@ chart_date,source
 1961-12-09,main
 1961-12-16,main
 1961-12-23,main
-1961-12-30,main
 1962-01-06,main
 1962-01-13,main
 1962-01-20,main
@@ -3100,6 +3099,7 @@ chart_date,source
 2017-12-16,main
 2017-12-23,main
 2017-12-30,main
+2018-01-03,override
 2018-01-06,main
 2018-01-13,main
 2018-01-20,main

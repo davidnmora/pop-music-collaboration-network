@@ -3032,6 +3032,8 @@ Eminem & White Gold,Eminem,0,lead,ai x2,Habits,2024-07-27,eminem,0
 Eminem & White Gold,White Gold,1,co-lead,ai x2,Habits,2024-07-27,white-gold,0
 Eminem Featuring Beyonce,Eminem,0,lead,ai x2,Walk On Water,2017-12-02,eminem,0
 Eminem Featuring Beyonce,Beyonce,1,featured,ai x2,Walk On Water,2017-12-02,beyonce,0
+Eminem Featuring Ed Sheeran,Eminem,0,lead,ai x2,River,2018-01-03,eminem,0
+Eminem Featuring Ed Sheeran,Ed Sheeran,1,featured,ai x2,River,2018-01-03,ed-sheeran,0
 Eminem Featuring Joyner Lucas,Eminem,0,lead,ai x2 + seed,Lucky You,2018-09-15,eminem,0
 Eminem Featuring Joyner Lucas,Joyner Lucas,1,featured,ai x2 + seed,Lucky You,2018-09-15,joyner-lucas,0
 Eminem Featuring Juice WRLD,Eminem,0,lead,ai x2 + seed,Godzilla,2020-02-01,eminem,0
@@ -3836,9 +3838,11 @@ Hanson,Hanson,0,lead,rule,I Will Come To You,1997-11-29,hanson,0
 Hanson,Hanson,0,lead,rule,This Time Around,2000-04-22,hanson,0
 Harold Faltermeyer,Harold Faltermeyer,0,lead,rule,Axel F,1985-03-30,harold-faltermeyer,0
 Harold Melvin And The Blue Notes,Harold Melvin,0,lead,ai adjudicated,If You Don't Know Me By Now,1972-09-30,harold-melvin,0
+Harold Melvin And The Blue Notes,Harold Melvin,0,lead,ai adjudicated,The Love I Lost (Part 1),1973-09-29,harold-melvin,0
 Harold Melvin And The Blue Notes,Harold Melvin,0,lead,ai adjudicated,Bad Luck (Part 1),1975-03-22,harold-melvin,0
 Harold Melvin And The Blue Notes,Harold Melvin,0,lead,ai adjudicated,Wake Up Everybody (Part 1),1975-11-22,harold-melvin,0
 Harold Melvin And The Blue Notes,The Blue Notes,1,own band,ai adjudicated,If You Don't Know Me By Now,1972-09-30,the-blue-notes,0
+Harold Melvin And The Blue Notes,The Blue Notes,1,own band,ai adjudicated,The Love I Lost (Part 1),1973-09-29,the-blue-notes,0
 Harold Melvin And The Blue Notes,The Blue Notes,1,own band,ai adjudicated,Bad Luck (Part 1),1975-03-22,the-blue-notes,0
 Harold Melvin And The Blue Notes,The Blue Notes,1,own band,ai adjudicated,Wake Up Everybody (Part 1),1975-11-22,the-blue-notes,0
 Harpers Bizarre,Harpers Bizarre,0,lead,rule,The 59th Street Bridge Song (Feelin' Groovy),1967-02-18,harpers-bizarre,0
@@ -8299,7 +8303,7 @@ Steely Dan,Steely Dan,0,lead,rule,Do It Again,1972-11-18,steely-dan,0
 Steely Dan,Steely Dan,0,lead,rule,Reeling In The Years,1973-03-10,steely-dan,0
 Steely Dan,Steely Dan,0,lead,rule,Rikki Don't Lose That Number,1974-05-11,steely-dan,0
 Steely Dan,Steely Dan,0,lead,rule,Peg,1977-11-19,steely-dan,0
-Steely Dan,Steely Dan,0,lead,rule,Deacon Blues,1978-04-29,steely-dan,0
+Steely Dan,Steely Dan,0,lead,rule,Deacon Blues,1978-04-01,steely-dan,0
 Steely Dan,Steely Dan,0,lead,rule,Hey Nineteen,1980-11-29,steely-dan,0
 Stella Lefty,Stella Lefty,0,lead,rule,Boston,2026-04-18,stella-lefty,0
 "Stephanie Beatriz, Olga Merediz & Encanto Cast",Stephanie Beatriz,0,lead,ai x2,The Family Madrigal,2022-01-15,stephanie-beatriz,0
@@ -8680,7 +8684,6 @@ Technotronic Featuring Felly,Technotronic,0,lead,ai x2 + seed,Pump Up The Jam,19
 Technotronic Featuring Felly,Felly,1,featured,ai x2 + seed,Pump Up The Jam,1989-10-14,felly,0
 Technotronic Featuring Ya Kid K,Technotronic,0,lead,ai x2 + seed,Move This,1992-06-13,technotronic,0
 Technotronic Featuring Ya Kid K,Ya Kid K,1,featured,ai x2 + seed,Move This,1992-06-13,ya-kid-k,0
-Teddy Pendergrass,Teddy Pendergrass,0,lead,rule,The Whole Town's Laughing At Me,1973-09-29,teddy-pendergrass,0
 Teddy Swims,Teddy Swims,0,lead,rule,Lose Control,2023-08-26,teddy-swims,0
 Teena Marie,Teena Marie,0,lead,rule,Lover Girl,1984-12-15,teena-marie,0
 Terence Trent D'Arby,Terence Trent D'Arby,0,lead,rule,Wishing Well,1988-01-16,terence-trent-d-arby,0
@@ -9538,7 +9541,7 @@ The Secrets,The Secrets,0,lead,rule,The Boy Next Door,1963-11-09,the-secrets,0
 The Seekers,The Seekers,0,lead,rule,I'll Never Find Another You,1965-03-27,the-seekers,0
 The Seekers,The Seekers,0,lead,rule,A World Of Our Own,1965-05-29,the-seekers,0
 The Seekers,The Seekers,0,lead,rule,Georgy Girl,1966-12-03,the-seekers,0
-The Sensations,The Sensations,0,lead,rule,Let Me In,1961-12-30,the-sensations,0
+The Sensations,The Sensations,0,lead,rule,Let Me In,1962-01-06,the-sensations,0
 The Serendipity Singers,The Serendipity Singers,0,lead,rule,Don't Let The Rain Come Down (Crooked Little Man),1964-02-29,the-serendipity-singers,0
 The Shangri-Las,The Shangri-Las,0,lead,rule,Remember (Walkin' in the Sand),1964-08-22,the-shangri-las,0
 The Shangri-Las,The Shangri-Las,0,lead,rule,Leader Of The Pack,1964-10-10,the-shangri-las,0
