@@ -189,7 +189,7 @@ export const STORIES: Story[] = [
       {
         title: 'The 2020s: Drake',
         text: [
-          'So far this decade the center is Drake, with 30 distinct collaborators, almost twice as many as anyone else (Travis Scott and Kendrick Lamar have 16), and 15.5% of the shortest chains (betweenness centrality).',
+          'So far this decade the center is Drake, with 30 distinct collaborators, almost twice as many as anyone else (Travis Scott and Kendrick Lamar have 16), and 14.9% of the shortest chains (betweenness centrality).',
           'Next as go-betweens are The Weeknd and Post Malone. They have fewer collaborators, 11 and 8, but theirs are spread across parts of the network that are otherwise far apart.',
         ],
         era: [2020, 2027],
@@ -201,7 +201,7 @@ export const STORIES: Story[] = [
         title: 'So who is at the center?',
         text: [
           'Over the whole history, Lil Wayne: 59 distinct collaborators, the top go-between (betweenness centrality) and the closest to everyone else (harmonic closeness centrality). Nicki Minaj and Drake follow, and Drake has by far the most shared hits, 90.',
-          'Today 630 of 1,094 artists, 58%, are joined in one cluster (connected component) that did not exist before the late 1990s. Open Rankings to see where anyone stands, in any era.',
+          'Today 630 of 1,098 artists, 57%, are joined in one cluster (connected component) that did not exist before the late 1990s. Open Rankings to see where anyone stands, in any era.',
         ],
         era: [1958, 2027],
         highlight: ['lil-wayne', 'nicki-minaj', 'drake'],
