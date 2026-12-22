@@ -3,7 +3,7 @@
 Turn Billboard Hot 100 history into a graph of who has collaborated with whom, and make that graph beautiful to watch
 grow: a night sky you can wind forward, where artists are stars and collaborations are threads of light.
 
-What is built and what is next is in [PROGRESS.md](PROGRESS.md); how to run and rebuild is in [README.md](README.md).
+How to run, rebuild and find your way around the code is in [README.md](README.md).
 
 ## Decisions
 
@@ -24,6 +24,28 @@ Signed off by David on 2026-12-20.
 8. **Positions are computed in advance**, never simulated in the browser: yearly keyframes plus a fixed final layout,
    so the same date always looks the same.
 9. **The site is published on GitHub Pages.**
+
+## Rules settled later
+
+These refine the decisions above and are already applied in the data and the site.
+
+- A person billed with their band is split ("Gerry And The Pacemakers" is Gerry + The Pacemakers, own band), unless the
+  first part is not a person ("Hootie & The Blowfish"). Unnamed backing units ("His Orchestra") are dropped.
+- A component whose links all come from one billing of a person with their own band is dropped (91 groups). One-off
+  duets between independent acts ("Brandy & Monica") stay.
+- Credits listing alternate versions ("X Featuring A Or B") link only acts on the same version (the `version` column of `credit_artists_top{N}.csv`, set in the private repo).
+- Roles set per credit where they differ: Timbaland is producer/DJ on "Apologize" and a performer elsewhere; Moby
+  and Justice are performers.
+- Membership of a charity ensemble counts for those who sang on the record (Artists For Puerto Rico); a guest billed
+  as "featuring" is not a member (Jonathan Groff / Glee Cast, Mase / The Family).
+- Motion: a strong pull toward the final layout, so the picture stays stable; early decades sit as a ring around
+  the centre that the 2000s fill later. David likes it as is.
+- Labels (2026-12-20, David): anchors are the most charted artists present, taken in turn from each decade their
+  chart career centres on (`chartYear`), in larger type with a short name where one exists ("Elvis", "MJ"); they get
+  the first pick of places, leader lines if pushed out, and (only the 7 most popular, in gold) a pin at the screen edge when off screen. Smaller artists
+  are labelled only when significant now (collaborators in the era, weighted to the last two years) and only where
+  they fit. Labels hug the star or head (2026-12-21). "Distinct collaborators" is the one measure shown without its
+  technical name (degree). The artist panel has no stats table. Short names live in the data repo (`artists/data/curated/short_names.csv`).
 
 ## Next: optional polish
 
