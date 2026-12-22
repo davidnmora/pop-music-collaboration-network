@@ -422,10 +422,12 @@ export class Renderer {
     const recent = (n: GNode) => countInRange(n.times, view.end - 2, view.end);
     const score = (n: GNode) => view.degree.get(n)! * (1 + recent(n));
     const anchorSet = new Set(anchors);
+    // Zoomed in there is room, so minor artists get names too wherever they fit (still most significant first).
+    const minScore = k >= 2.5 ? 0 : k >= 1.6 ? 2 : 3;
     const rest = view.nodes
       .filter((n) => !anchorSet.has(n) && !must.includes(n) && (visible(n) || !hideUnlit) && onScreen(n))
       .map((n) => [n, score(n)] as const)
-      .filter(([, s]) => s >= 3)
+      .filter(([, s]) => s >= minScore)
       .sort((a, b) => b[1] - a[1] || (a[0].id < b[0].id ? -1 : 1));
     // Zoomed out the small names are hard to read, so far fewer of them.
     const budget = Math.round((k >= 1 ? 6 + 14 * k * k : 20 * k * k) * screen * screen);
