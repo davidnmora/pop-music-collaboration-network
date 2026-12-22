@@ -730,7 +730,7 @@
     const m = METRICS.find((x) => x.key === key)!;
     const st = stats;
     return {
-      label: m.label,
+      label: m.label + (m.stat ? ` (${m.stat})` : ''),
       term: m.term,
       rows: st.top[key].slice(0, 3).map((n) => ({ name: n.name, value: m.format(st.byNode.get(n)![key]) })),
     };
@@ -832,7 +832,7 @@
           <tbody>
             {#each METRICS as m (m.key)}
               <tr title="{m.blurb}. {m.term}.">
-                <th scope="row">{m.label}</th>
+                <th scope="row">{m.label}{#if m.stat}<span class="stat"> ({m.stat})</span>{/if}</th>
                 <td class="v">{m.format(detailStats[m.key])}</td>
                 <td class={['r', { top: detailStats.rank[m.key] <= 10 }]}>#{detailStats.rank[m.key]} of {stats.n.toLocaleString('en-US')}</td>
               </tr>
@@ -840,8 +840,8 @@
           </tbody>
         </table>
         <div class="cluster">
-          {#if detailStats.cluster === stats.largest}In the largest cluster, {detailStats.cluster.toLocaleString('en-US')} artists{:else}In a
-            cluster of {detailStats.cluster.toLocaleString('en-US')} artist{detailStats.cluster === 1 ? '' : 's'}{/if}
+          {#if detailStats.cluster === stats.largest}In the largest cluster (connected component), {detailStats.cluster.toLocaleString('en-US')} artists{:else}In a
+            cluster (connected component) of {detailStats.cluster.toLocaleString('en-US')} artist{detailStats.cluster === 1 ? '' : 's'}{/if}
         </div>
       {/if}
       {#if detail.groups.length}
@@ -915,7 +915,7 @@
         {#if hoverStats && stats}
           <div class="rankline">
             <span class={{ top: hoverStats.rank.collaborators <= 10 }}>#{hoverStats.rank.collaborators}</span> for most
-            collaborators, of {fmt(stats.n)} artists
+            collaborators (degree), of {fmt(stats.n)} artists
           </div>
         {/if}
         <div class="count">
@@ -1275,6 +1275,10 @@
   }
   .detail .stats td.r {
     color: var(--dim);
+  }
+  .detail .stats .stat {
+    font-size: 11px;
+    opacity: 0.75;
   }
   .detail .cluster {
     margin-top: 4px;

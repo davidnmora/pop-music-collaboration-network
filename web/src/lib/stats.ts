@@ -187,10 +187,12 @@ export function eraStats(view: EraView): EraStats {
 
 const count = (v: number) => String(Math.round(v));
 
-export const METRICS: { key: Metric; label: string; blurb: string; term: string; format: (v: number) => string }[] = [
+/** `stat`: the exact graph-statistics name, shown in parentheses after a plain label; absent when the label is it. */
+export const METRICS: { key: Metric; label: string; stat?: string; blurb: string; term: string; format: (v: number) => string }[] = [
   {
     key: 'collaborators',
     label: 'Collaborators',
+    stat: 'degree',
     blurb: 'Artists they shared a billing with',
     term: 'Degree: the number of distinct artists linked to this one',
     format: count,
@@ -205,6 +207,7 @@ export const METRICS: { key: Metric; label: string; blurb: string; term: string;
   {
     key: 'bridge',
     label: 'Go-between',
+    stat: 'betweenness centrality',
     blurb: 'How often the shortest chain of collaborations between two other artists runs through them',
     term: 'Betweenness centrality (normalized, unweighted): the share of shortest paths between pairs of other artists that pass through this one',
     format: (v) => (v < 0.0005 ? '0%' : `${(v * 100).toFixed(1)}%`),
@@ -212,6 +215,7 @@ export const METRICS: { key: Metric; label: string; blurb: string; term: string;
   {
     key: 'reach',
     label: 'Closeness',
+    stat: 'harmonic closeness centrality',
     blurb: 'How few collaboration steps separate them from everyone else (0 to 100)',
     term: 'Harmonic closeness centrality (normalized): the mean of 1 / distance to every other artist in the era, unreachable artists counting 0',
     format: (v) => String(Math.round(v * 100)),

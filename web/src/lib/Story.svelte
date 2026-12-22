@@ -46,7 +46,7 @@
   </div>
   {#if ranking && ranking.rows.length}
     <div class="ranking" title={ranking.term}>
-      <span class="label">Top by {ranking.label.toLowerCase()}:</span>
+      <span class="label">Top by {ranking.label.charAt(0).toLowerCase() + ranking.label.slice(1)}:</span>
       {#each ranking.rows as r, i (r.name)}<span class="r"><span class="n">{i + 1}.</span> {r.name} <span class="v">{r.value}</span></span>{/each}
     </div>
   {/if}
