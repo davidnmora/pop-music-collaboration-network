@@ -184,6 +184,14 @@
     const among = selected.length < 2 ? [] : view.links.filter((l) => f.has(l.source) && f.has(l.target));
     return [...pinned, ...among.filter((l) => !pinned.includes(l))];
   });
+  /** Two or more artists are selected but none of them collaborated (in the era): the panel says so, naming them. */
+  const noneBetween = $derived.by(() => {
+    if (!view || selected.length < 2) return null;
+    const f = new Set(selected);
+    if (view.links.some((l) => f.has(l.source) && f.has(l.target))) return null;
+    const names = selected.map((n) => n.name);
+    return names.length === 2 ? names.join(' and ') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+  });
 
   // A selection or a story dims the rest fully; a hover alone, only half as much. The level eases in the draw loop.
   const dimTarget = $derived(lit === null ? 0 : selected.length || pinned.length || emphasis.size || storyCluster ? 1 : 0.65);
@@ -955,9 +963,12 @@
         faces={faceIds}
       />
     {/if}
-    {#if betweenLinks.length}
+    {#if betweenLinks.length || noneBetween}
       <aside class="between" aria-label="Between selected artists">
         <h2>{pinned.length ? 'Selected collaborations' : 'Between selected artists'}</h2>
+        {#if noneBetween}
+          <p class="none">No collaborations between {noneBetween}{eraNote}.</p>
+        {/if}
         <ul>
           {#each betweenLinks as l (l.source.id + l.target.id)}
             <li>
@@ -1316,6 +1327,9 @@
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  .between .none {
+    margin: 0 0 6px;
   }
   .between li {
     margin-bottom: 8px;
