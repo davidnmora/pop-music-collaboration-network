@@ -1,7 +1,8 @@
 // Layouts of the graph, all deterministic (d3-force seeds its own random source).
 //
 // 1. Fixed: one layout of the whole graph, public/data/layout.json { width, height, positions }.
-//    Membership links pull gently, so members sit near their groups without counting as collaborations.
+//    Membership links pull harder than any collaboration (stiff, short springs), so members sit beside their
+//    groups without counting as collaborations.
 // 2. Moving: one keyframe per year boundary. Keyframe k holds positions for an era ending at years[k]:
 //    every artist with a collaboration dated before it. Each starts from the previous keyframe, is pulled gently
 //    toward the fixed layout and pays a penalty for moving. Written to public/data/layout.bin as Int16 pairs
@@ -31,12 +32,6 @@ const links = graph.links.map((l) => ({
 }));
 const members = graph.membership.map((m) => ({ source: m.member, target: m.group }));
 
-// Collaboration components alone: a tether that joins two of them pulls harder, so an island sits by its group.
-const collabParent = new Map(nodes.map((n) => [n.id, n.id]));
-const cfind = (x) => (collabParent.get(x) === x ? x : (collabParent.set(x, cfind(collabParent.get(x))), collabParent.get(x)));
-for (const l of links) collabParent.set(cfind(l.source), cfind(l.target));
-for (const m of members) m.bridge = cfind(m.source) !== cfind(m.target);
-
 // Component sizes, so small islands are held near the main cluster instead of drifting away.
 const parent = new Map(nodes.map((n) => [n.id, n.id]));
 const find = (x) => (parent.get(x) === x ? x : (parent.set(x, find(parent.get(x))), parent.get(x)));
@@ -46,8 +41,11 @@ for (const n of nodes) compSize.set(find(n.id), (compSize.get(find(n.id)) ?? 0) 
 for (const n of nodes) n.comp = compSize.get(find(n.id));
 
 const linkDistance = (l) => 18 + 4 / l.w;
-const memberDistance = (m) => (m.bridge ? 30 : 40);
-const memberStrength = (m) => (m.bridge ? 0.5 : 0.08);
+// Membership springs are shorter than a collaboration's and solved several times a tick, which makes them stiff:
+// a member with many collaborations elsewhere (Paul McCartney) still ends up beside the group.
+const MEMBER_DISTANCE = 14;
+const MEMBER_ITERATIONS = 10;
+const memberForce = (ms) => forceLink(ms).id((d) => d.id).distance(MEMBER_DISTANCE).strength(1).iterations(MEMBER_ITERATIONS);
 const charge = (d) => -30 - 4 * Math.sqrt(d.deg);
 const radius = (d) => 3 + Math.sqrt(d.deg) * 1.5;
 const centre = (d) => (d.comp > 50 ? 0.03 : 0.08);
@@ -56,7 +54,7 @@ const centre = (d) => (d.comp > 50 ? 0.03 : 0.08);
 
 const sim = forceSimulation(nodes)
   .force('link', forceLink(links.map((l) => ({ ...l }))).id((d) => d.id).distance(linkDistance).strength(0.7))
-  .force('member', forceLink(members.map((m) => ({ ...m }))).id((d) => d.id).distance(memberDistance).strength(memberStrength))
+  .force('member', memberForce(members.map((m) => ({ ...m }))))
   .force('charge', forceManyBody().strength(charge).distanceMax(400))
   .force('collide', forceCollide(radius))
   .force('x', forceX(0).strength(centre))
@@ -145,7 +143,7 @@ for (const e of years) {
   const ms = members.filter((m) => presentSet.has(m.source) && presentSet.has(m.target)).map((m) => ({ ...m }));
   const s = forceSimulation(simNodes)
     .force('link', forceLink(ls).id((d) => d.id).distance(linkDistance).strength(0.7))
-    .force('member', forceLink(ms).id((d) => d.id).distance(memberDistance).strength(memberStrength))
+    .force('member', memberForce(ms))
     .force('charge', forceManyBody().strength(charge).distanceMax(400))
     .force('collide', forceCollide(radius))
     // The same centre pull as the fixed layout, so that layout is also where the last keyframe comes to rest.

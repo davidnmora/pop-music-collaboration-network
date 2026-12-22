@@ -38,7 +38,6 @@
   let mode = $state<'grow' | 'drift'>('grow');
   /** Play speed, in years per second. */
   let speed = $state(DEFAULT_SPEED);
-  let showMembers = $state(true);
   /** Draw artists who have a photo as their head instead of a star. */
   let showFaces = $state(false);
   let faceSet = $state.raw<FaceSet | null>(null);
@@ -114,7 +113,7 @@
 
   // Membership tethers between artists present in the era.
   const members = $derived<GMember[]>(
-    graph && view && showMembers
+    graph && view
       ? graph.membership.filter((m) => view.degree.has(m.member) && view.degree.has(m.group))
       : [],
   );
@@ -376,7 +375,6 @@
       ),
     ];
     if (q.get('layout') === 'fixed') layoutMode = 'fixed';
-    if (q.get('members') === '0') showMembers = false;
     if (q.get('faces') === '1') showFaces = true;
     if (q.get('mode') === 'drift') mode = 'drift';
     const sp = Number(q.get('speed'));
@@ -386,7 +384,7 @@
       showRankings = true;
       rankMetric = rk.key;
     }
-    return [...q.keys()].some((k) => ['from', 'to', 'a', 'c', 'layout', 'members', 'faces', 'mode', 'speed', 'rank', 'story'].includes(k));
+    return [...q.keys()].some((k) => ['from', 'to', 'a', 'c', 'layout', 'faces', 'mode', 'speed', 'rank', 'story'].includes(k));
   }
 
   let urlTimer: ReturnType<typeof setTimeout>;
@@ -406,7 +404,6 @@
       if (showRankings) q.set('rank', rankMetric);
     }
     if (layoutMode === 'fixed') q.set('layout', 'fixed');
-    if (!showMembers) q.set('members', '0');
     if (showFaces) q.set('faces', '1');
     if (mode === 'drift') q.set('mode', 'drift');
     if (speed !== DEFAULT_SPEED) q.set('speed', String(speed));
@@ -1101,13 +1098,6 @@
         >
         {#if optionsOpen}
           <div class="menu" id="options-menu" role="group" aria-label="Options">
-            <label class="check">
-              <input type="checkbox" bind:checked={showMembers} />
-              <span>
-                Draw group membership links
-                <small>Dotted lines from a group to its members. They are not collaborations.</small>
-              </span>
-            </label>
             <label class="check">
               <input type="checkbox" bind:checked={showFaces} />
               <span>

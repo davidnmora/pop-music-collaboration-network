@@ -12,7 +12,8 @@ Signed off by David on 2026-12-20.
 1. **Every shared billing is a collaboration, at the finest level.** "Paul McCartney And Wings" links Paul McCartney
    and Wings, with the role "own band".
 2. **Group membership is a second kind of link.** It only joins artists already in the graph, is drawn as a dotted
-   tether that can be switched off, and never counts as a collaboration.
+   tether, and never counts as a collaboration. It pulls harder in the layout than any collaboration, so members sit
+   beside their groups (2026-12-21, David); the tether is always drawn.
 3. **Fixed duos are one node** (Daryl Hall & John Oates). A member later billed alone is a separate node, linked by membership.
 4. **A link dates from the credit's first week anywhere on the Hot 100.**
 5. **Only what the Billboard credit says.** Producers and DJs named in a credit (Metro Boomin, DJ Khaled) are kept with

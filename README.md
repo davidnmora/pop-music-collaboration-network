@@ -40,7 +40,7 @@ To try a production build: `npm run build` writes static files to `web/dist`, an
 
 In the app: press space or ▶ to play, drag the timeline handles to pick an era, search for artists, click stars to
 select them, hover one for its network stats, open **Rankings** for the most central artists of the era, **Story** for a
-guided walk, **Faces** to show photo cut-outs where there are any, use **Members** to show or hide group membership, and **Moving / Fixed** to let artists move through
+guided walk, **Faces** to show photo cut-outs where there are any, and **Moving / Fixed** to let artists move through
 the years or keep each in its final place.
 
 ## Rebuild the graph
@@ -79,7 +79,7 @@ answers live there too.
 - Hits vs collaborators: `web/src/lib/Scatter.svelte`, a log-log plot for the era (faces where there is one); click selects.
 - Face ids (`loadFaceIds`) load at start for the tooltip, search and detail panel, whatever the Faces switch says.
 - Deploy: `.github/workflows/pages.yml` builds `web/` from the committed data and publishes it; no Python in CI.
-- URL state: `from`, `to`, `a` (artist ids), `layout=fixed`, `members=0`, `mode=drift`, `speed` (years per second: 2, 5 or 10), `rank=<metric>`, `story=<id>` + `step=<n>`, `faces=1`; any of them skips the opening.
+- URL state: `from`, `to`, `a` (artist ids), `layout=fixed`, `mode=drift`, `speed` (years per second: 2, 5 or 10), `rank=<metric>`, `story=<id>` + `step=<n>`, `faces=1`; any of them skips the opening.
 - Credits, artists and membership are no longer built here: `foundational-billboard-hits-data` `make network` writes `data/input/`. A rebuild from it was byte-identical to before the move (graph.json md5 bde3855f…, layout.json 21e6b9aa…).
 - Python 3.9 in `.venv`; Node 20 in `web/` (TypeScript pinned to 5 for svelte-check).
 - `graph.json`: `nodes` (id, name, billedNames, type, gender, firstCollab, lastCollab, collaborators, collabSongs, hits (debut dates of all Top N hits, solo included),

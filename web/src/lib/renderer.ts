@@ -29,7 +29,7 @@ export interface FrameState {
   emphasis: Set<GNode>;
   hoverNode: GNode | null;
   hoverLink: GLink | null;
-  /** Membership tethers to draw (both artists present in the era), or empty when switched off. */
+  /** Membership tethers to draw (both artists present in the era). */
   members: GMember[];
   /** Screen boxes kept clear of labels (title, year, controls), in CSS px: [x0, y0, x1, y1]. */
   avoid: Box[];
