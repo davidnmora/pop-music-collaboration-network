@@ -42,7 +42,7 @@ export const STORIES: Story[] = [
       {
         title: 'A sky of duets',
         text: [
-          'Through the 1960s, sharing a billing on a hit is rare, and it mostly happens once. By the end of 1969 there are 91 artists here in 39 separate clusters (connected components), and no cluster holds more than four.',
+          'Through the 1960s, sharing a billing on a hit is rare, and it mostly happens once. By the end of 1969 there are 99 artists here in 43 separate clusters (connected components), and no cluster holds more than four.',
           'There is nothing to be at the center of yet.',
         ],
         era: [1958, 1970],
@@ -117,7 +117,7 @@ export const STORIES: Story[] = [
         title: 'Measuring the middle: the go-between',
         text: [
           'By the end of 2004 a third of all artists sit in one connected cluster. Now "center" can be measured: take every pair of artists, find the shortest chain of collaborations between them, and count how often someone is on it (betweenness centrality).',
-          'Diddy is on 5.6% of those chains, ahead of R. Kelly at 3.6%. He also has the most distinct collaborators, 22.',
+          'Diddy is on 5.5% of those chains, ahead of R. Kelly at 3.5%. He also has the most distinct collaborators, 22.',
         ],
         era: [1958, 2005],
         playFrom: 2003,
@@ -158,8 +158,8 @@ export const STORIES: Story[] = [
       {
         title: 'More than half in one cluster',
         text: [
-          'By the end of 2017, 457 of the 904 artists in the collaboration network so far, just over half, are joined in a single cluster (connected component): from any one of them, a chain of shared hits leads to any other.',
-          'The other 447 are spread across 171 small clusters: 118 of them are just a pair of artists, and the next largest holds only 17.',
+          'By the end of 2017, 457 of the 912 artists in the collaboration network so far, just over half, are joined in a single cluster (connected component): from any one of them, a chain of shared hits leads to any other.',
+          'The other 455 are spread across 175 small clusters: 122 of them are just a pair of artists, and the next largest holds only 17.',
         ],
         era: [1958, 2018],
         cluster: true,
@@ -201,7 +201,7 @@ export const STORIES: Story[] = [
         title: 'So who is at the center?',
         text: [
           'Over the whole history, Lil Wayne: 59 distinct collaborators, the top go-between (betweenness centrality) and the closest to everyone else (harmonic closeness centrality). Nicki Minaj and Drake follow, and Drake has by far the most shared hits, 90.',
-          'Today 630 of 1,098 artists, 57%, are joined in one cluster (connected component) that did not exist before the late 1990s. Open Rankings to see where anyone stands, in any era.',
+          'Today 630 of 1,106 artists, 57%, are joined in one cluster (connected component) that did not exist before the late 1990s. Open Rankings to see where anyone stands, in any era.',
         ],
         era: [1958, 2027],
         highlight: ['lil-wayne', 'nicki-minaj', 'drake'],

@@ -442,10 +442,9 @@ Billy & Lillie,Billy & Lillie,0,lead,ai x2
 Billy Bland,Billy Bland,0,lead,rule
 Billy Grammer,Billy Grammer,0,lead,rule
 Billy Idol,Billy Idol,0,lead,rule
-Billy J. Kramer With The Dakotas,Billy J. Kramer,0,lead,ai x2 + seed
-Billy J. Kramer With The Dakotas,The Dakotas,1,own band,ai x2 + seed
-Billy Joe & The Checkmates,Billy Joe,0,lead,ai adjudicated
-Billy Joe & The Checkmates,The Checkmates,1,own band,ai adjudicated
+Billy J. Kramer With The Dakotas,Billy J. Kramer,0,lead,override
+Billy J. Kramer With The Dakotas,The Dakotas,1,backing act,override
+Billy Joe & The Checkmates,Billy Joe & The Checkmates,0,lead,override
 Billy Joe Royal,Billy Joe Royal,0,lead,rule
 Billy Joel,Billy Joel,0,lead,rule
 Billy Ocean,Billy Ocean,0,lead,rule
@@ -1969,8 +1968,8 @@ Irma Thomas,Irma Thomas,0,lead,rule
 "Irv Gotti Presents The Inc. Featuring Ja Rule, Ashanti, Charli Baltimore & Vita",Charli Baltimore,4,featured,override
 "Irv Gotti Presents The Inc. Featuring Ja Rule, Ashanti, Charli Baltimore & Vita",Vita,5,featured,override
 Isaac Hayes,Isaac Hayes,0,lead,rule
-Ivo Robic and The Song-Masters,Ivo Robic,0,lead,ai x2
-Ivo Robic and The Song-Masters,The Song-Masters,1,own band,ai x2
+Ivo Robic and The Song-Masters,Ivo Robic,0,lead,override
+Ivo Robic and The Song-Masters,The Song-Masters,1,backing act,override
 Iyaz,Iyaz,0,lead,rule
 J Balvin & Willy William Featuring Beyonce,J Balvin,0,lead,ai x2 + seed
 J Balvin & Willy William Featuring Beyonce,Willy William,1,co-lead,ai x2 + seed
@@ -2208,8 +2207,7 @@ Jimmy McGriff,Jimmy McGriff,0,lead,rule
 Jimmy Ray,Jimmy Ray,0,lead,rule
 Jimmy Ruffin,Jimmy Ruffin,0,lead,rule
 Jimmy Soul,Jimmy Soul,0,lead,rule
-Jive Bunny & The Mastermixers,Jive Bunny,0,lead,ai x2
-Jive Bunny & The Mastermixers,The Mastermixers,1,own band,ai x2
+Jive Bunny & The Mastermixers,Jive Bunny & The Mastermixers,0,lead,override
 JoJo,JoJo,0,lead,rule
 Joan Baez,Joan Baez,0,lead,rule
 Joan Jett & the Blackhearts,Joan Jett,0,lead,ai x2 + seed
@@ -3550,8 +3548,8 @@ Paul Anka/Odia Coates,Odia Coates,1,co-lead,ai x2
 Paul Carrack,Paul Carrack,0,lead,rule
 Paul Davis,Paul Davis,0,lead,rule
 Paul Evans,Paul Evans,0,lead,rule
-Paul Evans and the Curls,Paul Evans,0,lead,ai x2 + seed
-Paul Evans and the Curls,the Curls,1,own band,ai x2 + seed
+Paul Evans and the Curls,Paul Evans,0,lead,override
+Paul Evans and the Curls,the Curls,1,backing act,override
 Paul Hardcastle,Paul Hardcastle,0,lead,rule
 Paul Mauriat And His Orchestra,Paul Mauriat,0,lead,ai adjudicated
 Paul McCartney,Paul McCartney,0,lead,rule
@@ -3983,8 +3981,8 @@ Roy Hamilton,Roy Hamilton,0,lead,rule
 Roy Head And The Traits,Roy Head,0,lead,ai adjudicated
 Roy Head And The Traits,The Traits,1,own band,ai adjudicated
 Roy Orbison,Roy Orbison,0,lead,rule
-Roy Orbison And The Candy Men,Roy Orbison,0,lead,ai x2 + seed
-Roy Orbison And The Candy Men,The Candy Men,1,own band,ai x2 + seed
+Roy Orbison And The Candy Men,Roy Orbison,0,lead,override
+Roy Orbison And The Candy Men,The Candy Men,1,backing act,override
 Royal Philharmonic Orchestra,Royal Philharmonic Orchestra,0,lead,rule
 Ruben Studdard,Ruben Studdard,0,lead,rule
 Ruby And The Romantics,Ruby,0,lead,ai adjudicated

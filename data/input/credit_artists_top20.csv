@@ -879,12 +879,11 @@ Billy Idol,Billy Idol,0,lead,rule,Eyes Without A Face,1984-05-05,billy-idol,0
 Billy Idol,Billy Idol,0,lead,rule,Mony Mony,1987-09-05,billy-idol,0
 Billy Idol,Billy Idol,0,lead,rule,Sweet Sixteen,1987-04-25,billy-idol,0
 Billy Idol,Billy Idol,0,lead,rule,To Be A Lover,1986-10-04,billy-idol,0
-Billy J. Kramer With The Dakotas,Billy J. Kramer,0,lead,ai x2 + seed,Bad To Me,1964-05-30,billy-j-kramer,0
-Billy J. Kramer With The Dakotas,Billy J. Kramer,0,lead,ai x2 + seed,Little Children,1964-04-18,billy-j-kramer,0
-Billy J. Kramer With The Dakotas,The Dakotas,1,own band,ai x2 + seed,Bad To Me,1964-05-30,the-dakotas,0
-Billy J. Kramer With The Dakotas,The Dakotas,1,own band,ai x2 + seed,Little Children,1964-04-18,the-dakotas,0
-Billy Joe & The Checkmates,Billy Joe,0,lead,ai adjudicated,Percolator (Twist),1962-01-13,billy-joe,0
-Billy Joe & The Checkmates,The Checkmates,1,own band,ai adjudicated,Percolator (Twist),1962-01-13,the-checkmates,0
+Billy J. Kramer With The Dakotas,Billy J. Kramer,0,lead,override,Bad To Me,1964-05-30,billy-j-kramer,0
+Billy J. Kramer With The Dakotas,Billy J. Kramer,0,lead,override,Little Children,1964-04-18,billy-j-kramer,0
+Billy J. Kramer With The Dakotas,The Dakotas,1,backing act,override,Bad To Me,1964-05-30,the-dakotas,0
+Billy J. Kramer With The Dakotas,The Dakotas,1,backing act,override,Little Children,1964-04-18,the-dakotas,0
+Billy Joe & The Checkmates,Billy Joe & The Checkmates,0,lead,override,Percolator (Twist),1962-01-13,billy-joe-the-checkmates,0
 Billy Joe Royal,Billy Joe Royal,0,lead,rule,Cherry Hill Park,1969-10-04,billy-joe-royal,0
 Billy Joe Royal,Billy Joe Royal,0,lead,rule,Down In The Boondocks,1965-07-03,billy-joe-royal,0
 Billy Joe Royal,Billy Joe Royal,0,lead,rule,I Knew You When,1965-09-18,billy-joe-royal,0
@@ -4071,8 +4070,8 @@ Irma Thomas,Irma Thomas,0,lead,rule,Wish Someone Would Care,1964-03-28,irma-thom
 "Irv Gotti Presents The Inc. Featuring Ja Rule, Ashanti, Charli Baltimore & Vita",Vita,5,featured,override,Down 4 U,2002-06-22,vita,0
 Isaac Hayes,Isaac Hayes,0,lead,rule,Don't Let Go,1979-10-27,isaac-hayes,0
 Isaac Hayes,Isaac Hayes,0,lead,rule,Theme From Shaft,1971-10-16,isaac-hayes,0
-Ivo Robic and The Song-Masters,Ivo Robic,0,lead,ai x2,Morgen,1959-08-15,ivo-robic,0
-Ivo Robic and The Song-Masters,The Song-Masters,1,own band,ai x2,Morgen,1959-08-15,the-song-masters,0
+Ivo Robic and The Song-Masters,Ivo Robic,0,lead,override,Morgen,1959-08-15,ivo-robic,0
+Ivo Robic and The Song-Masters,The Song-Masters,1,backing act,override,Morgen,1959-08-15,the-song-masters,0
 Iyaz,Iyaz,0,lead,rule,Replay,2009-09-05,iyaz,0
 J Balvin & Willy William Featuring Beyonce,J Balvin,0,lead,ai x2 + seed,Mi Gente,2017-07-22,j-balvin,0
 J Balvin & Willy William Featuring Beyonce,Willy William,1,co-lead,ai x2 + seed,Mi Gente,2017-07-22,willy-william,0
@@ -4526,8 +4525,7 @@ Jimmy Ruffin,Jimmy Ruffin,0,lead,rule,Hold On To My Love,1980-03-01,jimmy-ruffin
 Jimmy Ruffin,Jimmy Ruffin,0,lead,rule,I've Passed This Way Before,1966-12-03,jimmy-ruffin,0
 Jimmy Ruffin,Jimmy Ruffin,0,lead,rule,What Becomes Of The Brokenhearted,1966-08-20,jimmy-ruffin,0
 Jimmy Soul,Jimmy Soul,0,lead,rule,If You Wanna Be Happy,1963-03-30,jimmy-soul,0
-Jive Bunny & The Mastermixers,Jive Bunny,0,lead,ai x2,Swing The Mood,1989-10-28,jive-bunny,0
-Jive Bunny & The Mastermixers,The Mastermixers,1,own band,ai x2,Swing The Mood,1989-10-28,the-mastermixers,0
+Jive Bunny & The Mastermixers,Jive Bunny & The Mastermixers,0,lead,override,Swing The Mood,1989-10-28,jive-bunny-the-mastermixers,0
 JoJo,JoJo,0,lead,rule,Leave (Get Out),2004-04-10,jojo,0
 JoJo,JoJo,0,lead,rule,Too Little Too Late,2006-09-02,jojo,0
 Joan Baez,Joan Baez,0,lead,rule,The Night They Drove Old Dixie Down,1971-08-14,joan-baez,0
@@ -6969,8 +6967,8 @@ Paul Davis,Paul Davis,0,lead,rule,I Go Crazy,1977-08-27,paul-davis,0
 Paul Davis,Paul Davis,0,lead,rule,Sweet Life,1978-08-26,paul-davis,0
 Paul Evans,Paul Evans,0,lead,rule,Happy-Go-Lucky-Me,1960-04-30,paul-evans,0
 Paul Evans,Paul Evans,0,lead,rule,Midnite Special,1960-01-23,paul-evans,0
-Paul Evans and the Curls,Paul Evans,0,lead,ai x2 + seed,(Seven Little Girls) Sitting In The Back Seat,1959-09-12,paul-evans,0
-Paul Evans and the Curls,the Curls,1,own band,ai x2 + seed,(Seven Little Girls) Sitting In The Back Seat,1959-09-12,the-curls,0
+Paul Evans and the Curls,Paul Evans,0,lead,override,(Seven Little Girls) Sitting In The Back Seat,1959-09-12,paul-evans,0
+Paul Evans and the Curls,the Curls,1,backing act,override,(Seven Little Girls) Sitting In The Back Seat,1959-09-12,the-curls,0
 Paul Hardcastle,Paul Hardcastle,0,lead,rule,19,1985-06-01,paul-hardcastle,0
 Paul Mauriat And His Orchestra,Paul Mauriat,0,lead,ai adjudicated,Love Is Blue (L'amour Est Bleu),1968-01-06,paul-mauriat,0
 Paul McCartney,Paul McCartney,0,lead,rule,Another Day/Oh Woman Oh Why,1971-03-06,paul-mccartney,0
@@ -7798,8 +7796,8 @@ Roy Orbison,Roy Orbison,0,lead,rule,Only The Lonely (Know How I Feel),1960-06-04
 Roy Orbison,Roy Orbison,0,lead,rule,Pretty Paper,1963-12-14,roy-orbison,0
 Roy Orbison,Roy Orbison,0,lead,rule,Running Scared,1961-04-08,roy-orbison,0
 Roy Orbison,Roy Orbison,0,lead,rule,You Got It,1989-01-21,roy-orbison,0
-Roy Orbison And The Candy Men,Roy Orbison,0,lead,ai x2 + seed,"Oh, Pretty Woman",1964-08-29,roy-orbison,0
-Roy Orbison And The Candy Men,The Candy Men,1,own band,ai x2 + seed,"Oh, Pretty Woman",1964-08-29,the-candy-men,0
+Roy Orbison And The Candy Men,Roy Orbison,0,lead,override,"Oh, Pretty Woman",1964-08-29,roy-orbison,0
+Roy Orbison And The Candy Men,The Candy Men,1,backing act,override,"Oh, Pretty Woman",1964-08-29,the-candy-men,0
 Royal Philharmonic Orchestra,Royal Philharmonic Orchestra,0,lead,rule,Hooked On Classics,1981-10-31,royal-philharmonic-orchestra,0
 Ruben Studdard,Ruben Studdard,0,lead,rule,Flying Without Wings,2003-06-28,ruben-studdard,0
 Ruben Studdard,Ruben Studdard,0,lead,rule,Sorry 2004,2004-01-03,ruben-studdard,0

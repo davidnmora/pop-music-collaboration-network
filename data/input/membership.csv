@@ -14,7 +14,7 @@ omarion,b2k,1998,2004,wikidata P463 + ai,https://www.wikidata.org/wiki/Q795279
 eminem,bad-meets-evil,1998,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q741532
 jennie,blackpink,2016,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q25056945
 rose,blackpink,2016,,ai x2,
-ian-whitcomb,bluesville,1964,,ai adjudicated,
+ian-whitcomb,bluesville,1963,,override,https://en.wikipedia.org/wiki/Ian_Whitcomb
 krayzie-bone,bone-thugs-n-harmony,1993,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q4444669
 sergio-mendes,brasil-66,1966,,ai x2,
 joe-esposito,brooklyn-dreams,1975,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q4974817
@@ -53,7 +53,7 @@ the-game,g-unit,2003,2003,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/
 young-buck,g-unit,2003,2008,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q308644
 travie-mccoy,gym-class-heroes,1997,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q818377
 commander-cody,his-lost-planet-airmen,,,ai x2,
-jimmy-clanton,his-rockets,,,ai adjudicated,
+jimmy-clanton,his-rockets,1956,,override,https://en.wikipedia.org/wiki/Jimmy_Clanton
 audrey-nuna,huntr-x,2025,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q135921763
 ejae,huntr-x,2025,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q135921763
 rei-ami,huntr-x,2025,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q135921763
@@ -121,16 +121,12 @@ bob-b-soxx,the-blue-jeans,,,ai x2,
 harold-melvin,the-blue-notes,,,ai x2,
 heavy-d,the-boyz,,,ai x2,
 jim-edward-brown,the-browns,1954,1967,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q2410071
-roy-orbison,the-candy-men,,,ai adjudicated,
 j-frank-wilson,the-cavaliers,1964,,ai adjudicated,
-billy-joe,the-checkmates,,,ai adjudicated,
 sonny-charles,the-checkmates-ltd,,,ai x2,
 cledus-maggard,the-citizen-s-band,,,ai x2,
 jay-bird-uzzell,the-corsairs,1960,,ai x2,
 alvin-cash,the-crawlers,1964,,ai adjudicated,
 bobby-boris-pickett,the-crypt-kickers,,,ai x2,
-paul-evans,the-curls,,,ai adjudicated,
-billy-j-kramer,the-dakotas,1963,,ai adjudicated,
 ronny,the-daytonas,,,ai x2,
 tony-defranco,the-defranco-family,1973,1976,wikidata P463 + ai,https://www.wikidata.org/wiki/Q16829246
 thomas-wayne,the-delons,,,ai x2,
@@ -157,7 +153,6 @@ ronnie,the-hi-lites,,,ai x2,
 johnny,the-hurricanes,,,ai x2,
 little-anthony,the-imperials,,,ai x2,
 jerry-butler,the-impressions,1957,1960,wikidata P527 + ai,https://www.wikidata.org/wiki/Q580823
-jon-robin,the-in-crowd,,,ai adjudicated,
 bob-kuban,the-in-men,,,ai x2,
 ronald-isley,the-isley-brothers,1954,,ai x2,
 franke,the-knockouts,,,ai x2,
@@ -165,7 +160,6 @@ shep,the-limelites,,,ai x2,
 jadakiss,the-lox,1994,,wikidata P463 + ai,https://www.wikidata.org/wiki/Q2300842
 styles-p,the-lox,1994,,wikidata P463 + ai,https://www.wikidata.org/wiki/Q2300842
 mama-cass,the-mamas-the-papas,1965,1968,wikidata P463 + ai,https://www.wikidata.org/wiki/Q211277
-jive-bunny,the-mastermixers,,,ai adjudicated,
 mike,the-mechanics,,,ai x2,
 booker-t,the-mg-s,1962,1971,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q893007
 hank-ballard,the-midnighters,,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q2412837
@@ -204,7 +198,6 @@ disco-tex,the-sex-o-lettes,,,ai x2,
 leon-russell,the-shelter-people,1970,,ai x2,
 tommy-james,the-shondells,,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q1932040
 bob-seger,the-silver-bullet-band,,,ai x2,
-ivo-robic,the-song-masters,,,ai adjudicated,
 van-mccoy,the-soul-city-symphony,,,ai x2,
 joey-dee,the-starliters,,,ai x2,
 ricky-nelson,the-stone-canyon-band,,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q122969764
