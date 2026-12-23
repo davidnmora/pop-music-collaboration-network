@@ -21,7 +21,7 @@ Signed off by David on 2026-12-20.
 6. **One artist under two names is merged** (P. Diddy / Puff Daddy, Senator Bobby / Bill Minkin); each song keeps
    the name it was billed under.
 7. **Hand overrides always win**, and a rebuild with the same inputs makes no AI calls and gives identical files.
-   (Overrides, including display names and alternate-version groups, now live in the private data repo; this repo receives the result in `data/input/` and reads no overrides file.)
+   (Overrides, including display names and alternate-version groups, now live in the private data repo; this repo takes the result into `data/input/` and reads no overrides file.)
 8. **Positions are computed in advance**, never simulated in the browser: yearly keyframes plus a fixed final layout,
    so the same date always looks the same.
 9. **The site is published on GitHub Pages.**
@@ -81,8 +81,9 @@ detail panel, shareable URLs, an opening sequence, an About dialog and a phone l
 ## Moved to the private data repo
 
 Credit splitting, aliases, artist ids and group membership, with their prompts, AI answers and curated tables, are built
-in `foundational-billboard-hits-data/artists/`, which writes `data/input/` here (`make network`). This repo keeps graph
-building, layout, report and site. Gender (below) is a TODO there, not here.
+in `foundational-billboard-hits-data/artists/`, from which this repo takes `data/input/` (`make receive`); the data repo
+knows nothing about this one. This repo keeps graph building, layout, report and site. Gender (below) is a TODO
+there, not here.
 
 ## TODO: gender (low priority, in the private data repo)
 

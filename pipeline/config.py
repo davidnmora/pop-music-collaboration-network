@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 DATA = ROOT / "data"
-INPUT = DATA / "input"  # who is on each song, artists and membership; received from the private data repo, committed
+INPUT = DATA / "input"  # who is on each song, artists and membership; taken from the private data repo (receive.py), committed
 WORK = DATA / "work"  # intermediate files, not committed
 BUILD = DATA / "build"  # build report, committed
 WEB_DATA = ROOT / "web" / "public" / "data"

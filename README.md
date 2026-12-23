@@ -6,7 +6,7 @@ grows over time. Artists are nodes and collaborations are links.
 **Live:** https://davidnmora.github.io/pop-music-collaboration-network/ (rebuilt and published by GitHub Actions on every
 push to `main`). Decisions, settled rules and remaining work are in [PLAN.md](PLAN.md).
 
-- `data/input/`: who is on each song, artist ids and group membership, committed; written by the private data repo.
+- `data/input/`: who is on each song, artist ids and group membership, committed; taken from the private data repo with `make receive`.
 - `pipeline/`: a repeatable pipeline from `data/input/` to a collaboration graph, for any Top N.
 - `web/`: the interactive site, and the layout scripts in `web/scripts/`.
 
@@ -14,7 +14,7 @@ push to `main`). Decisions, settled rules and remaining work are in [PLAN.md](PL
 
 | Repo | Role |
 |---|---|
-| [foundational-billboard-hits-data](https://github.com/davidnmora/foundational-billboard-hits-data) (private) | Builds every dataset: weekly chart, lyrics, love-song labels, artists, images. Writes each consumer's input files. |
+| [foundational-billboard-hits-data](https://github.com/davidnmora/foundational-billboard-hits-data) (private) | Builds every dataset: weekly chart, lyrics, love-song labels, artists, images. This repo takes its files with `make receive`. |
 | [pop-love-songs](https://github.com/the-pudding/pop-love-songs) | Consumer. The live Pudding piece, "Is the Love Song Dying?"; its data file comes from `make piece`. |
 | [lyric-viz](https://github.com/davidnmora/lyric-viz) | Consumer. 2023 prototype: one point per lyric line of Top 10 hits (not maintained). |
 
@@ -49,6 +49,7 @@ Needs Python 3.9 or later and Node 26 (pinned in `.nvmrc`; the layout depends on
 
 ```
 make setup            # once: virtual environment and packages
+make receive          # only for new data: copy it from the data repo (see below)
 make graph TOP_N=20   # read data/input, write graph.json, the layouts and the build report
 make dev              # open the site locally (http://localhost:5173)
 make site             # build the static site to web/dist
@@ -59,15 +60,16 @@ make site             # build the static site to web/dist
 identical; `make check-motion` shows how far artists move each year.
 
 New chart weeks, credit splits, aliases and membership are handled in the private data repo (its `artists/` folder);
-run `make network` there to refresh `data/input/`, commit it here, then `make graph`. Hand corrections and the AI
-answers live there too.
+run `make artists` there, then `make receive` here to refresh `data/input/` and the faces, commit them, then
+`make graph`. `make receive` reads a sibling clone (`../foundational-billboard-hits-data`, or the path in
+`FOUNDATIONAL_DATA`); the data repo knows nothing about this one. Hand corrections and the AI answers live there.
 
 ## Data
 
 | Path | What |
 |---|---|
-| `data/input/` | Received from the private data repo: `catalog_top{N}.csv` (songs), `song_credits_top{N}.csv` (every billing of each song, with its first week; a song's artists and links are the union over its billings), `credits_top{N}.csv` and `credit_artists_top{N}.csv` (who is on each song; its `version` column is 0 for a single version, 1, 2, ... for each alternate version of an "X Featuring A Or B" credit), `aliases.csv` (`display_name` already has the display overrides applied, e.g. ye → Kanye West), `artists.csv`, `membership.csv` and `membership_scope.csv`, `chart_weeks.csv`, `meta.json` |
-| `web/public/faces/`, `web/public/data/faces.json` | Received from the private data repo's `make network-faces`: 256 px WebP heads and their source, license and author |
+| `data/input/` | Taken from the private data repo by `make receive`: `catalog_top{N}.csv` (songs), `song_credits_top{N}.csv` (every billing of each song, with its first week; a song's artists and links are the union over its billings), `credits_top{N}.csv` and `credit_artists_top{N}.csv` (who is on each song; its `version` column is 0 for a single version, 1, 2, ... for each alternate version of an "X Featuring A Or B" credit), `aliases.csv` (`display_name` already has the display overrides applied, e.g. ye → Kanye West), `artists.csv`, `membership.csv` and `membership_scope.csv`, `chart_weeks.csv`, `meta.json` |
+| `web/public/faces/`, `web/public/data/faces.json` | Made from the private data repo's face images by `make receive`: 256 px WebP heads and their source, license and author |
 | `data/build/report.md` | Counts, compared with the last build, and near-duplicate names |
 
 ## Developer notes
@@ -97,8 +99,8 @@ answers live there too.
 - Stories: `web/src/lib/stories.ts` holds the steps (era, optional play, highlights, links, camera, ranking);
   `storyPlayer.svelte.ts` and `Story.svelte` run them. The figures in the narration are written by hand from the
   charts through December 2026: recheck them against the Rankings panel after a data refresh.
-- Faces: `web/public/faces/*.webp` and `web/public/data/faces.json` come from the data repo's `make network-faces`
-  (also run by `make network`). `web/src/lib/faces.ts` loads them only when the Faces switch is first turned on; photo
+- Faces: `web/public/faces/*.webp` and `web/public/data/faces.json` are made from the data repo's `images/`
+  by `make receive` (existing faces are never overwritten). `web/src/lib/faces.ts` loads them only when the Faces switch is first turned on; photo
   credits (author, license, source) are listed in About.
 - If new chart weeks add names, the alias step in the private repo checks them only by rule unless the alias passes are rerun.
 - Rankings has a fifth measure, `eigenvector` (Eigenvector centrality, 0..1 shown as 0-100): power iteration on A + I in `stats.ts`; artists outside the largest cluster score near 0.

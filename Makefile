@@ -2,10 +2,14 @@ TOP_N ?= 20
 PY := .venv/bin/python -W ignore
 export TOP_N
 
-.PHONY: graph setup web-data layout report check-rebuild check-motion clean-work site dev
+.PHONY: graph receive setup web-data layout report check-rebuild check-motion clean-work site dev
 
-## Rebuild the graph for TOP_N from data/input/ (written by the private data repo's `make network`). No AI calls, no downloads.
+## Rebuild the graph for TOP_N from data/input/ (taken from the data repo by `make receive`). No AI calls, no downloads.
 graph: web-data layout report
+
+## Take data/input/ (for TOP_N) and the faces from the data repo's sibling clone (FOUNDATIONAL_DATA overrides its path).
+receive:
+	$(PY) -m pipeline.receive
 
 setup:
 	python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt

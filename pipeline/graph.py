@@ -84,7 +84,7 @@ def load_membership(node_ids):
     unchecked = sorted(set(node_ids) - scope)
     if unchecked:
         sys.exit(f"{len(unchecked)} artists were never checked for membership, e.g. {unchecked[:5]}.\n"
-                 f"Refresh membership in the private data repo (artists/), then run `make network` there.")
+                 f"Refresh membership in the private data repo (artists/): run `make artists` there, then `make receive` here.")
     table = pd.read_csv(config.INPUT / "membership.csv", keep_default_na=False, dtype=str)
     out = []
     for r in table.itertuples(index=False):
