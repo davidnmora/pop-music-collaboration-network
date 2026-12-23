@@ -39,7 +39,7 @@
   /** Play speed, in years per second. */
   let speed = $state(DEFAULT_SPEED);
   /** Draw artists who have a photo as their head instead of a star. */
-  let showFaces = $state(false);
+  let showFaces = $state(true);
   let faceSet = $state.raw<FaceSet | null>(null);
   let credits = $state.raw<FaceCredit[] | null>(null);
   /** Moving: positions follow the era's end through yearly keyframes. Fixed: every artist in its final place. */
@@ -390,7 +390,7 @@
       ),
     ];
     if (q.get('layout') === 'fixed') layoutMode = 'fixed';
-    if (q.get('faces') === '1') showFaces = true;
+    if (q.get('faces') === '0') showFaces = false;
     if (q.get('mode') === 'drift') mode = 'drift';
     const sp = Number(q.get('speed'));
     if (SPEEDS.includes(sp)) speed = sp;
@@ -419,7 +419,7 @@
       if (showRankings) q.set('rank', rankMetric);
     }
     if (layoutMode === 'fixed') q.set('layout', 'fixed');
-    if (showFaces) q.set('faces', '1');
+    if (!showFaces) q.set('faces', '0');
     if (mode === 'drift') q.set('mode', 'drift');
     if (speed !== DEFAULT_SPEED) q.set('speed', String(speed));
     if (playing) return;
@@ -972,7 +972,7 @@
       <ul>
         {#each detail.collabs as c (c.node.id)}
           <li>
-            {#snippet who()}<button class="link" onclick={() => addArtist(c.node)}>{c.node.name}</button>{/snippet}
+            {#snippet who()}<span class="cname">{#if faceIds?.has(c.node.id)}{@render head(c.node, 26)}{:else}<span class="nohead"></span>{/if}<button class="link" onclick={() => addArtist(c.node)}>{c.node.name}</button></span>{/snippet}
             {@render pair(who, c.songs)}
           </li>
         {/each}
@@ -982,7 +982,7 @@
         <ul>
           {#each v.collabs as c (c.node.id)}
             <li>
-              {#snippet who()}<button class="link" onclick={() => addArtist(c.node)}>{c.node.name}</button>{/snippet}
+              {#snippet who()}<span class="cname">{#if faceIds?.has(c.node.id)}{@render head(c.node, 26)}{:else}<span class="nohead"></span>{/if}<button class="link" onclick={() => addArtist(c.node)}>{c.node.name}</button></span>{/snippet}
               {@render pair(who, c.songs)}
             </li>
           {/each}
@@ -1416,6 +1416,23 @@
   }
   .detail li {
     margin-bottom: 8px;
+  }
+  /* Collaborator name with its head; artists without a photo keep the same indent. */
+  .cname {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    vertical-align: middle;
+  }
+  .cname .head {
+    border-radius: 50%;
+  }
+  .nohead {
+    flex: none;
+    width: 26px;
+  }
+  .detail li .song {
+    padding-left: 33px;
   }
   .n {
     color: var(--dim);

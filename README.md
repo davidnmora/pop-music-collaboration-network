@@ -79,7 +79,7 @@ answers live there too.
 - Hits vs collaborators: `web/src/lib/Scatter.svelte`, a log-log plot for the era (faces where there is one); click selects.
 - Face ids (`loadFaceIds`) load at start for the tooltip, search and detail panel, whatever the Faces switch says.
 - Deploy: `.github/workflows/pages.yml` builds `web/` from the committed data and publishes it; no Python in CI.
-- URL state: `from`, `to`, `a` (artist ids), `layout=fixed`, `mode=drift`, `speed` (years per second: 2, 5 or 10), `rank=<metric>`, `story=<id>` + `step=<n>`, `faces=1`; any of them skips the opening.
+- URL state: `from`, `to`, `a` (artist ids), `layout=fixed`, `mode=drift`, `speed` (years per second: 2, 5 or 10), `rank=<metric>`, `story=<id>` + `step=<n>`, `faces=0` (faces are on by default); any of them skips the opening.
 - TypeScript is pinned to 5 in `web/` for svelte-check.
 - `graph.json`: `nodes` (id, name, billedNames, type, gender, firstCollab, lastCollab, collaborators, collabSongs, hits (debut dates of all Top N hits, solo included: the first week the artist was billed on each),
   points, short, chartYear),
