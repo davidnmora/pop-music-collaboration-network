@@ -5,6 +5,9 @@ the union of their artists and links. Artists with no link are dropped. Link dat
 first week anywhere on the Hot 100, or, for a song first billed to one act alone, the first week of a billing that
 names two or more; the first Top N week is kept too. An artist's hit dates are the first week they were billed on it.
 
+A song's `title` and `credit` in graph.json are the text to show (the catalog's `song_display` and `credit_display`,
+else `song` and `credit`); `credit` in the inputs stays the join key.
+
 Output: web/public/data/graph.json, and data/work/graph_top{N}_*.csv for the report.
 The file holds no build time, so the same inputs give the same bytes.
 """
@@ -118,10 +121,13 @@ def build(n=None):
     billings_of = {sid: list(zip(g["credit"], g["first_week"])) for sid, g in billings.groupby("song_id", sort=False)}
 
     songs, links, hits = [], {}, {}
-    for song in pd.read_csv(catalog_path(n), keep_default_na=False).sort_values(["chart_debut", "song_id"]).itertuples(index=False):
+    catalog = pd.read_csv(catalog_path(n), keep_default_na=False)
+    shown = {s: (t, c) for s, t, c in zip(catalog["song_id"], catalog.get("song_display", catalog["song"]),
+                                         catalog.get("credit_display", catalog["credit"]))}
+    for song in catalog.sort_values(["chart_debut", "song_id"]).itertuples(index=False):
         own = billings_of[song.song_id]
         credits = sorted(own, key=lambda b: b[0] != song.credit)
-        artists, billed, first_billed, pairs, debut = [], {}, {}, set(), None
+        artists, billed, first_billed, pairs, debut, linked_by = [], {}, {}, set(), None, None
         for credit, first_week in credits:
             for a, r in by_credit.get(credit, []):
                 if a not in billed:
@@ -135,6 +141,7 @@ def build(n=None):
             credit_pairs = {tuple(sorted(p)) for group in groups for p in combinations(group, 2) if p[0] != p[1]}
             if credit_pairs:
                 debut = min(debut or first_week, first_week)
+                linked_by = linked_by or credit
             pairs |= credit_pairs
         # Every Top N hit counts toward an artist's hits, solo ones included.
         for a, _ in artists:
@@ -144,7 +151,7 @@ def build(n=None):
         songs.append({
             "id": song.song_id,
             "title": song.song,
-            "credit": song.credit,
+            "credit": linked_by,  # the first billing with links, for the island check; replaced by the shown credit below
             "debut": debut,
             "firstTopN": getattr(song, f"first_top{n}_date"),
             "peak": int(song.peak_position),
@@ -157,6 +164,8 @@ def build(n=None):
 
     song_by_id = {s["id"]: s for s in songs}
     links, songs = drop_single_credit_islands(links, songs, song_by_id)
+    for s in songs:
+        s["title"], s["credit"] = shown[s["id"]]
     song_by_id = {s["id"]: s for s in songs}
     collaborators, artist_songs = {}, {}
     for (a, b), ids in links.items():

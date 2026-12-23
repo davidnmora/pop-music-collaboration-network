@@ -6,36 +6,36 @@
     "chart_weeks_from_second_source": 32,
     "songs_top_n": 8588,
     "credits": 3743,
-    "credits_multi_artist": 1210,
-    "billed_names": 3372,
-    "artist_ids": 3290,
-    "artists_with_link": 1106,
-    "links": 1651,
-    "collaborative_songs": 1316,
-    "components": 183,
-    "largest_component": 630,
-    "two_artist_components": 125,
-    "links_only_own_band": 48,
-    "islands_dropped_single_credit": 85,
-    "artists_dropped_in_islands": 171,
-    "membership_links": 151,
-    "components_with_membership": 166,
-    "links_first_before_1990": 197,
-    "links_first_from_2000": 1280
+    "credits_multi_artist": 1228,
+    "billed_names": 3384,
+    "artist_ids": 3295,
+    "artists_with_link": 1113,
+    "links": 1668,
+    "collaborative_songs": 1335,
+    "components": 182,
+    "largest_component": 637,
+    "two_artist_components": 124,
+    "links_only_own_band": 50,
+    "islands_dropped_single_credit": 84,
+    "artists_dropped_in_islands": 169,
+    "membership_links": 154,
+    "components_with_membership": 165,
+    "links_first_before_1990": 207,
+    "links_first_from_2000": 1284
   },
   "credit_sources": {
     "ai adjudicated": 182,
     "ai x2": 445,
-    "ai x2 + seed": 716,
-    "override": 15,
-    "rule": 2392
+    "ai x2 + seed": 715,
+    "override": 35,
+    "rule": 2397
   },
   "roles": {
-    "backing act": 57,
+    "backing act": 60,
     "co-lead": 454,
-    "featured": 991,
-    "lead": 1250,
-    "own band": 123,
+    "featured": 997,
+    "lead": 1269,
+    "own band": 139,
     "producer/DJ": 103
   },
   "most_connected": [
@@ -132,11 +132,11 @@
       15
     ],
     [
-      "Bruno Mars",
+      "Beyonce",
       15
     ],
     [
-      "Lil Baby",
+      "Bruno Mars",
       15
     ]
   ],

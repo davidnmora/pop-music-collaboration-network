@@ -51,6 +51,8 @@ kidd-kidd,g-unit,2014,2018,wikidata P463+P527 + ai,https://www.wikidata.org/wiki
 lloyd-banks,g-unit,2002,2018,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q308644
 the-game,g-unit,2003,2003,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q308644
 young-buck,g-unit,2003,2008,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q308644
+john-travolta,grease-cast,1978,1978,override,https://en.wikipedia.org/wiki/Summer_Nights_(Grease_song)
+olivia-newton-john,grease-cast,1978,1978,override,https://en.wikipedia.org/wiki/Summer_Nights_(Grease_song)
 travie-mccoy,gym-class-heroes,1997,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q818377
 commander-cody,his-lost-planet-airmen,,,ai x2,
 jimmy-clanton,his-rockets,1956,,override,https://en.wikipedia.org/wiki/Jimmy_Clanton

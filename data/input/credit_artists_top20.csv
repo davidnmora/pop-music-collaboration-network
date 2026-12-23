@@ -82,6 +82,8 @@ credit,artist,position,role,source,song,chart_debut,artist_id,version
 50 Cent,50 Cent,0,lead,rule,P.I.M.P.,2003-05-31,50-cent,0
 50 Cent,50 Cent,0,lead,rule,Wanksta,2002-11-30,50-cent,0
 50 Cent,50 Cent,0,lead,rule,Window Shopper,2005-11-12,50-cent,0
+50 Cent Feat. Mobb Deep,50 Cent,0,lead,override,Outta Control (Remix),2005-07-23,50-cent,0
+50 Cent Feat. Mobb Deep,Mobb Deep,1,featured,override,Outta Control (Remix),2005-07-23,mobb-deep,0
 50 Cent Featuring Justin Timberlake & Timbaland,50 Cent,0,lead,ai x2 + seed,Ayo Technology,2007-08-25,50-cent,0
 50 Cent Featuring Justin Timberlake & Timbaland,Justin Timberlake,1,featured,ai x2 + seed,Ayo Technology,2007-08-25,justin-timberlake,0
 50 Cent Featuring Justin Timberlake & Timbaland,Timbaland,2,featured,ai x2 + seed,Ayo Technology,2007-08-25,timbaland,0
@@ -1017,11 +1019,13 @@ Bob Seger & The Silver Bullet Band,Bob Seger,0,lead,ai adjudicated,Hollywood Nig
 Bob Seger & The Silver Bullet Band,Bob Seger,0,lead,ai adjudicated,Shame On The Moon,1982-12-18,bob-seger,0
 Bob Seger & The Silver Bullet Band,Bob Seger,0,lead,ai adjudicated,Still The Same,1978-05-13,bob-seger,0
 Bob Seger & The Silver Bullet Band,Bob Seger,0,lead,ai adjudicated,We've Got Tonight,1978-10-28,bob-seger,0
+Bob Seger & The Silver Bullet Band,Bob Seger,0,lead,ai adjudicated,You'll Accomp'ny Me,1980-07-26,bob-seger,0
 Bob Seger & The Silver Bullet Band,The Silver Bullet Band,1,own band,ai adjudicated,Even Now,1983-03-12,the-silver-bullet-band,0
 Bob Seger & The Silver Bullet Band,The Silver Bullet Band,1,own band,ai adjudicated,Hollywood Nights,1978-08-12,the-silver-bullet-band,0
 Bob Seger & The Silver Bullet Band,The Silver Bullet Band,1,own band,ai adjudicated,Shame On The Moon,1982-12-18,the-silver-bullet-band,0
 Bob Seger & The Silver Bullet Band,The Silver Bullet Band,1,own band,ai adjudicated,Still The Same,1978-05-13,the-silver-bullet-band,0
 Bob Seger & The Silver Bullet Band,The Silver Bullet Band,1,own band,ai adjudicated,We've Got Tonight,1978-10-28,the-silver-bullet-band,0
+Bob Seger & The Silver Bullet Band,The Silver Bullet Band,1,own band,ai adjudicated,You'll Accomp'ny Me,1980-07-26,the-silver-bullet-band,0
 Bob Seger System,Bob Seger System,0,lead,rule,Ramblin' Gamblin' Man,1968-12-21,bob-seger-system,0
 Bob Welch,Bob Welch,0,lead,rule,Ebony Eyes,1978-01-28,bob-welch,0
 Bob Welch,Bob Welch,0,lead,rule,Precious Love,1979-02-10,bob-welch,0
@@ -1363,6 +1367,7 @@ Bubba Sparxxx Featuring Ying Yang Twins & Mr. ColliPark,Mr. ColliPark,2,producer
 Buckcherry,Buckcherry,0,lead,rule,Sorry,2007-12-22,buckcherry,0
 Buckner & Garcia,Buckner & Garcia,0,lead,ai x2 + seed,Pac-Man Fever,1982-01-09,buckner-garcia,0
 Buddy Holly,Buddy Holly,0,lead,rule,It Doesn't Matter Anymore,1959-02-21,buddy-holly,0
+Buffalo Springfield,Buffalo Springfield,0,lead,rule,"For What It's Worth (Stop, Hey What's That Sound)",1967-01-28,the-buffalo-springfield,0
 Burl Ives,Burl Ives,0,lead,rule,A Holly Jolly Christmas,2017-01-07,burl-ives,0
 Burl Ives,Burl Ives,0,lead,rule,A Little Bitty Tear,1961-12-16,burl-ives,0
 Burl Ives,Burl Ives,0,lead,rule,Call Me Mr. In-Between,1962-07-21,burl-ives,0
@@ -2292,6 +2297,8 @@ Des'ree,Des'ree,0,lead,rule,You Gotta Be,1994-09-03,des-ree,0
 Desiigner,Desiigner,0,lead,rule,Panda,2016-03-12,desiigner,0
 Desmond Dekker & The Aces,Desmond Dekker,0,lead,ai x2 + seed,Israelites,1969-05-17,desmond-dekker,0
 Desmond Dekker & The Aces,The Aces,1,own band,ai x2 + seed,Israelites,1969-05-17,the-aces,0
+Desmond Dekker And The Aces,Desmond Dekker,0,lead,override,Israelites,1969-05-17,desmond-dekker,0
+Desmond Dekker And The Aces,The Aces,1,own band,override,Israelites,1969-05-17,the-aces,0
 Destiny's Child,Destiny's Child,0,lead,rule,"Bills, Bills, Bills",1999-06-19,destiny-s-child,0
 Destiny's Child,Destiny's Child,0,lead,rule,Bootylicious,2001-06-09,destiny-s-child,0
 Destiny's Child,Destiny's Child,0,lead,rule,Cater 2 U,2005-04-30,destiny-s-child,0
@@ -2388,6 +2395,10 @@ Dion & The Belmonts,The Belmonts,1,own band,ai x2 + seed,Where Or When,1959-12-2
 Dion (Di Muci),Dion,0,lead,ai adjudicated,Donna The Prima Donna,1963-09-14,dion,0
 Dion Di Muci,Dion Di Muci,0,lead,rule,Drip Drop,1963-11-16,dion,0
 Dionne & Friends,Dionne,0,lead,ai adjudicated,That's What Friends Are For,1985-11-09,dionne-warwick,0
+"Dionne & Friends Featuring Elton John, Gladys Knight And Stevie Wonder",Dionne,0,lead,override,That's What Friends Are For,1985-11-09,dionne-warwick,0
+"Dionne & Friends Featuring Elton John, Gladys Knight And Stevie Wonder",Elton John,1,featured,override,That's What Friends Are For,1985-11-09,elton-john,0
+"Dionne & Friends Featuring Elton John, Gladys Knight And Stevie Wonder",Gladys Knight,2,featured,override,That's What Friends Are For,1985-11-09,gladys-knight,0
+"Dionne & Friends Featuring Elton John, Gladys Knight And Stevie Wonder",Stevie Wonder,3,featured,override,That's What Friends Are For,1985-11-09,stevie-wonder,0
 Dionne Farris,Dionne Farris,0,lead,rule,I Know,1995-01-28,dionne-farris,0
 Dionne Warwick,Dionne Warwick,0,lead,rule,(Theme From) Valley Of The Dolls,1968-01-20,dionne-warwick,0
 Dionne Warwick,Dionne Warwick,0,lead,rule,Alfie,1967-04-08,dionne-warwick,0
@@ -3323,6 +3334,9 @@ Florida Georgia Line Featuring Luke Bryan,Florida Georgia Line,0,lead,ai x2,This
 Florida Georgia Line Featuring Luke Bryan,Luke Bryan,1,featured,ai x2,This Is How We Roll,2013-12-14,luke-bryan,0
 Florida Georgia Line Featuring Nelly,Florida Georgia Line,0,lead,ai x2 + seed,Cruise,2012-09-01,florida-georgia-line,0
 Florida Georgia Line Featuring Nelly,Nelly,1,featured,ai x2 + seed,Cruise,2012-09-01,nelly,0
+Florida Georgia Line Ft. Jason Derulo & Luke Bryan,Florida Georgia Line,0,lead,override,This Is How We Roll,2013-12-14,florida-georgia-line,0
+Florida Georgia Line Ft. Jason Derulo & Luke Bryan,Jason Derulo,1,featured,override,This Is How We Roll,2013-12-14,jason-derulo,0
+Florida Georgia Line Ft. Jason Derulo & Luke Bryan,Luke Bryan,2,featured,override,This Is How We Roll,2013-12-14,luke-bryan,0
 Floyd Cramer,Floyd Cramer,0,lead,rule,Last Date,1960-10-08,floyd-cramer,0
 Floyd Cramer,Floyd Cramer,0,lead,rule,On The Rebound,1961-03-04,floyd-cramer,0
 Floyd Cramer,Floyd Cramer,0,lead,rule,San Antonio Rose,1961-06-03,floyd-cramer,0
@@ -3914,6 +3928,8 @@ Herb Alpert & The Tijuana Brass,The Tijuana Brass,1,own band,ai adjudicated,Tast
 Herb Alpert & The Tijuana Brass,The Tijuana Brass,1,own band,ai adjudicated,The Lonely Bull (El Solo Torro),1962-10-27,the-tijuana-brass,0
 Herb Alpert & The Tijuana Brass,The Tijuana Brass,1,own band,ai adjudicated,The Work Song,1966-07-02,the-tijuana-brass,0
 Herb Alpert & The Tijuana Brass,The Tijuana Brass,1,own band,ai adjudicated,Zorba The Greek,1965-12-25,the-tijuana-brass,0
+Herb Alpert And Tijuana Brass,Herb Alpert,0,lead,override,The Lonely Bull (El Solo Torro),1962-10-27,herb-alpert,0
+Herb Alpert And Tijuana Brass,Tijuana Brass,1,own band,override,The Lonely Bull (El Solo Torro),1962-10-27,the-tijuana-brass,0
 Herbie Mann,Herbie Mann,0,lead,rule,Hijack,1975-02-08,herbie-mann,0
 Herman's Hermits,Herman's Hermits,0,lead,rule,A Must To Avoid,1965-12-25,herman-s-hermits,0
 Herman's Hermits,Herman's Hermits,0,lead,rule,Can't You Hear My Heartbeat,1965-01-30,herman-s-hermits,0
@@ -4673,6 +4689,9 @@ John Travolta & Olivia Newton-John,John Travolta,0,lead,ai x2 + seed,You're The 
 John Travolta & Olivia Newton-John,Olivia Newton-John,1,co-lead,ai x2 + seed,You're The One That I Want,1978-04-01,olivia-newton-john,0
 John Travolta & Olivia Newton-John & Cast,John Travolta,0,lead,ai adjudicated,Summer Nights,1978-08-05,john-travolta,0
 John Travolta & Olivia Newton-John & Cast,Olivia Newton-John,1,co-lead,ai adjudicated,Summer Nights,1978-08-05,olivia-newton-john,0
+"John Travolta, Olivia Newton-John & Grease Cast",John Travolta,0,lead,override,Summer Nights,1978-08-05,john-travolta,0
+"John Travolta, Olivia Newton-John & Grease Cast",Olivia Newton-John,1,co-lead,override,Summer Nights,1978-08-05,olivia-newton-john,0
+"John Travolta, Olivia Newton-John & Grease Cast",Grease Cast,2,backing act,override,Summer Nights,1978-08-05,grease-cast,0
 John Waite,John Waite,0,lead,rule,Missing You,1984-06-23,john-waite,0
 John Williams,John Williams,0,lead,rule,"Theme From ""Close Encounters Of The Third Kind""",1977-12-24,john-williams,0
 Johnnie Taylor,Johnnie Taylor,0,lead,rule,Cheaper To Keep Her,1973-10-13,johnnie-taylor,0
@@ -4838,6 +4857,7 @@ Julio Iglesias & Diana Ross,Diana Ross,1,co-lead,ai x2,All Of You,1984-07-07,dia
 Julio Iglesias And Willie Nelson,Julio Iglesias,0,lead,ai x2 + seed,To All The Girls I've Loved Before,1984-03-03,julio-iglesias,0
 Julio Iglesias And Willie Nelson,Willie Nelson,1,co-lead,ai x2 + seed,To All The Girls I've Loved Before,1984-03-03,willie-nelson,0
 Jump 'n The Saddle,Jump 'n The Saddle,0,lead,ai x2,The Curly Shuffle,1983-12-03,jump-n-the-saddle,0
+Jumpin' Gene Simmons,Jumpin' Gene Simmons,0,lead,rule,Haunted House,1964-08-08,gene-simmons,0
 Jung Kook,Jung Kook,0,lead,rule,Standing Next To You,2023-11-18,jung-kook,0
 Jung Kook & Jack Harlow,Jung Kook,0,lead,ai x2 + seed,3D,2023-10-14,jung-kook,0
 Jung Kook & Jack Harlow,Jack Harlow,1,co-lead,ai x2 + seed,3D,2023-10-14,jack-harlow,0
@@ -5224,6 +5244,10 @@ Kid Ink Featuring Chris Brown,Chris Brown,1,featured,ai x2,Show Me,2013-10-05,ch
 Kid Rock,Kid Rock,0,lead,rule,Only God Knows Why,2000-02-19,kid-rock,0
 Kid Rock Featuring Sheryl Crow,Kid Rock,0,lead,ai x2 + seed,Picture,2002-11-30,kid-rock,0
 Kid Rock Featuring Sheryl Crow,Sheryl Crow,1,featured,ai x2 + seed,Picture,2002-11-30,sheryl-crow,0
+Kid Rock Featuring Sheryl Crow Or Allison Moorer,Kid Rock,0,lead,override,Picture,2002-11-30,kid-rock,1
+Kid Rock Featuring Sheryl Crow Or Allison Moorer,Kid Rock,0,lead,override,Picture,2002-11-30,kid-rock,2
+Kid Rock Featuring Sheryl Crow Or Allison Moorer,Sheryl Crow,1,featured,override,Picture,2002-11-30,sheryl-crow,1
+Kid Rock Featuring Sheryl Crow Or Allison Moorer,Allison Moorer,2,featured,override,Picture,2002-11-30,allison-moorer,2
 Kiiara,Kiiara,0,lead,rule,Gold,2016-06-11,kiiara,0
 Kim Carnes,Kim Carnes,0,lead,rule,Bette Davis Eyes,1981-03-28,kim-carnes,0
 Kim Carnes,Kim Carnes,0,lead,rule,Crazy In The Night (Barking At Airplanes),1985-05-11,kim-carnes,0
@@ -5354,6 +5378,8 @@ Lamont Dozier,Lamont Dozier,0,lead,rule,Trying To Hold On To My Woman,1973-12-22
 Lana Del Rey,Lana Del Rey,0,lead,rule,West Coast,2014-05-03,lana-del-rey,0
 Lana Del Rey & Cedric Gervais,Lana Del Rey,0,lead,ai adjudicated,Summertime Sadness,2013-07-27,lana-del-rey,0
 Lana Del Rey & Cedric Gervais,Cedric Gervais,1,producer/DJ,ai adjudicated,Summertime Sadness,2013-07-27,cedric-gervais,0
+Lana Del Rey vs. Cedric Gervais,Lana Del Rey,0,lead,override,Summertime Sadness,2013-07-27,lana-del-rey,0
+Lana Del Rey vs. Cedric Gervais,Cedric Gervais,1,producer/DJ,override,Summertime Sadness,2013-07-27,cedric-gervais,0
 Larry Finnegan,Larry Finnegan,0,lead,rule,Dear One,1962-02-24,larry-finnegan,0
 Larry Graham,Larry Graham,0,lead,rule,One In A Million You,1980-06-28,larry-graham,0
 Larry Groce,Larry Groce,0,lead,rule,Junk Food Junkie,1976-01-10,larry-groce,0
@@ -5558,13 +5584,13 @@ Lil Wayne Featuring XXXTENTACION,XXXTENTACION,1,featured,ai x2 + seed,Don't Cry,
 Lil' Flip,Lil' Flip,0,lead,rule,Game Over (Flip),2004-03-13,lil-flip,0
 Lil' Flip Featuring Lea,Lil' Flip,0,lead,ai x2 + seed,Sunshine,2004-06-19,lil-flip,0
 Lil' Flip Featuring Lea,Lea,1,featured,ai x2 + seed,Sunshine,2004-06-19,lea,0
-"Lil' Kim Feat. Da Brat, Left Eye, Missy Elliott & Angie Mar",Lil' Kim,0,lead,ai x2 + seed,Not Tonight,1997-07-12,lil-kim,0
-"Lil' Kim Feat. Da Brat, Left Eye, Missy Elliott & Angie Mar",Da Brat,1,featured,ai x2 + seed,Not Tonight,1997-07-12,da-brat,0
-"Lil' Kim Feat. Da Brat, Left Eye, Missy Elliott & Angie Mar",Left Eye,2,featured,ai x2 + seed,Not Tonight,1997-07-12,left-eye,0
-"Lil' Kim Feat. Da Brat, Left Eye, Missy Elliott & Angie Mar",Missy Elliott,3,featured,ai x2 + seed,Not Tonight,1997-07-12,missy-elliott,0
-"Lil' Kim Feat. Da Brat, Left Eye, Missy Elliott & Angie Mar",Angie Mar,4,featured,ai x2 + seed,Not Tonight,1997-07-12,angie-martinez,0
 Lil' Kim Featuring 50 Cent,Lil' Kim,0,lead,ai x2 + seed,Magic Stick,2003-04-26,lil-kim,0
 Lil' Kim Featuring 50 Cent,50 Cent,1,featured,ai x2 + seed,Magic Stick,2003-04-26,50-cent,0
+"Lil' Kim Featuring Da Brat, Left Eye, Missy Elliott & Angie Martinez",Lil' Kim,0,lead,override,Not Tonight,1997-07-12,lil-kim,0
+"Lil' Kim Featuring Da Brat, Left Eye, Missy Elliott & Angie Martinez",Da Brat,1,featured,override,Not Tonight,1997-07-12,da-brat,0
+"Lil' Kim Featuring Da Brat, Left Eye, Missy Elliott & Angie Martinez",Left Eye,2,featured,override,Not Tonight,1997-07-12,left-eye,0
+"Lil' Kim Featuring Da Brat, Left Eye, Missy Elliott & Angie Martinez",Missy Elliott,3,featured,override,Not Tonight,1997-07-12,missy-elliott,0
+"Lil' Kim Featuring Da Brat, Left Eye, Missy Elliott & Angie Martinez",Angie Martinez,4,featured,override,Not Tonight,1997-07-12,angie-martinez,0
 Lil' Kim Featuring Mr. Cheeks,Lil' Kim,0,lead,ai x2,The Jump Off,2003-02-08,lil-kim,0
 Lil' Kim Featuring Mr. Cheeks,Mr. Cheeks,1,featured,ai x2,The Jump Off,2003-02-08,mr-cheeks,0
 Lil' Kim Featuring Puff Daddy,Lil' Kim,0,lead,ai x2,No Time,1996-11-09,lil-kim,0
@@ -5913,6 +5939,9 @@ Major Lazer & DJ Snake Featuring MO,MO,2,featured,ai x2 + seed,Lean On,2015-04-2
 Major Lazer Featuring Justin Bieber & MO,Major Lazer,0,producer/DJ,ai x2 + seed,Cold Water,2016-08-13,major-lazer,0
 Major Lazer Featuring Justin Bieber & MO,Justin Bieber,1,featured,ai x2 + seed,Cold Water,2016-08-13,justin-bieber,0
 Major Lazer Featuring Justin Bieber & MO,MO,2,featured,ai x2 + seed,Cold Water,2016-08-13,mo,0
+Major Lazer X DJ Snake Featuring Mo,Major Lazer,0,producer/DJ,override,Lean On,2015-04-25,major-lazer,0
+Major Lazer X DJ Snake Featuring Mo,DJ Snake,1,producer/DJ,override,Lean On,2015-04-25,dj-snake,0
+Major Lazer X DJ Snake Featuring Mo,Mo,2,featured,override,Lean On,2015-04-25,mo,0
 Malcolm Todd,Malcolm Todd,0,lead,rule,Earrings,2026-03-14,malcolm-todd,0
 Malo,Malo,0,lead,rule,Suavecito,1972-03-04,malo,0
 Maluma & The Weeknd,Maluma,0,lead,ai adjudicated,Hawai,2020-09-05,maluma,0
@@ -6150,6 +6179,8 @@ Megan Thee Stallion,Megan Thee Stallion,0,lead,rule,Savage,2020-03-28,megan-thee
 Megan Thee Stallion,Megan Thee Stallion,0,lead,rule,Thot Shit,2021-06-26,megan-thee-stallion,0
 Megan Thee Stallion & Dua Lipa,Megan Thee Stallion,0,lead,ai x2,Sweetest Pie,2022-03-26,megan-thee-stallion,0
 Megan Thee Stallion & Dua Lipa,Dua Lipa,1,co-lead,ai x2,Sweetest Pie,2022-03-26,dua-lipa,0
+Megan Thee Stallion Featuring Beyonce,Megan Thee Stallion,0,lead,override,Savage,2020-03-28,megan-thee-stallion,0
+Megan Thee Stallion Featuring Beyonce,Beyonce,1,featured,override,Savage,2020-03-28,beyonce,0
 "Megan Thee Stallion, Nicki Minaj & Ty Dolla $ign",Megan Thee Stallion,0,lead,ai x2,Hot Girl Summer,2019-08-24,megan-thee-stallion,0
 "Megan Thee Stallion, Nicki Minaj & Ty Dolla $ign",Nicki Minaj,1,co-lead,ai x2,Hot Girl Summer,2019-08-24,nicki-minaj,0
 "Megan Thee Stallion, Nicki Minaj & Ty Dolla $ign",Ty Dolla $ign,2,co-lead,ai x2,Hot Girl Summer,2019-08-24,ty-dolla-ign,0
@@ -6362,6 +6393,7 @@ MoKenStef,MoKenStef,0,lead,rule,He's Mine,1995-06-17,mokenstef,0
 Moby Featuring Gwen Stefani,Moby,0,lead,override,South Side,2000-12-02,moby,0
 Moby Featuring Gwen Stefani,Gwen Stefani,1,featured,override,South Side,2000-12-02,gwen-stefani,0
 Mocedades,Mocedades,0,lead,rule,Eres Tu (Touch The Wind),1974-01-12,mocedades,0
+Moments,Moments,0,lead,rule,Sexy Mama,1974-01-12,ray-goodman-brown,0
 Moneybagg Yo,Moneybagg Yo,0,lead,rule,Said Sum,2020-07-18,moneybagg-yo,0
 Moneybagg Yo,Moneybagg Yo,0,lead,rule,Wockesha,2021-05-08,moneybagg-yo,0
 Mongo Santamaria Band,Mongo Santamaria Band,0,lead,rule,Watermelon Man,1963-03-16,mongo-santamaria-band,0
@@ -6676,6 +6708,9 @@ Nicki Minaj Featuring Drake & Lil Wayne,Lil Wayne,2,featured,ai x2,Truffle Butte
 "Nicki Minaj Featuring Drake, Lil Wayne & Chris Brown",Chris Brown,3,featured,ai x2,Only,2014-11-15,chris-brown,0
 Nicki Minaj Featuring Rihanna,Nicki Minaj,0,lead,ai x2,Fly,2010-12-11,nicki-minaj,0
 Nicki Minaj Featuring Rihanna,Rihanna,1,featured,ai x2,Fly,2010-12-11,rihanna,0
+Nicki Minaj With Drake & Lil Wayne,Nicki Minaj,0,lead,override,No Frauds,2017-04-01,nicki-minaj,0
+Nicki Minaj With Drake & Lil Wayne,Drake,1,co-lead,override,No Frauds,2017-04-01,drake,0
+Nicki Minaj With Drake & Lil Wayne,Lil Wayne,2,co-lead,override,No Frauds,2017-04-01,lil-wayne,0
 Nicki Minaj X Lil Baby,Nicki Minaj,0,lead,ai x2 + seed,Bussin,2022-02-26,nicki-minaj,0
 Nicki Minaj X Lil Baby,Nicki Minaj,0,lead,ai x2 + seed,Do We Have A Problem?,2022-02-19,nicki-minaj,0
 Nicki Minaj X Lil Baby,Lil Baby,1,co-lead,ai x2 + seed,Bussin,2022-02-26,lil-baby,0
@@ -6776,6 +6811,8 @@ Olivia Newton-John,Olivia Newton-John,0,lead,rule,Soul Kiss,1985-10-05,olivia-ne
 Olivia Newton-John,Olivia Newton-John,0,lead,rule,Twist Of Fate,1983-11-05,olivia-newton-john,0
 Olivia Newton-John & Cliff Richard,Olivia Newton-John,0,lead,ai x2,Suddenly,1980-10-25,olivia-newton-john,0
 Olivia Newton-John & Cliff Richard,Cliff Richard,1,co-lead,ai x2,Suddenly,1980-10-25,cliff-richard,0
+Olivia Newton-John And Cliff Richard,Olivia Newton-John,0,lead,override,Suddenly,1980-10-25,olivia-newton-john,0
+Olivia Newton-John And Cliff Richard,Cliff Richard,1,co-lead,override,Suddenly,1980-10-25,cliff-richard,0
 Olivia Newton-John/Electric Light Orchestra,Olivia Newton-John,0,lead,ai x2 + seed,Xanadu,1980-08-09,olivia-newton-john,0
 Olivia Newton-John/Electric Light Orchestra,Electric Light Orchestra,1,co-lead,ai x2 + seed,Xanadu,1980-08-09,electric-light-orchestra,0
 Olivia Rodrigo,Olivia Rodrigo,0,lead,rule,"1 Step Forward, 3 Steps Back",2021-06-05,olivia-rodrigo,0
@@ -6927,6 +6964,8 @@ Patrick Swayze (Featuring Wendy Fraser),Wendy Fraser,1,featured,ai x2 + seed,She
 Patsy Cline,Patsy Cline,0,lead,rule,Crazy,1961-10-21,patsy-cline,0
 Patsy Cline,Patsy Cline,0,lead,rule,I Fall To Pieces,1961-05-20,patsy-cline,0
 Patsy Cline,Patsy Cline,0,lead,rule,She's Got You,1962-01-27,patsy-cline,0
+Patti Austin A Duet With James Ingram,Patti Austin,0,lead,override,"Baby, Come To Me",1982-04-24,patti-austin,0
+Patti Austin A Duet With James Ingram,James Ingram,1,co-lead,override,"Baby, Come To Me",1982-04-24,james-ingram,0
 Patti Austin With James Ingram,Patti Austin,0,lead,ai x2 + seed,"Baby, Come To Me",1982-04-24,patti-austin,0
 Patti Austin With James Ingram,James Ingram,1,co-lead,ai x2 + seed,"Baby, Come To Me",1982-04-24,james-ingram,0
 Patti LaBelle,Patti LaBelle,0,lead,rule,New Attitude,1985-02-16,patti-labelle,0
@@ -7480,6 +7519,8 @@ Ray Charles,Ray Charles,0,lead,rule,That Lucky Old Sun,1963-12-07,ray-charles,0
 Ray Charles,Ray Charles,0,lead,rule,Together Again,1966-03-26,ray-charles,0
 Ray Charles,Ray Charles,0,lead,rule,You Are My Sunshine,1962-11-17,ray-charles,0
 Ray Charles,Ray Charles,0,lead,rule,You Don't Know Me,1962-07-28,ray-charles,0
+Ray Charles And His Orchestra With The Raelettes,Ray Charles,0,lead,override,Hit The Road Jack,1961-09-09,ray-charles,0
+Ray Charles And His Orchestra With The Raelettes,The Raelettes,1,own band,override,Hit The Road Jack,1961-09-09,the-raelettes,0
 Ray Charles and his Orchestra,Ray Charles,0,lead,ai adjudicated,Busted,1963-09-07,ray-charles,0
 Ray Charles and his Orchestra,Ray Charles,0,lead,ai adjudicated,Don't Set Me Free,1963-02-23,ray-charles,0
 Ray Charles and his Orchestra,Ray Charles,0,lead,ai adjudicated,Hide 'Nor Hair,1962-04-07,ray-charles,0
@@ -7996,6 +8037,8 @@ Sean Paul,Sean Paul,0,lead,rule,Gimme The Light,2002-05-04,sean-paul,0
 Sean Paul,Sean Paul,0,lead,rule,Like Glue,2003-06-07,sean-paul,0
 Sean Paul,Sean Paul,0,lead,rule,Temperature,2006-01-21,sean-paul,0
 Sean Paul,Sean Paul,0,lead,rule,We Be Burnin',2005-09-17,sean-paul,0
+Sean Paul Feat. Keyshia Cole,Sean Paul,0,lead,override,(When You Gonna) Give It Up To Me,2006-06-10,sean-paul,0
+Sean Paul Feat. Keyshia Cole,Keyshia Cole,1,featured,override,(When You Gonna) Give It Up To Me,2006-06-10,keyshia-cole,0
 Sean Paul Featuring Keyshia Cole,Sean Paul,0,lead,ai x2 + seed,(When You Gonna) Give It Up To Me,2006-06-10,sean-paul,0
 Sean Paul Featuring Keyshia Cole,Keyshia Cole,1,featured,ai x2 + seed,(When You Gonna) Give It Up To Me,2006-06-10,keyshia-cole,0
 Sean Paul Featuring Sasha,Sean Paul,0,lead,ai x2,I'm Still In Love With You,2004-01-03,sean-paul,0
@@ -8034,6 +8077,8 @@ Shaboozey,Shaboozey,0,lead,rule,Good News,2024-11-30,shaboozey,0
 Shades Of Blue,Shades Of Blue,0,lead,rule,Oh How Happy,1966-05-07,shades-of-blue,0
 Shadows Of Knight,Shadows Of Knight,0,lead,rule,Gloria,1966-03-19,shadows-of-knight,0
 Shaggy,Shaggy,0,lead,rule,Boombastic/In The Summertime,1995-05-20,shaggy,0
+"Shaggy Feat. Ricardo ""RikRok"" Ducent",Shaggy,0,lead,override,It Wasn't Me,2000-11-04,shaggy,0
+"Shaggy Feat. Ricardo ""RikRok"" Ducent","Ricardo ""RikRok"" Ducent",1,featured,override,It Wasn't Me,2000-11-04,ricardo-rikrok-ducent,0
 Shaggy Featuring Rayvon,Shaggy,0,lead,ai x2 + seed,Angel,2000-12-30,shaggy,0
 Shaggy Featuring Rayvon,Rayvon,1,featured,ai x2 + seed,Angel,2000-12-30,rayvon,0
 "Shaggy Featuring Ricardo ""RikRok"" Ducent",Shaggy,0,lead,ai x2 + seed,It Wasn't Me,2000-11-04,shaggy,0
@@ -8480,6 +8525,7 @@ Sybil,Sybil,0,lead,rule,Don't Make Me Over,1989-09-23,sybil,0
 Sylk-E. Fyne Featuring Chill,Sylk-E. Fyne,0,lead,ai x2 + seed,Romeo And Juliet,1998-02-14,sylk-e-fyne,0
 Sylk-E. Fyne Featuring Chill,Chill,1,featured,ai x2 + seed,Romeo And Juliet,1998-02-14,chill,0
 Sylvester,Sylvester,0,lead,rule,Dance (Disco Heat),1978-08-19,sylvester,0
+Sylvia,Sylvia,0,lead,rule,Nobody,1982-08-28,sylvia,0
 Sylvia (r&b),Sylvia,0,lead,ai adjudicated,Nobody,1982-08-28,sylvia,0
 Sylvia (r&b),Sylvia,0,lead,ai adjudicated,Pillow Talk,1973-03-24,sylvia,0
 Syndicate Of Sound,Syndicate Of Sound,0,lead,rule,Little Girl,1966-06-04,syndicate-of-sound,0
@@ -8870,6 +8916,7 @@ The Beau Brummels,The Beau Brummels,0,lead,rule,Just A Little,1965-04-17,the-bea
 The Beau Brummels,The Beau Brummels,0,lead,rule,"Laugh, Laugh",1965-01-02,the-beau-brummels,0
 The Beginning Of The End,The Beginning Of The End,0,lead,rule,Funky Nassau-Part I,1971-05-08,the-beginning-of-the-end,0
 The Bell Notes,The Bell Notes,0,lead,rule,I've Had It,1959-01-24,the-bell-notes,0
+The Bellamy Brothers,The Bellamy Brothers,0,lead,rule,Let Your Love Flow,1976-01-31,bellamy-brothers,0
 The Belle Stars,The Belle Stars,0,lead,rule,"Iko Iko (From ""Rain Man"")",1989-03-04,the-belle-stars,0
 The Bells,The Bells,0,lead,rule,Stay Awhile,1971-03-06,the-bells,0
 The Belmonts,The Belmonts,0,lead,rule,Tell Me Why,1961-05-20,the-belmonts,0
@@ -8918,6 +8965,7 @@ The Byrds,The Byrds,0,lead,rule,Turn! Turn! Turn! (To Everything There Is A Seas
 The Calling,The Calling,0,lead,rule,Wherever You Will Go,2001-11-10,the-calling,0
 The Capitols,The Capitols,0,lead,rule,Cool Jerk,1966-04-30,the-capitols,0
 The Capris,The Capris,0,lead,rule,There's A Moon Out Tonight,1960-12-31,the-capris,0
+The Captain & Tennille,The Captain & Tennille,0,lead,override,Love Will Keep Us Together,1975-04-19,captain-tennille,0
 The Caravelles,The Caravelles,0,lead,rule,You Don't Have To Be A Baby To Cry,1963-11-02,the-caravelles,0
 The Cars,The Cars,0,lead,rule,Drive,1984-08-04,the-cars,0
 The Cars,The Cars,0,lead,rule,Hello Again,1984-10-27,the-cars,0
@@ -10137,6 +10185,8 @@ Van Halen,Van Halen,0,lead,rule,Jump,1984-01-14,van-halen,0
 Van Halen,Van Halen,0,lead,rule,Panama,1984-06-23,van-halen,0
 Van Halen,Van Halen,0,lead,rule,When It's Love,1988-07-02,van-halen,0
 Van Halen,Van Halen,0,lead,rule,Why Can't This Be Love,1986-03-15,van-halen,0
+Van McCoy & The Soul City Symphony,Van McCoy,0,lead,override,The Hustle,1975-04-19,van-mccoy,0
+Van McCoy & The Soul City Symphony,The Soul City Symphony,1,own band,override,The Hustle,1975-04-19,the-soul-city-symphony,0
 Van McCoy And The Soul City Symphony,Van McCoy,0,lead,ai x2 + seed,The Hustle,1975-04-19,van-mccoy,0
 Van McCoy And The Soul City Symphony,The Soul City Symphony,1,own band,ai x2 + seed,The Hustle,1975-04-19,the-soul-city-symphony,0
 Van Morrison,Van Morrison,0,lead,rule,Brown Eyed Girl,1967-07-15,van-morrison,0
@@ -10257,6 +10307,9 @@ Whitney Houston & Mariah Carey,Mariah Carey,1,co-lead,ai x2,When You Believe,199
 Whitney Houston Feat. Faith Evans & Kelly Price,Whitney Houston,0,lead,ai x2 + seed,Heartbreak Hotel,1998-12-26,whitney-houston,0
 Whitney Houston Feat. Faith Evans & Kelly Price,Faith Evans,1,featured,ai x2 + seed,Heartbreak Hotel,1998-12-26,faith-evans,0
 Whitney Houston Feat. Faith Evans & Kelly Price,Kelly Price,2,featured,ai x2 + seed,Heartbreak Hotel,1998-12-26,kelly-price,0
+Whitney Houston Featuring The Florida Orchestra / Maestro Jahja Ling,Whitney Houston,0,lead,override,The Star Spangled Banner,1991-03-09,whitney-houston,0
+Whitney Houston Featuring The Florida Orchestra / Maestro Jahja Ling,The Florida Orchestra,1,backing act,override,The Star Spangled Banner,1991-03-09,the-florida-orchestra,0
+Whitney Houston Featuring The Florida Orchestra / Maestro Jahja Ling,Jahja Ling,2,backing act,override,The Star Spangled Banner,1991-03-09,jahja-ling,0
 Wilbert Harrison,Wilbert Harrison,0,lead,rule,Kansas City,1959-04-11,wilbert-harrison,0
 Wild Cherry,Wild Cherry,0,lead,rule,Play That Funky Music,1976-06-19,wild-cherry,0
 Will Smith,Will Smith,0,lead,rule,Gettin' Jiggy Wit It,1998-02-28,will-smith,0

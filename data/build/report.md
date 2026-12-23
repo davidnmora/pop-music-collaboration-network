@@ -4,32 +4,32 @@ Chart weeks through 2026-12-26.
 
 | Measure | Value | Last build |
 |---|---|---|
-| chart weeks | 3,570 | 3,569 |
-| chart weeks from second source | 32 | 31 |
-| songs top n | 8,588 | 8,587 |
+| chart weeks | 3,570 | 3,570 |
+| chart weeks from second source | 32 | 32 |
+| songs top n | 8,588 | 8,588 |
 | credits | 3,743 | 3,743 |
-| credits multi artist | 1,210 | 1,210 |
-| billed names | 3,372 | 3,372 |
-| artist ids | 3,290 | 3,290 |
-| artists with link | 1,106 | 1,106 |
-| links | 1,651 | 1,651 |
-| collaborative songs | 1,316 | 1,316 |
-| components | 183 | 183 |
-| largest component | 630 | 630 |
-| two artist components | 125 | 125 |
-| links only own band | 48 | 48 |
-| islands dropped single credit | 85 | 85 |
-| artists dropped in islands | 171 | 171 |
-| membership links | 151 | 151 |
-| components with membership | 166 | 166 |
-| links first before 1990 | 197 | 197 |
-| links first from 2000 | 1,280 | 1,280 |
+| credits multi artist | 1,228 | 1,210 |
+| billed names | 3,384 | 3,372 |
+| artist ids | 3,295 | 3,290 |
+| artists with link | 1,113 | 1,106 |
+| links | 1,668 | 1,651 |
+| collaborative songs | 1,335 | 1,316 |
+| components | 182 | 183 |
+| largest component | 637 | 630 |
+| two artist components | 124 | 125 |
+| links only own band | 50 | 48 |
+| islands dropped single credit | 84 | 85 |
+| artists dropped in islands | 169 | 171 |
+| membership links | 154 | 151 |
+| components with membership | 165 | 166 |
+| links first before 1990 | 207 | 197 |
+| links first from 2000 | 1,284 | 1,280 |
 
-**Credit sources:** ai adjudicated 182, ai x2 445, ai x2 + seed 716, override 15, rule 2,392
+**Credit sources:** ai adjudicated 182, ai x2 445, ai x2 + seed 715, override 35, rule 2,397
 
-**Roles on collaborative songs:** backing act 57, co-lead 454, featured 991, lead 1,250, own band 123, producer/DJ 103
+**Roles on collaborative songs:** backing act 60, co-lead 454, featured 997, lead 1,269, own band 139, producer/DJ 103
 
-**Most collaborators:** Lil Wayne 59, Drake 48, Nicki Minaj 42, Kanye West 38, Justin Bieber 32, Jay-Z 28, Kendrick Lamar 26, Travis Scott 25, Chris Brown 24, Diddy 24, Ludacris 23, Future 21, Post Malone 21, T-Pain 21, Cardi B 20, Rihanna 20, DJ Khaled 18, Eminem 18, Lil' Kim 16, R. Kelly 16, Usher 16, 21 Savage 15, Akon 15, Bruno Mars 15, Lil Baby 15
+**Most collaborators:** Lil Wayne 59, Drake 48, Nicki Minaj 42, Kanye West 38, Justin Bieber 32, Jay-Z 28, Kendrick Lamar 26, Travis Scott 25, Chris Brown 24, Diddy 24, Ludacris 23, Future 21, Post Malone 21, T-Pain 21, Cardi B 20, Rihanna 20, DJ Khaled 18, Eminem 18, Lil' Kim 16, R. Kelly 16, Usher 16, 21 Savage 15, Akon 15, Beyonce 15, Bruno Mars 15
 
 **Artist names that differ only by 'The' or one or two letters** (52), checked by the alias passes; listed so a person can look again:
 

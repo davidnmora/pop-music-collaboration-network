@@ -42,7 +42,7 @@ export const STORIES: Story[] = [
       {
         title: 'A sky of duets',
         text: [
-          'Through the 1960s, sharing a billing on a hit is rare, and it mostly happens once. By the end of 1969 there are 99 artists here in 43 separate clusters (connected components), and no cluster holds more than four.',
+          'Through the 1960s, sharing a billing on a hit is rare, and it mostly happens once. By the end of 1969 there are 103 artists here in 45 separate clusters (connected components), and no cluster holds more than four.',
           'There is nothing to be at the center of yet.',
         ],
         era: [1958, 1970],
@@ -77,7 +77,7 @@ export const STORIES: Story[] = [
         title: 'The 1980s: a chain of duets',
         text: [
           'The duet ballad links a few more. Kenny Rogers and James Ingram reach six distinct collaborators each, and they meet on one song in 1984.',
-          'Their cluster grows to 17 artists by the end of the decade, with Quincy Jones, Linda Ronstadt and Kim Carnes in it. That is still only 6% of the artists in the collaboration network: pop collaboration remains an archipelago.',
+          'Their cluster grows to 18 artists by the end of the decade, with Quincy Jones, Linda Ronstadt and Kim Carnes in it. That is still only 6% of the artists in the collaboration network: pop collaboration remains an archipelago.',
         ],
         era: [1958, 1990],
         playFrom: 1975,
@@ -91,7 +91,7 @@ export const STORIES: Story[] = [
         title: 'The late 1990s: the guest verse',
         text: [
           'Hip-hop and R&B make the featured guest a habit. Between 1996 and 1999 Diddy shares hits with ten different artists, among them Mase, The Notorious B.I.G., Faith Evans and Lil\u2019 Kim.',
-          'The largest cluster (connected component) jumps from 17 artists to 74. For the first time the network has a middle, and Diddy is in it.',
+          'The largest cluster (connected component) jumps from 18 artists to 89. For the first time the network has a middle, and Diddy is in it.',
         ],
         era: [1958, 2000],
         playFrom: 1990,
@@ -104,7 +104,7 @@ export const STORIES: Story[] = [
         title: 'One song can join two worlds',
         text: [
           'Clusters now merge as they grow. In December 2002, "All I Have" puts Jennifer Lopez and LL Cool J on one record, and his cluster (connected component) of seven joins the main one.',
-          'That year the largest cluster grows from 101 artists to 142, the biggest jump in a single year so far.',
+          'That year the largest cluster grows from 116 artists to 157, the biggest jump in a single year so far.',
         ],
         era: [1958, 2003],
         playFrom: 2000,
@@ -116,8 +116,8 @@ export const STORIES: Story[] = [
       {
         title: 'Measuring the middle: the go-between',
         text: [
-          'By the end of 2004 a third of all artists sit in one connected cluster. Now "center" can be measured: take every pair of artists, find the shortest chain of collaborations between them, and count how often someone is on it (betweenness centrality).',
-          'Diddy is on 5.5% of those chains, ahead of R. Kelly at 3.5%. He also has the most distinct collaborators, 22.',
+          'By the end of 2004 more than a third of all artists sit in one connected cluster. Now "center" can be measured: take every pair of artists, find the shortest chain of collaborations between them, and count how often someone is on it (betweenness centrality).',
+          'Diddy is on 6.1% of those chains, ahead of R. Kelly at 3.7%. He also has the most distinct collaborators, 22.',
         ],
         era: [1958, 2005],
         playFrom: 2003,
@@ -158,8 +158,8 @@ export const STORIES: Story[] = [
       {
         title: 'More than half in one cluster',
         text: [
-          'By the end of 2017, 457 of the 912 artists in the collaboration network so far, just over half, are joined in a single cluster (connected component): from any one of them, a chain of shared hits leads to any other.',
-          'The other 455 are spread across 175 small clusters: 122 of them are just a pair of artists, and the next largest holds only 17.',
+          'By the end of 2017, 472 of the 919 artists in the collaboration network so far, just over half, are joined in a single cluster (connected component): from any one of them, a chain of shared hits leads to any other.',
+          'The other 447 are spread across 173 small clusters: 121 of them are just a pair of artists, and the next largest holds only 18.',
         ],
         era: [1958, 2018],
         cluster: true,
@@ -168,7 +168,7 @@ export const STORIES: Story[] = [
         title: 'The 2000s alone: Lil Wayne and Ludacris',
         text: [
           'The picture so far adds every year on top of the last. Looking at one decade at a time shows who held the middle then.',
-          'In the 2000s it is close: Lil Wayne has 25 distinct collaborators and is on 8.9% of the shortest chains (betweenness centrality), Ludacris 18 and 7.9%.',
+          'In the 2000s it is close: Lil Wayne has 25 distinct collaborators and is on 8.8% of the shortest chains (betweenness centrality), Ludacris 18 and 7.9%.',
         ],
         era: [2000, 2010],
         highlight: ['lil-wayne', 'ludacris'],
@@ -178,7 +178,7 @@ export const STORIES: Story[] = [
       {
         title: 'The 2010s: Nicki Minaj',
         text: [
-          'Nicki Minaj shares hits with 34 different artists in ten years and is on 16.5% of the shortest chains (betweenness centrality), the highest share anyone reaches in any decade.',
+          'Nicki Minaj shares hits with 34 different artists in ten years and is on 16.2% of the shortest chains (betweenness centrality), the highest share anyone reaches in any decade.',
           'Lil Wayne is second, and Justin Bieber third, with collaborators from Ed Sheeran and Dan + Shay to Daddy Yankee and Skrillex.',
         ],
         era: [2010, 2020],
@@ -201,7 +201,7 @@ export const STORIES: Story[] = [
         title: 'So who is at the center?',
         text: [
           'Over the whole history, Lil Wayne: 59 distinct collaborators, the top go-between (betweenness centrality) and the closest to everyone else (harmonic closeness centrality). Nicki Minaj and Drake follow, and Drake has by far the most shared hits, 90.',
-          'Today 630 of 1,106 artists, 57%, are joined in one cluster (connected component) that did not exist before the late 1990s. Open Rankings to see where anyone stands, in any era.',
+          'Today 637 of 1,113 artists, 57%, are joined in one cluster (connected component) that did not exist before the late 1990s. Open Rankings to see where anyone stands, in any era.',
         ],
         era: [1958, 2027],
         highlight: ['lil-wayne', 'nicki-minaj', 'drake'],

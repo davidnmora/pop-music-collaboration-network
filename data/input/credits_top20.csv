@@ -51,6 +51,8 @@ credit,artist,position,role,source
 4PM,4PM,0,lead,rule
 5 Seconds Of Summer,5 Seconds Of Summer,0,lead,rule
 50 Cent,50 Cent,0,lead,rule
+50 Cent Feat. Mobb Deep,50 Cent,0,lead,override
+50 Cent Feat. Mobb Deep,Mobb Deep,1,featured,override
 50 Cent Featuring Justin Timberlake & Timbaland,50 Cent,0,lead,ai x2 + seed
 50 Cent Featuring Justin Timberlake & Timbaland,Justin Timberlake,1,featured,ai x2 + seed
 50 Cent Featuring Justin Timberlake & Timbaland,Timbaland,2,featured,ai x2 + seed
@@ -626,6 +628,7 @@ Bubba Sparxxx Featuring Ying Yang Twins & Mr. ColliPark,Mr. ColliPark,2,producer
 Buckcherry,Buckcherry,0,lead,rule
 Buckner & Garcia,Buckner & Garcia,0,lead,ai x2 + seed
 Buddy Holly,Buddy Holly,0,lead,rule
+Buffalo Springfield,Buffalo Springfield,0,lead,rule
 Burl Ives,Burl Ives,0,lead,rule
 Burton Cummings,Burton Cummings,0,lead,rule
 Busta Rhymes,Busta Rhymes,0,lead,rule
@@ -1147,6 +1150,8 @@ Des'ree,Des'ree,0,lead,rule
 Desiigner,Desiigner,0,lead,rule
 Desmond Dekker & The Aces,Desmond Dekker,0,lead,ai x2 + seed
 Desmond Dekker & The Aces,The Aces,1,own band,ai x2 + seed
+Desmond Dekker And The Aces,Desmond Dekker,0,lead,override
+Desmond Dekker And The Aces,The Aces,1,own band,override
 Destiny's Child,Destiny's Child,0,lead,rule
 Destiny's Child Featuring T.I. & Lil Wayne,Destiny's Child,0,lead,ai x2 + seed
 Destiny's Child Featuring T.I. & Lil Wayne,T.I.,1,featured,ai x2 + seed
@@ -1191,6 +1196,10 @@ Dion & The Belmonts,The Belmonts,1,own band,ai x2 + seed
 Dion (Di Muci),Dion,0,lead,ai adjudicated
 Dion Di Muci,Dion Di Muci,0,lead,rule
 Dionne & Friends,Dionne,0,lead,ai adjudicated
+"Dionne & Friends Featuring Elton John, Gladys Knight And Stevie Wonder",Dionne,0,lead,override
+"Dionne & Friends Featuring Elton John, Gladys Knight And Stevie Wonder",Elton John,1,featured,override
+"Dionne & Friends Featuring Elton John, Gladys Knight And Stevie Wonder",Gladys Knight,2,featured,override
+"Dionne & Friends Featuring Elton John, Gladys Knight And Stevie Wonder",Stevie Wonder,3,featured,override
 Dionne Farris,Dionne Farris,0,lead,rule
 Dionne Warwick,Dionne Warwick,0,lead,rule
 Dionne Warwick & Jeffrey Osborne,Dionne Warwick,0,lead,ai adjudicated
@@ -1622,6 +1631,9 @@ Florida Georgia Line Featuring Luke Bryan,Florida Georgia Line,0,lead,ai x2
 Florida Georgia Line Featuring Luke Bryan,Luke Bryan,1,featured,ai x2
 Florida Georgia Line Featuring Nelly,Florida Georgia Line,0,lead,ai x2 + seed
 Florida Georgia Line Featuring Nelly,Nelly,1,featured,ai x2 + seed
+Florida Georgia Line Ft. Jason Derulo & Luke Bryan,Florida Georgia Line,0,lead,override
+Florida Georgia Line Ft. Jason Derulo & Luke Bryan,Jason Derulo,1,featured,override
+Florida Georgia Line Ft. Jason Derulo & Luke Bryan,Luke Bryan,2,featured,override
 Floyd Cramer,Floyd Cramer,0,lead,rule
 Floyd Robinson,Floyd Robinson,0,lead,rule
 Flume Featuring Kai,Flume,0,producer/DJ,ai x2
@@ -1886,6 +1898,8 @@ Henry Mancini And His Orchestra,Henry Mancini,0,lead,ai adjudicated
 Herb Alpert,Herb Alpert,0,lead,rule
 Herb Alpert & The Tijuana Brass,Herb Alpert,0,lead,ai adjudicated
 Herb Alpert & The Tijuana Brass,The Tijuana Brass,1,own band,ai adjudicated
+Herb Alpert And Tijuana Brass,Herb Alpert,0,lead,override
+Herb Alpert And Tijuana Brass,Tijuana Brass,1,own band,override
 Herbie Mann,Herbie Mann,0,lead,rule
 Herman's Hermits,Herman's Hermits,0,lead,rule
 Hev-D,Hev-D,0,lead,rule
@@ -2284,6 +2298,9 @@ John Travolta & Olivia Newton-John,John Travolta,0,lead,ai x2 + seed
 John Travolta & Olivia Newton-John,Olivia Newton-John,1,co-lead,ai x2 + seed
 John Travolta & Olivia Newton-John & Cast,John Travolta,0,lead,ai adjudicated
 John Travolta & Olivia Newton-John & Cast,Olivia Newton-John,1,co-lead,ai adjudicated
+"John Travolta, Olivia Newton-John & Grease Cast",John Travolta,0,lead,override
+"John Travolta, Olivia Newton-John & Grease Cast",Olivia Newton-John,1,co-lead,override
+"John Travolta, Olivia Newton-John & Grease Cast",Grease Cast,2,backing act,override
 John Waite,John Waite,0,lead,rule
 John Williams,John Williams,0,lead,rule
 Johnnie Taylor,Johnnie Taylor,0,lead,rule
@@ -2359,6 +2376,7 @@ Julio Iglesias & Diana Ross,Diana Ross,1,co-lead,ai x2
 Julio Iglesias And Willie Nelson,Julio Iglesias,0,lead,ai x2 + seed
 Julio Iglesias And Willie Nelson,Willie Nelson,1,co-lead,ai x2 + seed
 Jump 'n The Saddle,Jump 'n The Saddle,0,lead,ai x2
+Jumpin' Gene Simmons,Jumpin' Gene Simmons,0,lead,rule
 Jung Kook,Jung Kook,0,lead,rule
 Jung Kook & Jack Harlow,Jung Kook,0,lead,ai x2 + seed
 Jung Kook & Jack Harlow,Jack Harlow,1,co-lead,ai x2 + seed
@@ -2587,6 +2605,9 @@ Kid Ink Featuring Chris Brown,Chris Brown,1,featured,ai x2
 Kid Rock,Kid Rock,0,lead,rule
 Kid Rock Featuring Sheryl Crow,Kid Rock,0,lead,ai x2 + seed
 Kid Rock Featuring Sheryl Crow,Sheryl Crow,1,featured,ai x2 + seed
+Kid Rock Featuring Sheryl Crow Or Allison Moorer,Kid Rock,0,lead,override
+Kid Rock Featuring Sheryl Crow Or Allison Moorer,Sheryl Crow,1,featured,override
+Kid Rock Featuring Sheryl Crow Or Allison Moorer,Allison Moorer,2,featured,override
 Kiiara,Kiiara,0,lead,rule
 Kim Carnes,Kim Carnes,0,lead,rule
 Kim Wilde,Kim Wilde,0,lead,rule
@@ -2652,6 +2673,8 @@ Lamont Dozier,Lamont Dozier,0,lead,rule
 Lana Del Rey,Lana Del Rey,0,lead,rule
 Lana Del Rey & Cedric Gervais,Lana Del Rey,0,lead,ai adjudicated
 Lana Del Rey & Cedric Gervais,Cedric Gervais,1,producer/DJ,ai adjudicated
+Lana Del Rey vs. Cedric Gervais,Lana Del Rey,0,lead,override
+Lana Del Rey vs. Cedric Gervais,Cedric Gervais,1,producer/DJ,override
 Larry Finnegan,Larry Finnegan,0,lead,rule
 Larry Graham,Larry Graham,0,lead,rule
 Larry Groce,Larry Groce,0,lead,rule
@@ -2794,13 +2817,13 @@ Lil Wayne Featuring XXXTENTACION,XXXTENTACION,1,featured,ai x2 + seed
 Lil' Flip,Lil' Flip,0,lead,rule
 Lil' Flip Featuring Lea,Lil' Flip,0,lead,ai x2 + seed
 Lil' Flip Featuring Lea,Lea,1,featured,ai x2 + seed
-"Lil' Kim Feat. Da Brat, Left Eye, Missy Elliott & Angie Mar",Lil' Kim,0,lead,ai x2 + seed
-"Lil' Kim Feat. Da Brat, Left Eye, Missy Elliott & Angie Mar",Da Brat,1,featured,ai x2 + seed
-"Lil' Kim Feat. Da Brat, Left Eye, Missy Elliott & Angie Mar",Left Eye,2,featured,ai x2 + seed
-"Lil' Kim Feat. Da Brat, Left Eye, Missy Elliott & Angie Mar",Missy Elliott,3,featured,ai x2 + seed
-"Lil' Kim Feat. Da Brat, Left Eye, Missy Elliott & Angie Mar",Angie Mar,4,featured,ai x2 + seed
 Lil' Kim Featuring 50 Cent,Lil' Kim,0,lead,ai x2 + seed
 Lil' Kim Featuring 50 Cent,50 Cent,1,featured,ai x2 + seed
+"Lil' Kim Featuring Da Brat, Left Eye, Missy Elliott & Angie Martinez",Lil' Kim,0,lead,override
+"Lil' Kim Featuring Da Brat, Left Eye, Missy Elliott & Angie Martinez",Da Brat,1,featured,override
+"Lil' Kim Featuring Da Brat, Left Eye, Missy Elliott & Angie Martinez",Left Eye,2,featured,override
+"Lil' Kim Featuring Da Brat, Left Eye, Missy Elliott & Angie Martinez",Missy Elliott,3,featured,override
+"Lil' Kim Featuring Da Brat, Left Eye, Missy Elliott & Angie Martinez",Angie Martinez,4,featured,override
 Lil' Kim Featuring Mr. Cheeks,Lil' Kim,0,lead,ai x2
 Lil' Kim Featuring Mr. Cheeks,Mr. Cheeks,1,featured,ai x2
 Lil' Kim Featuring Puff Daddy,Lil' Kim,0,lead,ai x2
@@ -3000,6 +3023,9 @@ Major Lazer & DJ Snake Featuring MO,MO,2,featured,ai x2 + seed
 Major Lazer Featuring Justin Bieber & MO,Major Lazer,0,producer/DJ,ai x2 + seed
 Major Lazer Featuring Justin Bieber & MO,Justin Bieber,1,featured,ai x2 + seed
 Major Lazer Featuring Justin Bieber & MO,MO,2,featured,ai x2 + seed
+Major Lazer X DJ Snake Featuring Mo,Major Lazer,0,producer/DJ,override
+Major Lazer X DJ Snake Featuring Mo,DJ Snake,1,producer/DJ,override
+Major Lazer X DJ Snake Featuring Mo,Mo,2,featured,override
 Malcolm Todd,Malcolm Todd,0,lead,rule
 Malo,Malo,0,lead,rule
 Maluma & The Weeknd,Maluma,0,lead,ai adjudicated
@@ -3133,6 +3159,8 @@ Meek Mill Featuring Rick Ross & JAY-Z,JAY-Z,2,featured,ai x2
 Megan Thee Stallion,Megan Thee Stallion,0,lead,rule
 Megan Thee Stallion & Dua Lipa,Megan Thee Stallion,0,lead,ai x2
 Megan Thee Stallion & Dua Lipa,Dua Lipa,1,co-lead,ai x2
+Megan Thee Stallion Featuring Beyonce,Megan Thee Stallion,0,lead,override
+Megan Thee Stallion Featuring Beyonce,Beyonce,1,featured,override
 "Megan Thee Stallion, Nicki Minaj & Ty Dolla $ign",Megan Thee Stallion,0,lead,ai x2
 "Megan Thee Stallion, Nicki Minaj & Ty Dolla $ign",Nicki Minaj,1,co-lead,ai x2
 "Megan Thee Stallion, Nicki Minaj & Ty Dolla $ign",Ty Dolla $ign,2,co-lead,ai x2
@@ -3251,6 +3279,7 @@ MoKenStef,MoKenStef,0,lead,rule
 Moby Featuring Gwen Stefani,Moby,0,lead,override
 Moby Featuring Gwen Stefani,Gwen Stefani,1,featured,override
 Mocedades,Mocedades,0,lead,rule
+Moments,Moments,0,lead,rule
 Moneybagg Yo,Moneybagg Yo,0,lead,rule
 Mongo Santamaria Band,Mongo Santamaria Band,0,lead,rule
 Monica,Monica,0,lead,rule
@@ -3408,6 +3437,9 @@ Nicki Minaj Featuring Drake & Lil Wayne,Lil Wayne,2,featured,ai x2
 "Nicki Minaj Featuring Drake, Lil Wayne & Chris Brown",Chris Brown,3,featured,ai x2
 Nicki Minaj Featuring Rihanna,Nicki Minaj,0,lead,ai x2
 Nicki Minaj Featuring Rihanna,Rihanna,1,featured,ai x2
+Nicki Minaj With Drake & Lil Wayne,Nicki Minaj,0,lead,override
+Nicki Minaj With Drake & Lil Wayne,Drake,1,co-lead,override
+Nicki Minaj With Drake & Lil Wayne,Lil Wayne,2,co-lead,override
 Nicki Minaj X Lil Baby,Nicki Minaj,0,lead,ai x2 + seed
 Nicki Minaj X Lil Baby,Lil Baby,1,co-lead,ai x2 + seed
 "Nicki Minaj, Drake & Lil Wayne",Nicki Minaj,0,lead,ai x2
@@ -3466,6 +3498,8 @@ Olivia Dean,Olivia Dean,0,lead,rule
 Olivia Newton-John,Olivia Newton-John,0,lead,rule
 Olivia Newton-John & Cliff Richard,Olivia Newton-John,0,lead,ai x2
 Olivia Newton-John & Cliff Richard,Cliff Richard,1,co-lead,ai x2
+Olivia Newton-John And Cliff Richard,Olivia Newton-John,0,lead,override
+Olivia Newton-John And Cliff Richard,Cliff Richard,1,co-lead,override
 Olivia Newton-John/Electric Light Orchestra,Olivia Newton-John,0,lead,ai x2 + seed
 Olivia Newton-John/Electric Light Orchestra,Electric Light Orchestra,1,co-lead,ai x2 + seed
 Olivia Rodrigo,Olivia Rodrigo,0,lead,rule
@@ -3529,6 +3563,8 @@ Patrick Hernandez,Patrick Hernandez,0,lead,rule
 Patrick Swayze (Featuring Wendy Fraser),Patrick Swayze,0,lead,ai x2 + seed
 Patrick Swayze (Featuring Wendy Fraser),Wendy Fraser,1,featured,ai x2 + seed
 Patsy Cline,Patsy Cline,0,lead,rule
+Patti Austin A Duet With James Ingram,Patti Austin,0,lead,override
+Patti Austin A Duet With James Ingram,James Ingram,1,co-lead,override
 Patti Austin With James Ingram,Patti Austin,0,lead,ai x2 + seed
 Patti Austin With James Ingram,James Ingram,1,co-lead,ai x2 + seed
 Patti LaBelle,Patti LaBelle,0,lead,rule
@@ -3831,6 +3867,8 @@ Ravyn Lenae,Ravyn Lenae,0,lead,rule
 Ray Anthony and His Orchestra,Ray Anthony,0,lead,ai adjudicated
 Ray Barretto,Ray Barretto,0,lead,rule
 Ray Charles,Ray Charles,0,lead,rule
+Ray Charles And His Orchestra With The Raelettes,Ray Charles,0,lead,override
+Ray Charles And His Orchestra With The Raelettes,The Raelettes,1,own band,override
 Ray Charles and his Orchestra,Ray Charles,0,lead,ai adjudicated
 Ray Conniff And The Singers,Ray Conniff,0,lead,ai adjudicated
 Ray J,Ray J,0,lead,rule
@@ -4083,6 +4121,8 @@ Sean Kingston,Sean Kingston,0,lead,rule
 Sean Kingston & Justin Bieber,Sean Kingston,0,lead,ai x2
 Sean Kingston & Justin Bieber,Justin Bieber,1,co-lead,ai x2
 Sean Paul,Sean Paul,0,lead,rule
+Sean Paul Feat. Keyshia Cole,Sean Paul,0,lead,override
+Sean Paul Feat. Keyshia Cole,Keyshia Cole,1,featured,override
 Sean Paul Featuring Keyshia Cole,Sean Paul,0,lead,ai x2 + seed
 Sean Paul Featuring Keyshia Cole,Keyshia Cole,1,featured,ai x2 + seed
 Sean Paul Featuring Sasha,Sean Paul,0,lead,ai x2
@@ -4107,6 +4147,8 @@ Shaboozey,Shaboozey,0,lead,rule
 Shades Of Blue,Shades Of Blue,0,lead,rule
 Shadows Of Knight,Shadows Of Knight,0,lead,rule
 Shaggy,Shaggy,0,lead,rule
+"Shaggy Feat. Ricardo ""RikRok"" Ducent",Shaggy,0,lead,override
+"Shaggy Feat. Ricardo ""RikRok"" Ducent","Ricardo ""RikRok"" Ducent",1,featured,override
 Shaggy Featuring Rayvon,Shaggy,0,lead,ai x2 + seed
 Shaggy Featuring Rayvon,Rayvon,1,featured,ai x2 + seed
 "Shaggy Featuring Ricardo ""RikRok"" Ducent",Shaggy,0,lead,ai x2 + seed
@@ -4332,6 +4374,7 @@ Sybil,Sybil,0,lead,rule
 Sylk-E. Fyne Featuring Chill,Sylk-E. Fyne,0,lead,ai x2 + seed
 Sylk-E. Fyne Featuring Chill,Chill,1,featured,ai x2 + seed
 Sylvester,Sylvester,0,lead,rule
+Sylvia,Sylvia,0,lead,rule
 Sylvia (r&b),Sylvia,0,lead,ai adjudicated
 Syndicate Of Sound,Syndicate Of Sound,0,lead,rule
 T'Pau,T'Pau,0,lead,rule
@@ -4451,6 +4494,7 @@ The Beatles With Billy Preston,Billy Preston,1,co-lead,ai x2 + seed
 The Beau Brummels,The Beau Brummels,0,lead,rule
 The Beginning Of The End,The Beginning Of The End,0,lead,rule
 The Bell Notes,The Bell Notes,0,lead,rule
+The Bellamy Brothers,The Bellamy Brothers,0,lead,rule
 The Belle Stars,The Belle Stars,0,lead,rule
 The Bells,The Bells,0,lead,rule
 The Belmonts,The Belmonts,0,lead,rule
@@ -4476,6 +4520,7 @@ The Byrds,The Byrds,0,lead,rule
 The Calling,The Calling,0,lead,rule
 The Capitols,The Capitols,0,lead,rule
 The Capris,The Capris,0,lead,rule
+The Captain & Tennille,The Captain & Tennille,0,lead,override
 The Caravelles,The Caravelles,0,lead,rule
 The Cars,The Cars,0,lead,rule
 The Carters,The Carters,0,lead,rule
@@ -5051,6 +5096,8 @@ Usher Featuring Young Jeezy,Young Jeezy,1,featured,ai x2 + seed
 Usher Featuring will.i.am,Usher,0,lead,ai x2 + seed
 Usher Featuring will.i.am,will.i.am,1,featured,ai x2 + seed
 Van Halen,Van Halen,0,lead,rule
+Van McCoy & The Soul City Symphony,Van McCoy,0,lead,override
+Van McCoy & The Soul City Symphony,The Soul City Symphony,1,own band,override
 Van McCoy And The Soul City Symphony,Van McCoy,0,lead,ai x2 + seed
 Van McCoy And The Soul City Symphony,The Soul City Symphony,1,own band,ai x2 + seed
 Van Morrison,Van Morrison,0,lead,rule
@@ -5120,6 +5167,9 @@ Whitney Houston & Mariah Carey,Mariah Carey,1,co-lead,ai x2
 Whitney Houston Feat. Faith Evans & Kelly Price,Whitney Houston,0,lead,ai x2 + seed
 Whitney Houston Feat. Faith Evans & Kelly Price,Faith Evans,1,featured,ai x2 + seed
 Whitney Houston Feat. Faith Evans & Kelly Price,Kelly Price,2,featured,ai x2 + seed
+Whitney Houston Featuring The Florida Orchestra / Maestro Jahja Ling,Whitney Houston,0,lead,override
+Whitney Houston Featuring The Florida Orchestra / Maestro Jahja Ling,The Florida Orchestra,1,backing act,override
+Whitney Houston Featuring The Florida Orchestra / Maestro Jahja Ling,Jahja Ling,2,backing act,override
 Wilbert Harrison,Wilbert Harrison,0,lead,rule
 Wild Cherry,Wild Cherry,0,lead,rule
 Will Smith,Will Smith,0,lead,rule
