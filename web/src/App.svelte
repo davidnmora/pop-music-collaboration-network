@@ -57,6 +57,8 @@
   let pointer = $state({ x: 0, y: 0 });
   /** Artists with a face cut-out, known without loading the images (tooltip, search). */
   let faceIds = $state.raw<Set<string> | null>(null);
+  // faces.json also holds faces for artists outside the graph; count only those drawn
+  const faceCount = $derived(faceIds && graph ? [...faceIds].filter((id) => graph!.nodeById.has(id)).length : null);
   let optionsOpen = $state(false);
   let optionsEl = $state<HTMLElement>();
   let tipW = $state(0);
@@ -1146,7 +1148,7 @@
               <input type="checkbox" bind:checked={showFaces} />
               <span>
                 Faces
-                <small>Show a photo in place of the star for the {faceIds ? faceIds.size : '150 or so'} artists who have one.</small>
+                <small>Show a photo in place of the star for the {faceCount ?? 'about 200'} artists who have one.</small>
               </span>
             </label>
             <fieldset>
@@ -1217,7 +1219,7 @@
       checked by the author. Each credit was split into artists by two independent AI passes plus hand review.
     </p>
     <p>
-      With Faces on, about 150 artists appear as photo cut-outs, toned to one grey so the
+      With Faces on, about 200 artists appear as photo cut-outs, toned to one grey so the
       mix of colour and black-and-white sources reads evenly. The photos come from Wikimedia Commons and other
       sources under the licenses below.
     </p>
