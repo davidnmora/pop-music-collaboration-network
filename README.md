@@ -24,7 +24,7 @@ Archived origin (GitHub only): `hot100` (now `charts/` in the data repo), `pop-l
 ## Run the app locally
 
 The graph and its layouts (`web/public/data/graph.json`, `layout.json`, `layout.bin`) are committed, so the site runs without
-Python or a rebuild. Needs Node 20 or later.
+Python or a rebuild. Needs Node 26 (pinned in `.nvmrc`; the layout depends on the Node version).
 
 ```
 cd web
@@ -45,7 +45,7 @@ the years or keep each in its final place.
 
 ## Rebuild the graph
 
-Needs Python 3.9 or later and Node 20 or later.
+Needs Python 3.9 or later and Node 26 (pinned in `.nvmrc`; the layout depends on the Node version).
 
 ```
 make setup            # once: virtual environment and packages
