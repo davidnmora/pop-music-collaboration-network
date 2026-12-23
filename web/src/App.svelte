@@ -1146,7 +1146,7 @@
               <input type="checkbox" bind:checked={showFaces} />
               <span>
                 Faces
-                <small>Show a photo in place of the star for the {faceIds ? faceIds.size : 'hundred or so'} artists who have one.</small>
+                <small>Show a photo in place of the star for the {faceIds ? faceIds.size : '150 or so'} artists who have one.</small>
               </span>
             </label>
             <fieldset>
@@ -1217,7 +1217,7 @@
       checked by the author. Each credit was split into artists by two independent AI passes plus hand review.
     </p>
     <p>
-      With Faces on, about a hundred artists appear as photo cut-outs, toned to one grey so the
+      With Faces on, about 150 artists appear as photo cut-outs, toned to one grey so the
       mix of colour and black-and-white sources reads evenly. The photos come from Wikimedia Commons and other
       sources under the licenses below.
     </p>
