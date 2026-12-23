@@ -2,6 +2,13 @@
  "eyeLine": 0.42,
  "faceWidth": 0.3,
  "faces": {
+  "2-chainz": {
+   "author": "The Pudding",
+   "license": "The Pudding (reuse permitted to David)",
+   "name": "2 Chainz",
+   "source": "pudding-hhw",
+   "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 399, 2 Chainz)"
+  },
   "21-savage": {
    "author": "Ralph Arvesen from Round Mountain, Texas",
    "license": "CC BY 2.0",
@@ -15,6 +22,20 @@
    "name": "50 Cent",
    "source": "pudding-hhw",
    "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 30, 50 Cent)"
+  },
+  "adam-levine": {
+   "author": "gashleygoh",
+   "license": "CC BY-SA 2.0",
+   "name": "Adam Levine",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:AdamLevine2011.jpg"
+  },
+  "adele": {
+   "author": "Marc E.",
+   "license": "CC BY 2.0",
+   "name": "Adele",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Adele_2016.jpg"
   },
   "aerosmith": {
    "author": "Gage Skidmore",
@@ -30,12 +51,33 @@
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Akon_DF2_4639_(47859034612)_(cropped).jpg"
   },
+  "al-green": {
+   "author": "Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA",
+   "license": "CC BY-SA 2.0",
+   "name": "Al Green",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Al_Green_in_Washington_D.C.jpg"
+  },
   "alicia-keys": {
    "author": "PhilipRomanoPhoto",
    "license": "CC BY 4.0",
    "name": "Alicia Keys",
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:AliciaKeys-byPhilipRomano2.jpg"
+  },
+  "andy-williams": {
+   "author": "TheAudioDB",
+   "license": "fair use (web image)",
+   "name": "Andy Williams",
+   "source": "audiodb",
+   "url": "https://r2.theaudiodb.com/images/media/artist/thumb/williams-andy-4fdda99b5aa8c.jpg"
+  },
+  "ann-wilson": {
+   "author": "Frank Schwichtenberg",
+   "license": "CC BY-SA 4.0",
+   "name": "Ann Wilson",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Ann_Wilson_-_Wacken_Open_Air_2022_03.jpg"
   },
   "aretha-franklin": {
    "author": "",
@@ -72,6 +114,13 @@
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Barbra_Streisand_with_Francis_Collins_and_Anthony_Fauci_(27806589237)_(cropped).jpg"
   },
+  "barry-gibb": {
+   "author": "Raph_PH",
+   "license": "CC BY 2.0",
+   "name": "Barry Gibb",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Barry_Gibb_in_2017-Glasto17-197_(34744934874).jpg"
+  },
   "barry-manilow": {
    "author": "",
    "license": "fair use (web image)",
@@ -93,6 +142,13 @@
    "source": "web",
    "url": "https://r2.theaudiodb.com/images/media/artist/fanart/eaji0q1755600873.jpg"
   },
+  "big-sean": {
+   "author": "The Pudding",
+   "license": "The Pudding (reuse permitted to David)",
+   "name": "Big Sean",
+   "source": "pudding-hhw",
+   "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 238, Big Sean)"
+  },
   "billie-eilish": {
    "author": "Raph_PH",
    "license": "CC BY 4.0",
@@ -107,12 +163,33 @@
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Billy_Joel_Shankbone_NYC_2009.jpg"
   },
+  "blake-shelton": {
+   "author": "DoD News",
+   "license": "CC BY 2.0",
+   "name": "Blake Shelton",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Blake_Shelton_July_2017_(cropped).jpg"
+  },
   "bob-seger": {
    "author": "Adam Freese - Mitchell, SD",
    "license": "CC BY 2.0",
    "name": "Bob Seger",
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Bob_Seger_2013_(cropped).jpg"
+  },
+  "bob-welch": {
+   "author": "TheAudioDB",
+   "license": "fair use (web image)",
+   "name": "Bob Welch",
+   "source": "audiodb",
+   "url": "https://r2.theaudiodb.com/images/media/artist/thumb/upsqyx1367696798.jpg"
+  },
+  "bobby-brown": {
+   "author": "Sister Circle Live",
+   "license": "CC BY 3.0",
+   "name": "Bobby Brown",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Bobby_Brown_on_Sister_Circle_Live.jpg"
   },
   "bobby-darin": {
    "author": "",
@@ -134,6 +211,34 @@
    "name": "Bobby Vinton",
    "source": "audiodb",
    "url": "https://r2.theaudiodb.com/images/media/artist/thumb/uyvuxr1364084265.jpg"
+  },
+  "bon-jovi": {
+   "author": "Laurent Fox--HUD",
+   "license": "Public domain",
+   "name": "Bon Jovi",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Jon_Bon_Jovi_at_Health_Datapalooza_Event.jpg"
+  },
+  "bonnie-pointer": {
+   "author": "TheAudioDB",
+   "license": "fair use (web image)",
+   "name": "Bonnie Pointer",
+   "source": "audiodb",
+   "url": "https://r2.theaudiodb.com/images/media/artist/thumb/qirrwa1615067771.jpg"
+  },
+  "bow-wow": {
+   "author": "The Pudding",
+   "license": "The Pudding (reuse permitted to David)",
+   "name": "Bow Wow",
+   "source": "pudding-hhw",
+   "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 375, Bow Wow)"
+  },
+  "boyz-ii-men": {
+   "author": "Lunchbox LP from Culver City, CA, USA",
+   "license": "CC BY 2.0",
+   "name": "Boyz II Men",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Boyz_II_Men_-_Walmart_(1).jpg"
   },
   "brenda-lee": {
    "author": "",
@@ -184,6 +289,13 @@
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Jung_Kook_of_BTS,_February_12,_2026_(1).png"
   },
+  "busta-rhymes": {
+   "author": "The Pudding",
+   "license": "The Pudding (reuse permitted to David)",
+   "name": "Busta Rhymes",
+   "source": "pudding-hhw",
+   "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 29, Busta Rhymes)"
+  },
   "cardi-b": {
    "author": "Runawaymo",
    "license": "CC BY-SA 4.0",
@@ -204,6 +316,13 @@
    "name": "Carrie Underwood",
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:191125_Carrie_Underwood_at_the_2019_American_Music_Awards.png"
+  },
+  "celine-dion": {
+   "author": "Georges Biard",
+   "license": "CC BY-SA 3.0",
+   "name": "Celine Dion",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:C%C3%A9line_Dion_2012.jpg"
   },
   "cher": {
    "author": "",
@@ -233,12 +352,26 @@
    "source": "web",
    "url": "https://r2.theaudiodb.com/images/media/artist/fanart/fgpy9a1763945001.jpg"
   },
+  "christine-mcvie": {
+   "author": "Raph_PH",
+   "license": "CC BY 2.0",
+   "name": "Christine McVie",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Christine_McVie_2019.jpg"
+  },
   "chubby-checker": {
    "author": "",
    "license": "fair use (web image)",
    "name": "Chubby Checker",
    "source": "web",
    "url": "https://r2.theaudiodb.com/images/media/artist/thumb/checker-chubby-50c15e28e464a.jpg"
+  },
+  "ciara": {
+   "author": "Drug Enforcement Administration",
+   "license": "CC BY 3.0",
+   "name": "Ciara",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Russell_Wilson_and_Ciara_2019_(Cropped_-_Ciara).png"
   },
   "commodores": {
    "author": "Shawn Miller/Library of Congress",
@@ -254,12 +387,61 @@
    "source": "web",
    "url": "https://r2.theaudiodb.com/images/media/artist/fanart/francis-connie-5389a29ba84d0.jpg"
   },
+  "creedence-clearwater-revival": {
+   "author": "Rosiestep",
+   "license": "CC BY-SA 4.0",
+   "name": "Creedence Clearwater Revival",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:John_Fogerty_(2025).jpg"
+  },
+  "curtis-mayfield": {
+   "author": "Sam Howzit",
+   "license": "CC BY 2.0",
+   "name": "Curtis Mayfield",
+   "source": "commons-category",
+   "url": "https://commons.wikimedia.org/wiki/File:Al_Green%27s_Pants_-_Rock_and_Roll_Hall_of_Fame_(2014-12-30_12.37.17_by_Sam_Howzit).jpg"
+  },
+  "dababy": {
+   "author": "MILLION DOLLAZ WORTH OF GAME",
+   "license": "CC BY 4.0",
+   "name": "DaBaby",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:DaBaby_2026.jpg"
+  },
+  "daddy-yankee": {
+   "author": "Jorge Jaramillo",
+   "license": "CC BY-SA 4.0",
+   "name": "Daddy Yankee",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:27th_Latin_GRAMMY_Awards_-_Red_Carpet_0319_-_Daddy_Yankee.jpg"
+  },
+  "daryl-hall": {
+   "author": "Matthew Becker, Weatherman90 at English Wikipedia",
+   "license": "CC BY 3.0",
+   "name": "Daryl Hall",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:DHall_by_Matthew_Becker.jpg"
+  },
   "daryl-hall-john-oates": {
    "author": "Daryl Hall: Matthew Becker, Weatherman90 at English Wikipedia ; John Oates: ",
    "license": "Daryl Hall: CC BY 3.0 ; John Oates: fair use (web image)",
    "name": "Daryl Hall John Oates",
    "source": "commons+web",
    "url": "Daryl Hall: https://commons.wikimedia.org/wiki/File:DHall_by_Matthew_Becker.jpg ; John Oates: https://r2.theaudiodb.com/images/media/artist/thumb/q5tq551623800998.jpg"
+  },
+  "david-ruffin": {
+   "author": "James J. Kriegsmann (1906-1994); Distributed by International Management Company",
+   "license": "Public domain",
+   "name": "David Ruffin",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:David_Ruffin_1969_press_photo.jpg"
+  },
+  "def-leppard": {
+   "author": "Matt Becker",
+   "license": "CC BY 3.0",
+   "name": "Def Leppard",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:JoeElliott.JPG"
   },
   "destiny-s-child": {
    "author": "Beyonce:  ; Kelly Rowland: SeeFood Media ; Michelle Williams: Toglenn",
@@ -282,6 +464,13 @@
    "source": "commons-pick",
    "url": "https://commons.wikimedia.org/wiki/File:Sean_Combs_Cannes_2012_(3x4_cropped_3).jpg"
   },
+  "dion": {
+   "author": "TheAudioDB",
+   "license": "fair use (web image)",
+   "name": "Dion",
+   "source": "audiodb",
+   "url": "https://r2.theaudiodb.com/images/media/artist/cutout/0ha4za1782672449.png"
+  },
   "dionne-warwick": {
    "author": "Montclair Film",
    "license": "CC BY 2.0",
@@ -289,12 +478,33 @@
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Dionne_Warwick_2021.jpg"
   },
+  "dj-khaled": {
+   "author": "Dapper Lou / Sony Music Entertainment",
+   "license": "CC BY 4.0",
+   "name": "DJ Khaled",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:DJ_KHALED_Press_exclusive_(3x4_cropped).jpg"
+  },
+  "dj-snake": {
+   "author": "Arno Partissimo",
+   "license": "CC BY-SA 4.0",
+   "name": "DJ Snake",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:DJS-Presskit05_(cropped).jpg"
+  },
   "doja-cat": {
    "author": "Raph_PH",
    "license": "CC BY 2.0",
    "name": "Doja Cat",
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:DojaCatO2140624_(87_of_105)_(53792876988)_(cropped).jpg"
+  },
+  "don-henley": {
+   "author": "Steve Jurvetson",
+   "license": "CC BY 2.0",
+   "name": "Don Henley",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Don_Henley_(cropped).jpg"
   },
   "donna-summer": {
    "author": "Harry Langdon.",
@@ -309,6 +519,13 @@
    "name": "Drake",
    "source": "pudding-hhw",
    "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 363, Drake)"
+  },
+  "dru-hill": {
+   "author": "John Mathew Smith & www.celebrity-photos.com from Laurel Maryland, USA",
+   "license": "CC BY-SA 2.0",
+   "name": "Dru Hill",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Dru_Hill_1996.jpg"
   },
   "duran-duran": {
    "author": "Raph_PH",
@@ -338,6 +555,13 @@
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Ed_Sheeran-6886_(cropped).jpg"
   },
+  "eddie-kendricks": {
+   "author": "Tamla",
+   "license": "Public domain",
+   "name": "Eddie Kendricks",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Eddie_Kendricks_(1972).png"
+  },
   "electric-light-orchestra": {
    "author": "",
    "license": "fair use (web image)",
@@ -365,6 +589,41 @@
    "name": "Eminem",
    "source": "pudding-hhw",
    "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 8, Eminem)"
+  },
+  "eric-clapton": {
+   "author": "Raph_PH",
+   "license": "CC BY 2.0",
+   "name": "Eric Clapton",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Eric_Clapton_-_Royal_Albert_Hall_-_Wednesday_24th_May_2017_EricClaptonRAH240517-30_(34987232355)_(cropped).jpg"
+  },
+  "eurythmics": {
+   "author": "Annie Lennox: Library of Congress Life ; Dave Stewart: Elmar J. Lordemann",
+   "license": "Annie Lennox: CC0 ; Dave Stewart: CC BY-SA 2.0 de",
+   "name": "Eurythmics",
+   "source": "commons",
+   "url": "Annie Lennox: https://commons.wikimedia.org/wiki/File:Annie_Lennox_March_2023.jpg ; Dave Stewart: https://commons.wikimedia.org/wiki/File:David_A._Stewart_Rock_am_Ring_1987.jpg"
+  },
+  "fabolous": {
+   "author": "The Pudding",
+   "license": "The Pudding (reuse permitted to David)",
+   "name": "Fabolous",
+   "source": "pudding-hhw",
+   "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 147, Fabolous)"
+  },
+  "fat-joe": {
+   "author": "The Pudding",
+   "license": "The Pudding (reuse permitted to David)",
+   "name": "Fat Joe",
+   "source": "pudding-hhw",
+   "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 115, Fat Joe)"
+  },
+  "fergie": {
+   "author": "U.S. Department of State",
+   "license": "Public domain",
+   "name": "Fergie",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Fergie_Washington_D.C_2014_(cropped).jpg"
   },
   "fleetwood-mac": {
    "author": "Larry Richman",
@@ -408,6 +667,27 @@
    "source": "pudding-hhw",
    "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 481, Future)"
   },
+  "gary-lewis": {
+   "author": "Kenneth Dwain Harrelson",
+   "license": "CC BY 4.0",
+   "name": "Gary Lewis",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Gary_Lewis_1996.jpg"
+  },
+  "genesis": {
+   "author": "Raph_PH",
+   "license": "CC BY 2.0",
+   "name": "Genesis",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Phil_Collins_-_Royal_Albert_Hall_-_Wednesday_7th_June_2017_PhilCollinsRAH070617-3_(35215802836)_(cropped).jpg"
+  },
+  "george-harrison": {
+   "author": "TheAudioDB",
+   "license": "fair use (web image)",
+   "name": "George Harrison",
+   "source": "audiodb",
+   "url": "https://r2.theaudiodb.com/images/media/artist/cutout/cq18yj1698568873.png"
+  },
   "george-michael": {
    "author": "",
    "license": "fair use (web image)",
@@ -421,6 +701,62 @@
    "name": "Gladys Knight",
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Gladys_Knight_-_2016.jpg"
+  },
+  "glee-cast": {
+   "author": "Gage Skidmore",
+   "license": "CC BY-SA 2.0",
+   "name": "Glee Cast",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Lea_Michele_Comic_Con_by_Gage_Skidmore.jpg"
+  },
+  "glen-campbell": {
+   "author": "LawrieM at English Wikipedia Later versions were uploaded by Timseid1 at en.wikipedia.",
+   "license": "Public domain",
+   "name": "Glen Campbell",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Campbell1.jpg"
+  },
+  "glenn-frey": {
+   "author": "Steve Alexander",
+   "license": "CC BY-SA 2.0",
+   "name": "Glenn Frey",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Glenn_Frey.jpg"
+  },
+  "gloria-estefan": {
+   "author": "Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA",
+   "license": "CC BY-SA 2.0",
+   "name": "Gloria Estefan",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Gloria_Estefan_by_John_Mathew_Smith.jpg"
+  },
+  "gunna": {
+   "author": "HOTSPOTATL",
+   "license": "CC BY 3.0",
+   "name": "Gunna",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Gunna_in_2021.png"
+  },
+  "gwen-stefani": {
+   "author": "TheAudioDB",
+   "license": "fair use (web image)",
+   "name": "Gwen Stefani",
+   "source": "audiodb",
+   "url": "https://r2.TheAudioDB.com/images/media/artist/cutout/wsy2181731708501.png"
+  },
+  "gym-class-heroes": {
+   "author": "MPerdomo at English Wikipedia",
+   "license": "Public domain",
+   "name": "Gym Class Heroes",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Travis_McCoy_(Schleprok).jpg"
+  },
+  "halsey": {
+   "author": "Justin Higuchi",
+   "license": "CC BY 4.0",
+   "name": "Halsey",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Halsey_@_Hollywood_Forever_10_14_2025_(54925500921).jpg"
   },
   "harry-styles": {
    "author": "Raph_PH",
@@ -436,6 +772,13 @@
    "source": "web",
    "url": "https://r2.theaudiodb.com/images/media/artist/cutout/qm6f801643000884.png"
   },
+  "helen-reddy": {
+   "author": "Kevin Armstrong from Muncy, Pa., USA",
+   "license": "CC BY 2.0",
+   "name": "Helen Reddy",
+   "source": "commons-category",
+   "url": "https://commons.wikimedia.org/wiki/File:Helen_Reddy.jpg"
+  },
   "herman-s-hermits": {
    "author": "Cindy Funk",
    "license": "CC BY 2.0",
@@ -450,12 +793,26 @@
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Huey_Lewis_07-05-2009.jpg"
   },
+  "iggy-azalea": {
+   "author": "The Pudding",
+   "license": "The Pudding (reuse permitted to David)",
+   "name": "Iggy Azalea",
+   "source": "pudding-hhw",
+   "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 74, Iggy Azalea)"
+  },
   "j-cole": {
    "author": "The Pudding",
    "license": "The Pudding (reuse permitted to David)",
    "name": "J. Cole",
    "source": "pudding-hhw",
    "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 278, J. Cole)"
+  },
+  "ja-rule": {
+   "author": "The Pudding",
+   "license": "The Pudding (reuse permitted to David)",
+   "name": "Ja Rule",
+   "source": "pudding-hhw",
+   "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 61, Ja Rule)"
   },
   "jackie-wilson": {
    "author": "TheAudioDB",
@@ -478,6 +835,13 @@
    "source": "commons-pick",
    "url": "https://commons.wikimedia.org/wiki/File:Janet_Jackson,_1998_(cropped_2).jpg"
   },
+  "jason-derulo": {
+   "author": "Amy Martin Photography",
+   "license": "CC BY-SA 4.0",
+   "name": "Jason Derulo",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Jason_Derulo_2.0.jpg"
+  },
   "jay-z": {
    "author": "The Pudding",
    "license": "The Pudding (reuse permitted to David)",
@@ -491,6 +855,41 @@
    "name": "Jennifer Lopez",
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Jennifer_Lopez_at_the_2025_Sundance_Film_Festival_(cropped_3).jpg"
+  },
+  "jermaine-jackson": {
+   "author": "JosephJackson2007.jpg: Reflexivity Capital Group[1] of picasa.google.com derivative work: Solid State Survivor (talk)",
+   "license": "CC BY-SA 3.0",
+   "name": "Jermaine Jackson",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:JermaineJackson2007(cropped).jpg"
+  },
+  "jerry-butler": {
+   "author": "TheAudioDB",
+   "license": "fair use (web image)",
+   "name": "Jerry Butler",
+   "source": "audiodb",
+   "url": "https://r2.theaudiodb.com/images/media/artist/thumb/xtrvwu1464812347.jpg"
+  },
+  "jimin": {
+   "author": "K-POPIT 케이팝잇 TV10",
+   "license": "CC BY 3.0",
+   "name": "Jimin",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Jimin_on_the_way_to_SBS_Radio,_31_March_2023_(2).jpg"
+  },
+  "joe-walsh": {
+   "author": "Derek Russell",
+   "license": "CC BY-SA 2.0",
+   "name": "Joe Walsh",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Joe_Walsh_2019.jpg"
+  },
+  "john-lennon": {
+   "author": "Bob Gruen; Distributed by Capitol Records",
+   "license": "Public domain",
+   "name": "John Lennon",
+   "source": "commons-category",
+   "url": "https://commons.wikimedia.org/wiki/File:John_Lennon_%22Walls_and_Bridges%22_1974_press_photo_(4x5_cropped).jpg"
   },
   "john-mellencamp": {
    "author": "DoD photo by Staff Sgt. D. Myles Cullen, U.S. Air Force.",
@@ -506,6 +905,13 @@
    "source": "web",
    "url": "https://r2.theaudiodb.com/images/media/artist/fanart/qy2xsv1607568726.jpg"
   },
+  "jonas-brothers": {
+   "author": "Kevin Jonas: Erik Drost ; Joe Jonas: NotAnotherAKA ; Nick Jonas: Georges Biard",
+   "license": "Kevin Jonas: CC BY 2.0 ; Joe Jonas: CC BY-SA 4.0 ; Nick Jonas: CC BY-SA 3.0",
+   "name": "Jonas Brothers",
+   "source": "commons",
+   "url": "Kevin Jonas: https://commons.wikimedia.org/wiki/File:Jonas_Brothers_4th_of_July_Show_Taping_in_Cleveland_(51277076286)_(cropped).jpg ; Joe Jonas: https://commons.wikimedia.org/wiki/File:Joe_Jonas_Raleigh_928_(cropped).jpg ; Nick Jonas: https://commons.wikimedia.org/wiki/File:Nick_Jonas_Cannes_2019_(cropped).jpg"
+  },
   "journey": {
    "author": "Joe Mabel",
    "license": "CC BY-SA 4.0",
@@ -519,6 +925,13 @@
    "name": "Juice WRLD",
    "source": "web",
    "url": "https://r2.theaudiodb.com/images/media/artist/fanart/vyvupr1539351463.jpg"
+  },
+  "jung-kook": {
+   "author": "K-POPIT 케이팝잇",
+   "license": "CC BY 4.0",
+   "name": "Jung Kook",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Jung_Kook_of_BTS,_February_12,_2026_(1).png"
   },
   "justin-bieber": {
    "author": "Rudy Mancuso",
@@ -541,12 +954,26 @@
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Katy_Perry_2026_Tribeca_Film_Festival_(cropped_2).jpg"
   },
+  "ke-ha": {
+   "author": "cosmopolitanuk",
+   "license": "CC BY 3.0",
+   "name": "Ke$ha",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Kesha_AMAs_2019_(cropped).png"
+  },
   "kelly-clarkson": {
    "author": "",
    "license": "fair use (web image)",
    "name": "Kelly Clarkson",
    "source": "web",
    "url": "https://r2.theaudiodb.com/images/media/artist/cutout/ed14yg1687778261.png"
+  },
+  "kelly-rowland": {
+   "author": "Eva Rinaldi",
+   "license": "CC BY-SA 2.0",
+   "name": "Kelly Rowland",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Kelly_Rowland_2,_2012.jpg"
   },
   "kendrick-lamar": {
    "author": "The Pudding",
@@ -569,6 +996,13 @@
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Robert_bell_of_kool_and_the_gang.jpg"
   },
+  "kool-moe-dee": {
+   "author": "The Pudding",
+   "license": "The Pudding (reuse permitted to David)",
+   "name": "Kool Moe Dee",
+   "source": "pudding-hhw",
+   "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 335, Kool Moe Dee)"
+  },
   "lady-gaga": {
    "author": "The White House",
    "license": "Public domain",
@@ -576,12 +1010,40 @@
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Lady_Gaga_at_the_White_House_in_2023_(1).jpg"
   },
+  "lana-del-rey": {
+   "author": "Mike Monaghan from Seattle, United States",
+   "license": "CC BY 2.0",
+   "name": "Lana Del Rey",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Lana_Del_Rey_Seattle.jpg"
+  },
   "lil-baby": {
    "author": "MILLION DOLLAZ WORTH OF GAME",
    "license": "CC BY 3.0",
    "name": "Lil Baby",
    "source": "commons-pick",
    "url": "https://commons.wikimedia.org/wiki/File:Lil_Baby_2023.png"
+  },
+  "lil-durk": {
+   "author": "TheAudioDB",
+   "license": "fair use (web image)",
+   "name": "Lil Durk",
+   "source": "audiodb",
+   "url": "https://r2.theaudiodb.com/images/media/artist/cutout/i8kxpb1642416141.png"
+  },
+  "lil-jon": {
+   "author": "Gamerscore Blog from USA",
+   "license": "CC BY-SA 2.0",
+   "name": "Lil Jon",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Lil_Jon.jpg"
+  },
+  "lil-kim": {
+   "author": "The Pudding",
+   "license": "The Pudding (reuse permitted to David)",
+   "name": "Lil' Kim",
+   "source": "pudding-hhw",
+   "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 13, Lil Kim)"
   },
   "lil-uzi-vert": {
    "author": "The Pudding",
@@ -604,12 +1066,26 @@
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Linda_Ronstadt_-_Cash_Box_(1976).jpg"
   },
+  "lindsey-buckingham": {
+   "author": "Weatherman90 at English Wikipedia",
+   "license": "CC BY 3.0",
+   "name": "Lindsey Buckingham",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:LindseyBuckingham.JPG"
+  },
   "lionel-richie": {
    "author": "Shawn Miller/Library of Congress",
    "license": "CC0",
    "name": "Lionel Richie",
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Lionel_Richie_2022_(51930307118)_(cropped).jpg"
+  },
+  "little-river-band": {
+   "author": "Susanna Burton",
+   "license": "CC BY 2.5",
+   "name": "Little River Band",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Glenn_Shorrock_(1979).jpg"
   },
   "ll-cool-j": {
    "author": "The Pudding",
@@ -618,12 +1094,33 @@
    "source": "pudding-hhw",
    "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 317, LL Cool J)"
   },
+  "lou-gramm": {
+   "author": "Misterweiss",
+   "license": "CC BY-SA 3.0",
+   "name": "Lou Gramm",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Lou_Gramm_1979_8x10.jpg"
+  },
   "ludacris": {
    "author": "Toglenn",
    "license": "CC BY-SA 3.0",
    "name": "Ludacris",
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Ludacris_2008_(cropped).jpg"
+  },
+  "luke-combs": {
+   "author": "David Bergman",
+   "license": "CC BY-SA 4.0",
+   "name": "Luke Combs",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Luke_Combs_interview.jpg"
+  },
+  "macklemore-ryan-lewis": {
+   "author": "Macklemore: Selbymay ; Ryan Lewis: Ryan_Lewis.jpg: Matthewjs007 derivative work: Jorgebarrios",
+   "license": "Macklemore: CC BY-SA 4.0 ; Ryan Lewis: CC BY 2.0",
+   "name": "Macklemore & Ryan Lewis",
+   "source": "commons",
+   "url": "Macklemore: https://commons.wikimedia.org/wiki/File:P2N2022Macklemore_1.jpg ; Ryan Lewis: https://commons.wikimedia.org/wiki/File:Ryan_Lewis_2.jpg"
   },
   "madonna": {
    "author": "",
@@ -639,12 +1136,26 @@
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Mariah_Carey_Library_of_Congress_2023_2_(cropped)02.jpg"
   },
+  "mark-lindsay": {
+   "author": "Db54",
+   "license": "CC BY-SA 3.0",
+   "name": "Mark Lindsay",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Mark_Lindsay_performing_at_the_MegaFest_Nov_2013_(cropped).JPG"
+  },
   "maroon-5": {
    "author": "gashleygoh",
    "license": "CC BY-SA 2.0",
    "name": "Maroon 5",
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:AdamLevine2011.jpg"
+  },
+  "marshmello": {
+   "author": "Kiri Karma",
+   "license": "CC BY-SA 2.0",
+   "name": "Marshmello",
+   "source": "commons-category",
+   "url": "https://commons.wikimedia.org/wiki/File:Cosplay_of_Marshmello_and_female_Marshmello_at_Made_in_Asia_2022_(52164568757).jpg"
   },
   "marvin-gaye": {
    "author": "",
@@ -653,12 +1164,40 @@
    "source": "web",
    "url": "https://r2.theaudiodb.com/images/media/artist/cutout/w40yea1643203450.png"
   },
+  "mary-j-blige": {
+   "author": "Angela George at https://www.flickr.com/photos/sharongraphics/",
+   "license": "CC BY-SA 3.0",
+   "name": "Mary J. Blige",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:MaryJBligeJan10.jpg"
+  },
+  "mase": {
+   "author": "Manix zn",
+   "license": "CC0",
+   "name": "Mase",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Mase-JuicyFest-2024-Auckland-billboard-1548_(cropped)_(cropped).jpg"
+  },
+  "megan-thee-stallion": {
+   "author": "ADWEEK",
+   "license": "CC BY 3.0",
+   "name": "Megan Thee Stallion",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Megan_Thee_Stallion_Adweek_02.jpg"
+  },
   "metro-boomin": {
    "author": "HOTSPOTATL",
    "license": "CC BY 4.0",
    "name": "Metro Boomin",
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Metro_Boomin_November_2025.jpg"
+  },
+  "michael-bolton": {
+   "author": "Alterna2 http://www.alterna2.com",
+   "license": "CC BY 2.0",
+   "name": "Michael Bolton",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Michael_Bolton-01.jpg"
   },
   "michael-jackson": {
    "author": "",
@@ -667,12 +1206,26 @@
    "source": "web",
    "url": "https://r2.theaudiodb.com/images/media/artist/cutout/x8z5751641550007.png"
   },
+  "mick-jagger": {
+   "author": "Raph_PH",
+   "license": "CC BY 2.0",
+   "name": "Mick Jagger",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:RStonesHydePark030722_(49_of_125)_(52193656268)_(cropped).jpg"
+  },
   "miley-cyrus": {
    "author": "TNT Brasil",
    "license": "CC BY 3.0",
    "name": "Miley Cyrus",
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Miley_Cyrus_Grammy_Awards_2024_(cropped).png"
+  },
+  "miranda-lambert": {
+   "author": "Keith Hinkle at https://www.flickr.com/photos/burningkarma/",
+   "license": "CC BY 2.0",
+   "name": "Miranda Lambert",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:MirandaLambertApr10.jpg"
   },
   "missy-elliott": {
    "author": "The Pudding",
@@ -687,6 +1240,20 @@
    "name": "Morgan Wallen",
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Morgan_Wallen_performing_at_Bank_of_America_Stadium.png"
+  },
+  "mya": {
+   "author": "Toglenn",
+   "license": "CC BY-SA 3.0",
+   "name": "Mya",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:M%C3%BDa_2009.jpg"
+  },
+  "mystikal": {
+   "author": "The Pudding",
+   "license": "The Pudding (reuse permitted to David)",
+   "name": "Mystikal",
+   "source": "pudding-hhw",
+   "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 453, Mystikal)"
   },
   "ne-yo": {
    "author": "The White House",
@@ -723,6 +1290,13 @@
    "source": "pudding-hhw",
    "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 244, Nicki Minaj)"
   },
+  "normani": {
+   "author": "NewYorkMADE",
+   "license": "CC BY-SA 3.0",
+   "name": "Normani",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Normani_BTS_2019.jpg"
+  },
   "olivia-newton-john": {
    "author": "Eva Rinaldi",
    "license": "CC BY-SA 2.0",
@@ -736,6 +1310,13 @@
    "name": "Olivia Rodrigo",
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Glasto2025-546_(cropped_2).jpg"
+  },
+  "onerepublic": {
+   "author": "Burtontedder",
+   "license": "CC0",
+   "name": "OneRepublic",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:RyanTedderphotocall_(cropped).jpg"
   },
   "p-nk": {
    "author": "",
@@ -758,6 +1339,41 @@
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Paul_McCartney_in_October_2018.jpg"
   },
+  "paul-revere": {
+   "author": "Kepgeek",
+   "license": "CC BY 3.0",
+   "name": "Paul Revere",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Paul_Revere.jpg"
+  },
+  "paula-abdul": {
+   "author": "Super Festivals from Ft. Lauderdale, USA",
+   "license": "CC BY 2.0",
+   "name": "Paula Abdul",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Paula_Abdul_(53384817755)_(cropped).jpg"
+  },
+  "peabo-bryson": {
+   "author": "Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA",
+   "license": "CC BY-SA 2.0",
+   "name": "Peabo Bryson",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Peabo_Bryson.jpg"
+  },
+  "peter-cetera": {
+   "author": "RPrinter at English Wikipedia",
+   "license": "Public domain",
+   "name": "Peter Cetera",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:2004_12LosAngelesPeterCetera.jpg"
+  },
+  "pharrell-williams": {
+   "author": "Web Summit/Ramsey Cardy/Sportsfile",
+   "license": "CC BY 2.0",
+   "name": "Pharrell Williams",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Pharrell_Williams_2024_(54133384149).jpg"
+  },
   "phil-collins": {
    "author": "",
    "license": "fair use (web image)",
@@ -765,12 +1381,33 @@
    "source": "web",
    "url": "https://r2.theaudiodb.com/images/media/artist/fanart/n7dnu51631176932.jpg"
   },
+  "philip-bailey": {
+   "author": "Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA",
+   "license": "CC BY-SA 2.0",
+   "name": "Philip Bailey",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Phillip_Bailey.jpg"
+  },
+  "pistol-annies": {
+   "author": "Miranda Lambert: Keith Hinkle at https://www.flickr.com/photos/burningkarma/ ; Ashley Monroe: TheAudioDB ; Angaleena Presley: Rekliner",
+   "license": "Miranda Lambert: CC BY 2.0 ; Ashley Monroe: fair use (web image) ; Angaleena Presley: CC BY-SA 4.0",
+   "name": "Pistol Annies",
+   "source": "audiodb+commons",
+   "url": "Miranda Lambert: https://commons.wikimedia.org/wiki/File:MirandaLambertApr10.jpg ; Ashley Monroe: https://r2.theaudiodb.com/images/media/artist/cutout/fsw5hm1774644300.png ; Angaleena Presley: https://commons.wikimedia.org/wiki/File:Angaleena_Presley.jpg"
+  },
   "pitbull": {
    "author": "Eva Rinaldi",
    "license": "CC BY-SA 2.0",
    "name": "Pitbull",
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Pitbull,_2012_(2).jpg"
+  },
+  "playboi-carti": {
+   "author": "TheAudioDB",
+   "license": "fair use (web image)",
+   "name": "Playboi Carti",
+   "source": "audiodb",
+   "url": "https://r2.theaudiodb.com/images/media/artist/thumb/uwrrwt1492450205.jpg"
   },
   "post-malone": {
    "author": "The Pudding",
@@ -793,6 +1430,13 @@
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:R._Kelly_mug_shot.jpg"
   },
+  "randy-meisner": {
+   "author": "Distributed by Asylum Records",
+   "license": "Public domain",
+   "name": "Randy Meisner",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Randy_Meisner.jpg"
+  },
   "ray-charles": {
    "author": "",
    "license": "fair use (web image)",
@@ -806,6 +1450,13 @@
    "name": "Richard Marx",
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Richard_Marx,_Birmingham,_AL_2025_(cropped).jpg"
+  },
+  "rick-ross": {
+   "author": "The Pudding",
+   "license": "The Pudding (reuse permitted to David)",
+   "name": "Rick Ross",
+   "source": "pudding-hhw",
+   "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 128, Rick Ross)"
   },
   "ricky-nelson": {
    "author": "",
@@ -821,12 +1472,47 @@
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Rihanna_visits_U.S._Embassy_in_Barbados_2024_(cropped).jpg"
   },
+  "ringo-starr": {
+   "author": "Raph_PH",
+   "license": "CC BY 2.0",
+   "name": "Ringo Starr",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Ringo_2024_(cropped_2x2).jpg"
+  },
+  "roberta-flack": {
+   "author": "TheAudioDB",
+   "license": "fair use (web image)",
+   "name": "Roberta Flack",
+   "source": "audiodb",
+   "url": "https://r2.theaudiodb.com/images/media/artist/cutout/4m165v1674726472.png"
+  },
+  "robin-gibb": {
+   "author": "RobinReigns",
+   "license": "Public domain",
+   "name": "Robin Gibb",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:RobinGibb.jpg"
+  },
   "rod-stewart": {
    "author": "",
    "license": "fair use (web image)",
    "name": "Rod Stewart",
    "source": "web",
    "url": "https://r2.theaudiodb.com/images/media/artist/fanart/rxxrwx1383042279.jpg"
+  },
+  "ronald-isley": {
+   "author": "Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA",
+   "license": "CC BY-SA 2.0",
+   "name": "Ronald Isley",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Ron_Isley.jpg"
+  },
+  "roy-orbison": {
+   "author": "TheAudioDB",
+   "license": "fair use (web image)",
+   "name": "Roy Orbison",
+   "source": "audiodb",
+   "url": "https://r2.theaudiodb.com/images/media/artist/cutout/7y5jh91643629860.png"
   },
   "sabrina-carpenter": {
    "author": "Raph_PH",
@@ -841,6 +1527,13 @@
    "name": "Sam Cooke",
    "source": "audiodb",
    "url": "https://r2.theaudiodb.com/images/media/artist/cutout/zyxkgw1643202517.png"
+  },
+  "santana": {
+   "author": "Deezer",
+   "license": "fair use (web image)",
+   "name": "Santana",
+   "source": "deezer",
+   "url": "https://cdn-images.dzcdn.net/images/artist/d014a06ae7f7ae88b5a0b1fb3c383130/1000x1000-000000-80-0-0.jpg"
   },
   "sean-paul": {
    "author": "BOSS TALK 101",
@@ -863,12 +1556,54 @@
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:2023-11-16_Gala_de_los_Latin_Grammy,_03_(cropped)01.jpg"
   },
+  "shawn-mendes": {
+   "author": "Cosmopolitan UK",
+   "license": "CC BY 3.0",
+   "name": "Shawn Mendes",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:191125_Shawn_Mendes_at_the_2019_American_Music_Awards.png"
+  },
+  "simon-garfunkel": {
+   "author": "Paul Simon: Matthew Straubmuller (imatty35) ; Art Garfunkel: Raph_PH",
+   "license": "Paul Simon: CC BY 2.0 ; Art Garfunkel: CC BY 2.0",
+   "name": "Simon & Garfunkel",
+   "source": "commons",
+   "url": "Paul Simon: https://commons.wikimedia.org/wiki/File:Paul_Simon_at_the_9-30_Club_(b).jpg ; Art Garfunkel: https://commons.wikimedia.org/wiki/File:ArtGarfunkelPall230717-17_(cropped).jpg"
+  },
+  "sisqo": {
+   "author": "Dustin Perry",
+   "license": "Public domain",
+   "name": "Sisqo",
+   "source": "commons-category",
+   "url": "https://commons.wikimedia.org/wiki/File:Hit_R%26B_group_Dru_Hill_puts_on_soulful,_energetic_show_at_Camp_Zama_(7).jpg"
+  },
+  "smokey-robinson": {
+   "author": "Ewingmason",
+   "license": "CC BY-SA 4.0",
+   "name": "Smokey Robinson",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Smokey_Robinson_at_Hollyrod_2023_Design_Care_gala_(cropped).jpg"
+  },
   "snoop-dogg": {
    "author": "The Pudding",
    "license": "The Pudding (reuse permitted to David)",
    "name": "Snoop Dogg",
    "source": "pudding-hhw",
    "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 193, Snoop Dogg)"
+  },
+  "steve-perry": {
+   "author": "Joe Mabel",
+   "license": "CC BY-SA 4.0",
+   "name": "Steve Perry",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Steve_Perry,_cropped_from_Steve_Perry_%26_Efrim_Manuel_Manuck_03.jpg"
+  },
+  "stevie-nicks": {
+   "author": "Larry Richman",
+   "license": "CC BY-SA 2.0",
+   "name": "Stevie Nicks",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Stevie_Nicks_-_In_Your_Dreams_Premiere_March_2013_(cropped).jpg"
   },
   "stevie-wonder": {
    "author": "Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA",
@@ -912,6 +1647,13 @@
    "source": "web",
    "url": "Frankie Valli: https://r2.theaudiodb.com/images/media/artist/fanart/y5bmwp1632405776.jpg ; Bob Gaudio: https://jerseyboysblog.com/wp-content/photos/2010/11/bob-gaudio-jerseybo_514498e.jpg ; Tommy DeVito: https://is1-ssl.mzstatic.com/image/thumb/Music111/v4/61/a3/81/61a3814d-bbb7-9fbd-3ae0-c8de4335bc7b/859719188369_cover.jpg/1000x1000bb.jpg ; Nick Massi: https://pbs.twimg.com/media/CEQlwvSW0AEpOKy.png"
   },
+  "the-5th-dimension": {
+   "author": "John Mathew Smith & www.celebrity-photos.com from Laurel Maryland, USA",
+   "license": "CC BY-SA 2.0",
+   "name": "The 5th Dimension",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Marilyn_McCoo_1996.jpg"
+  },
   "the-beach-boys": {
    "author": "",
    "license": "fair use (web image)",
@@ -940,6 +1682,13 @@
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Dave_Clark_Dave_Clark_Five_1965.JPG"
   },
+  "the-drifters": {
+   "author": "Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA",
+   "license": "CC BY-SA 2.0",
+   "name": "The Drifters",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Ben_E._King_1990s.jpg"
+  },
   "the-everly-brothers": {
    "author": "Don Everly:  ; Phil Everly: Cadence Records [1]",
    "license": "Don Everly: fair use (web image) ; Phil Everly: Public domain",
@@ -953,6 +1702,13 @@
    "name": "The Gang",
    "source": "deezer",
    "url": "https://cdn-images.dzcdn.net/images/artist/a14512e4e240030705919428aea0a9db/1000x1000-000000-80-0-0.jpg"
+  },
+  "the-impressions": {
+   "author": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "name": "The Impressions",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Impressions,_1964.png"
   },
   "the-jacksons": {
    "author": "Sam Stein 2007",
@@ -982,12 +1738,26 @@
    "source": "web",
    "url": "https://m.media-amazon.com/images/M/MV5BNjU5NjA1NzctMWYwYS00YzEwLWI4MzctZjlhOGVkYzhhYjFiXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
   },
+  "the-notorious-b-i-g": {
+   "author": "The Pudding",
+   "license": "The Pudding (reuse permitted to David)",
+   "name": "The Notorious B.I.G.",
+   "source": "pudding-hhw",
+   "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 91, The Notorious B.I.G.)"
+  },
   "the-pips": {
    "author": "United States Department of Defense",
    "license": "Public domain",
    "name": "The Pips",
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:DN-SC-82-07155.jpg"
+  },
+  "the-playboys": {
+   "author": "Deezer",
+   "license": "fair use (web image)",
+   "name": "The Playboys",
+   "source": "deezer",
+   "url": "https://cdn-images.dzcdn.net/images/artist/93882707c8eb5b77528fa1426270371c/1000x1000-000000-80-0-0.jpg"
   },
   "the-pointer-sisters": {
    "author": "TheAudioDB",
@@ -996,12 +1766,26 @@
    "source": "audiodb",
    "url": "https://r2.theaudiodb.com/images/media/artist/cutout/j8k0nt1682601155.png"
   },
+  "the-raiders": {
+   "author": "Deezer",
+   "license": "fair use (web image)",
+   "name": "The Raiders",
+   "source": "deezer",
+   "url": "https://cdn-images.dzcdn.net/images/artist/36f8972ee659af295fc18a08090916d4/1000x1000-000000-80-0-0.jpg"
+  },
   "the-rolling-stones": {
    "author": "Raph_PH",
    "license": "CC BY 2.0",
    "name": "The Rolling Stones",
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:RStonesHydePark030722_(49_of_125)_(52193656268)_(cropped).jpg"
+  },
+  "the-spinners": {
+   "author": "Deezer",
+   "license": "fair use (web image)",
+   "name": "The Spinners",
+   "source": "deezer",
+   "url": "https://cdn-images.dzcdn.net/images/artist/c002829ab6b2eb15d71e725e27c67651/1000x1000-000000-80-0-0.jpg"
   },
   "the-supremes": {
    "author": "Diana Ross:  ; Mary Wilson: Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA ; Florence Ballard: ",
@@ -1031,12 +1815,47 @@
    "source": "commons+web",
    "url": "Danny Hutton: https://images.fineartamerica.com/images-medium-large-5/three-dog-night-front-row-photographs-.jpg ; Cory Wells: https://commons.wikimedia.org/wiki/File:Cory_Wells,_2014.JPG ; Chuck Negron: https://imageio.forbes.com/specials-images/imageserve/627bcf2521c0ac6c14c88a13/Photo-of-Three-Dog-Night/0x0.jpg?format=jpg"
   },
+  "timbaland": {
+   "author": "Collision Conf",
+   "license": "CC BY 2.0",
+   "name": "Timbaland",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Timbaland_(47903248821)_(cropped).jpg"
+  },
+  "tom-jones": {
+   "author": "Raph_PH",
+   "license": "CC BY 2.0",
+   "name": "Tom Jones",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Sir_Tom_Jones_at_The_Queen%27s_Birthday_Party_(cropped-2).jpg"
+  },
+  "tom-petty": {
+   "author": "Ирина Лепнёва",
+   "license": "CC BY-SA 3.0",
+   "name": "Tom Petty",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Tom_Petty_Live_in_Horsens.jpg"
+  },
+  "tommy-james": {
+   "author": "Joly MacFie (Transfered by Rockfang/Original uploaded by Wwwhatsup)",
+   "license": "CC BY-SA 3.0",
+   "name": "Tommy James",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Tommy_James_2010.png"
+  },
   "travis-scott": {
    "author": "",
    "license": "fair use (web image)",
    "name": "Travis Scott",
    "source": "web",
    "url": "https://r2.theaudiodb.com/images/media/artist/widethumb/wvrrpp1533306133.jpg"
+  },
+  "ty-dolla-ign": {
+   "author": "Toglenn",
+   "license": "CC BY-SA 4.0",
+   "name": "Ty Dolla $ign",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Ty_Dolla_Sign_2018.jpg"
   },
   "usher": {
    "author": "US Embassy Italy",
@@ -1052,12 +1871,26 @@
    "source": "web",
    "url": "https://r2.theaudiodb.com/images/media/artist/widethumb/syvyxw1519740425.jpg"
   },
+  "will-i-am": {
+   "author": "Aubrey Gemignani",
+   "license": "Public domain",
+   "name": "will.i.am",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Will.i.am_in_2018.jpg"
+  },
   "wings": {
    "author": "Raph_PH",
    "license": "CC BY 2.0",
    "name": "Wings",
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/File:Paul_McCartney_in_October_2018.jpg"
+  },
+  "wiz-khalifa": {
+   "author": "The Pudding",
+   "license": "The Pudding (reuse permitted to David)",
+   "name": "Wiz Khalifa",
+   "source": "pudding-hhw",
+   "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 304, Wiz Khalifa)"
   },
   "ye": {
    "author": "The Pudding",
@@ -1072,6 +1905,20 @@
    "name": "Young Thug",
    "source": "pudding-hhw",
    "url": "https://pudding.cool/2017/09/hip-hop-words/ (sprite 390, Young Thug)"
+  },
+  "zach-bryan": {
+   "author": "Katrina Paisano",
+   "license": "Attribution",
+   "name": "Zach Bryan",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Zach_Bryan_performing_at_Crypto.com_Arena_on_23_Aug_2023_(cropped).jpg"
+  },
+  "zedd": {
+   "author": "Mingle Media TV",
+   "license": "CC BY-SA 2.0",
+   "name": "Zedd",
+   "source": "commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Zedd_2014_Divergent_Premiere_(cropped).jpg"
   }
  },
  "size": 256
