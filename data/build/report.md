@@ -1,12 +1,12 @@
 # Build report: Top 20
 
-Chart weeks through 2026-12-19.
+Chart weeks through 2026-12-26.
 
 | Measure | Value | Last build |
 |---|---|---|
-| chart weeks | 3,569 | 3,569 |
-| chart weeks from second source | 31 | 31 |
-| songs top n | 8,587 | 8,587 |
+| chart weeks | 3,570 | 3,569 |
+| chart weeks from second source | 32 | 31 |
+| songs top n | 8,588 | 8,587 |
 | credits | 3,743 | 3,743 |
 | credits multi artist | 1,210 | 1,210 |
 | billed names | 3,372 | 3,372 |

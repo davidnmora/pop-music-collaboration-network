@@ -1,10 +1,10 @@
 {
   "top_n": 20,
-  "chart_weeks_through": "2026-12-19",
+  "chart_weeks_through": "2026-12-26",
   "counts": {
-    "chart_weeks": 3569,
-    "chart_weeks_from_second_source": 31,
-    "songs_top_n": 8587,
+    "chart_weeks": 3570,
+    "chart_weeks_from_second_source": 32,
+    "songs_top_n": 8588,
     "credits": 3743,
     "credits_multi_artist": 1210,
     "billed_names": 3372,
