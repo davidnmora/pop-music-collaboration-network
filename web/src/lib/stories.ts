@@ -129,7 +129,7 @@ export const STORIES: Story[] = [
       {
         title: 'Lil Wayne arrives',
         text: [
-          'Until late 2006 Lil Wayne sits in a small cluster of six. "Make It Rain", with Fat Joe, connects him to the main one.',
+          'Until late 2006 Lil Wayne sits in a small cluster of eight. "Make It Rain", with Fat Joe, connects him to the main one.',
           'Three years later he has the most distinct collaborators of anyone, 27. By the end of 2012 he is also the top go-between (betweenness centrality), and he has held both places ever since.',
         ],
         era: [1958, 2013],
@@ -200,7 +200,7 @@ export const STORIES: Story[] = [
       {
         title: 'So who is at the center?',
         text: [
-          'Over the whole history, Lil Wayne: 59 distinct collaborators, the top go-between (betweenness centrality) and the closest to everyone else (harmonic closeness centrality). Nicki Minaj and Drake follow, and Drake has by far the most shared hits, 90.',
+          'Over the whole history, Lil Wayne: 59 distinct collaborators, the top go-between (betweenness centrality) and the closest to everyone else (harmonic closeness centrality). Nicki Minaj and Drake follow on closeness, and Drake has by far the most shared hits, 90.',
           'Today 637 of 1,113 artists, 57%, are joined in one cluster (connected component) that did not exist before the late 1990s. Open Rankings to see where anyone stands, in any era.',
         ],
         era: [1958, 2027],
