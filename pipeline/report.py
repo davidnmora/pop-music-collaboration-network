@@ -72,6 +72,7 @@ def build(n=None):
     credits = pd.read_csv(credits_path(n), keep_default_na=False)
     hot100 = pd.read_csv(config.INPUT / "chart_weeks.csv")
     aliases = pd.read_csv(config.INPUT / "aliases.csv", keep_default_na=False)
+    artists = pd.read_csv(config.INPUT / "artists.csv", keep_default_na=False)
 
     nodes = [node["id"] for node in graph["nodes"]]
     pairs = [(link["source"], link["target"]) for link in graph["links"]]
@@ -93,7 +94,7 @@ def build(n=None):
         "credits": int(catalog["credit"].nunique()),
         "credits_multi_artist": int((credits.groupby("credit").size() > 1).sum()),
         "billed_names": int(aliases["name"].nunique()),
-        "artist_ids": int(aliases["artist_id"].nunique()),
+        "artist_ids": len(artists),
         "artists_with_link": len(nodes),
         "links": len(pairs),
         "collaborative_songs": len(graph["songs"]),
@@ -115,7 +116,7 @@ def build(n=None):
         "credit_sources": {k: int(v) for k, v in credits.drop_duplicates("credit")["source"].value_counts().sort_index().items()},
         "roles": dict(sorted(role_counts.items())),
         "most_connected": [[x["name"], x["collaborators"]] for x in top],
-        "near_duplicate_names": [list(p) for p in near_duplicates(sorted(set(aliases["display_name"])))],
+        "near_duplicate_names": [list(p) for p in near_duplicates(sorted(set(artists["name"])))],
     }
 
     previous = json.loads(REPORT_JSON.read_text()) if REPORT_JSON.exists() else None

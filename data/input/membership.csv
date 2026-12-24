@@ -54,7 +54,9 @@ young-buck,g-unit,2003,2008,wikidata P463+P527 + ai,https://www.wikidata.org/wik
 john-travolta,grease-cast,1978,1978,override,https://en.wikipedia.org/wiki/Summer_Nights_(Grease_song)
 olivia-newton-john,grease-cast,1978,1978,override,https://en.wikipedia.org/wiki/Summer_Nights_(Grease_song)
 travie-mccoy,gym-class-heroes,1997,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q818377
+louis-armstrong,his-all-stars,1947,1971,override,
 commander-cody,his-lost-planet-airmen,,,ai x2,
+john-fred,his-playboy-band,1956,1969,override,
 jimmy-clanton,his-rockets,1956,,override,https://en.wikipedia.org/wiki/Jimmy_Clanton
 audrey-nuna,huntr-x,2025,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q135921763
 ejae,huntr-x,2025,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q135921763
@@ -107,7 +109,6 @@ luke,the-2-live-crew,1984,,wikidata P463 + ai,https://www.wikidata.org/wiki/Q222
 frankie-valli,the-4-seasons,1960,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q687785
 desmond-dekker,the-aces,,,ai x2,
 jr-walker,the-all-stars,,,ai x2,
-louis-armstrong,the-all-stars,1947,1971,ai adjudicated,
 jay,the-americans,1962,1973,ai adjudicated,
 eric-burdon,the-animals,1962,1968,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q131422
 billy-vera,the-beaters,,,ai x2,
@@ -173,7 +174,7 @@ eve-graham,the-new-seekers,1969,1974,wikidata P463 + ai,https://www.wikidata.org
 huey-lewis,the-news,1979,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q657093
 wayne-newton,the-newton-brothers,,,ai x2,
 king-curtis,the-noble-knights,,,ai x2,
-rosie,the-originals,,,ai x2,
+rosie,the-originals-rosie,1960,,override,https://en.wikipedia.org/wiki/Rosie_and_the_Originals
 donny-osmond,the-osmonds,,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q1543041
 gerry,the-pacemakers,,,ai x2,
 david-cassidy,the-partridge-family,1970,1974,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q62278589
@@ -181,7 +182,6 @@ shirley-jones,the-partridge-family,1970,1974,wikidata P463+P527 + ai,https://www
 sam-the-sham,the-pharaohs,,,ai x2,
 gladys-knight,the-pips,1952,1989,ai x2,
 gary-lewis,the-playboys,1964,,ai x2,
-john-fred,the-playboys,1956,1969,ai adjudicated,
 susan-jacks,the-poppy-family,1968,1973,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q7757776
 nicole-scherzinger,the-pussycat-dolls,2003,2010,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q102385
 mark-lindsay,the-raiders,1958,1975,ai x2,
@@ -192,7 +192,7 @@ duane-eddy,the-rebels,1958,,ai adjudicated,
 jimmy-charles,the-revelletts,,,ai x2,
 prince,the-revolution,1979,1986,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q519725
 little-caesar,the-romans,,,ai x2,
-ruby,the-romantics,,,ai x2,
+ruby,the-romantics-ruby,1961,1971,override,https://en.wikipedia.org/wiki/Ruby_%26_the_Romantics
 cathy-jean,the-roommates,,,ai x2,
 kid-cudi,the-scotts,2020,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q92088695
 travis-scott,the-scotts,2020,,wikidata P463+P527 + ai,https://www.wikidata.org/wiki/Q92088695

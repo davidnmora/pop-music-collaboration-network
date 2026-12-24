@@ -101,8 +101,6 @@ def load_membership(node_ids):
 def build(n=None):
     n = n or config.top_n()
     rows = pd.read_csv(credit_artists_path(n), keep_default_na=False)
-    aliases = pd.read_csv(config.INPUT / "aliases.csv", keep_default_na=False)
-    display = dict(zip(aliases["artist_id"], aliases["display_name"]))
 
     # Credits that list alternate versions ("X Featuring A Or B") have version 1, 2, ... per artist row (0 = a single
     # version): link only artists on the same version. Artists on no version of such a credit get no links.
@@ -181,7 +179,7 @@ def build(n=None):
         info = table.loc[artist_id]
         nodes.append({
             "id": artist_id,
-            "name": display.get(artist_id, artist_id),
+            "name": info["name"],
             # Every name billed on this artist's collaborative songs, most used first.
             "billedNames": billed_names(artist_id, artist_songs[artist_id], song_by_id),
             "type": info.get("type") if isinstance(info.get("type"), str) and info.get("type") else "unknown",

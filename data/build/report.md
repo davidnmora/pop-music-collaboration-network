@@ -7,31 +7,31 @@ Chart weeks through 2026-12-26.
 | chart weeks | 3,570 | 3,570 |
 | chart weeks from second source | 32 | 32 |
 | songs top n | 8,588 | 8,588 |
-| credits | 3,743 | 3,743 |
+| credits | 3,745 | 3,743 |
 | credits multi artist | 1,228 | 1,228 |
 | billed names | 3,384 | 3,384 |
-| artist ids | 3,295 | 3,295 |
-| artists with link | 1,113 | 1,113 |
-| links | 1,668 | 1,668 |
-| collaborative songs | 1,335 | 1,335 |
-| components | 182 | 182 |
+| artist ids | 3,304 | 3,295 |
+| artists with link | 1,107 | 1,113 |
+| links | 1,664 | 1,668 |
+| collaborative songs | 1,318 | 1,335 |
+| components | 180 | 182 |
 | largest component | 637 | 637 |
 | two artist components | 124 | 124 |
-| links only own band | 50 | 50 |
-| islands dropped single credit | 84 | 84 |
-| artists dropped in islands | 169 | 169 |
-| membership links | 154 | 154 |
-| components with membership | 165 | 165 |
-| links first before 1990 | 207 | 207 |
+| links only own band | 46 | 50 |
+| islands dropped single credit | 88 | 84 |
+| artists dropped in islands | 177 | 169 |
+| membership links | 150 | 154 |
+| components with membership | 163 | 165 |
+| links first before 1990 | 203 | 207 |
 | links first from 2000 | 1,284 | 1,284 |
 
-**Credit sources:** ai adjudicated 182, ai x2 445, ai x2 + seed 715, override 35, rule 2,397
+**Credit sources:** ai adjudicated 183, ai x2 445, ai x2 + seed 715, override 35, rule 2,398
 
-**Roles on collaborative songs:** backing act 60, co-lead 454, featured 997, lead 1,269, own band 139, producer/DJ 103
+**Roles on collaborative songs:** backing act 60, co-lead 454, featured 997, lead 1,252, own band 122, producer/DJ 103
 
 **Most collaborators:** Lil Wayne 59, Drake 48, Nicki Minaj 42, Kanye West 38, Justin Bieber 32, Jay-Z 28, Kendrick Lamar 26, Travis Scott 25, Chris Brown 24, Diddy 24, Ludacris 23, Future 21, Post Malone 21, T-Pain 21, Cardi B 20, Rihanna 20, DJ Khaled 18, Eminem 18, Lil' Kim 16, R. Kelly 16, Usher 16, 21 Savage 15, Akon 15, Beyonce 15, Bruno Mars 15
 
-**Artist names that differ only by 'The' or one or two letters** (50), checked by the alias passes; listed so a person can look again:
+**Artist names that differ only by 'The' or one or two letters** (51), checked by the alias passes; listed so a person can look again:
 
 - ? / ¥$
 - America / The Americans
@@ -73,6 +73,7 @@ Chart weeks through 2026-12-26.
 - The Shondells / Shontelle
 - Surface / Surfaces
 - Surfaces / The Surfaris
+- Sweet Sensation / Sweet Sensation (UK)
 - Tin Tin / Tiny Tim
 - Tommy Dee / Tommy Roe
 - The Traits / Trapt

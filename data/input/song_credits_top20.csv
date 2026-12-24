@@ -435,7 +435,7 @@ AnacondaNicki Minaj,Nicki Minaj,2014-08-23
 And I Love HerThe Beatles,The Beatles,1964-07-25
 And The Beat Goes OnThe Whispers,The Whispers,1980-02-09
 "And When I DieBlood, Sweat & Tears","Blood, Sweat & Tears",1969-10-18
-Angel BabyRosie And The Originals,Rosie And The Originals,1960-12-10
+Angel BabyRosie And The Originals,Rosie And The Originals [as the-originals-rosie],1960-12-10
 Angel EyesThe Jeff Healey Band,The Jeff Healey Band,1989-06-17
 Angel In Your ArmsHot,Hot,1977-02-19
 Angel Of HarlemU2,U2,1988-12-17
@@ -2745,7 +2745,7 @@ Hello Mary LouRicky Nelson,Ricky Nelson,1961-04-29
 Hello StrangerBarbara Lewis,Barbara Lewis,1963-05-04
 Hello StrangerYvonne Elliman,Yvonne Elliman,1977-03-19
 Hello WallsFaron Young,Faron Young,1961-04-08
-"Hello, Dolly!Louis Armstrong And The All Stars",Louis Armstrong And The All Stars,1964-02-15
+"Hello, Dolly!Louis Armstrong And The All Stars",Louis Armstrong And The All Stars [as his-all-stars],1964-02-15
 "Hello, I Love YouThe Doors",The Doors,1968-07-06
 HelloAdele,Adele,2015-11-14
 HelloLionel Richie,Lionel Richie,1984-02-25
@@ -3826,7 +3826,7 @@ Joy To The WorldThree Dog Night,Three Dog Night,1971-03-13
 JoyApollo featuring Tom Parker,Apollo featuring Tom Parker,1972-01-01
 JoyrideRoxette,Roxette,1991-03-02
 JudasLady Gaga,Lady Gaga,2011-04-30
-Judy In Disguise (With Glasses)John Fred And The Playboys,John Fred And The Playboys,1967-11-25
+Judy In Disguise (With Glasses)John Fred And The Playboys,John Fred And The Playboys [as his-playboy-band],1967-11-25
 Judy's Turn To CryLesley Gore,Lesley Gore,1963-07-06
 Juju On That Beat (TZ Anthem)Zay Hilfigerrr & Zayion McCall,Zay Hilfigerrr & Zayion McCall,2016-10-08
 "Julie, Do Ya Love MeBobby Sherman",Bobby Sherman,1970-08-01
@@ -4927,7 +4927,7 @@ My SacrificeCreed,Creed,2001-10-27
 My SharonaThe Knack,The Knack,1979-06-23
 My Songs Know What You Did In The Dark (Light Em Up)Fall Out Boy,Fall Out Boy,2013-02-23
 My Special AngelThe Vogues,The Vogues,1968-09-07
-My Summer LoveRuby And The Romantics,Ruby And The Romantics,1963-05-18
+My Summer LoveRuby And The Romantics,Ruby And The Romantics [as the-romantics-ruby],1963-05-18
 My Sweet LadyCliff DeYoung,Cliff DeYoung,1974-01-05
 My Sweet Lord/Isn't It A PityGeorge Harrison,George Harrison,1970-11-28
 My Tears RicochetTaylor Swift,Taylor Swift,2020-08-08
@@ -5096,8 +5096,8 @@ Nobody Wants To Be LonelyRicky Martin Duet With Christina Aguilera,Ricky Martin 
 Nobody's FoolCinderella,Cinderella,1986-11-08
 Nobody's Supposed To Be HereDeborah Cox,Deborah Cox,1998-10-03
 NobodyKeith Sweat Featuring Athena Cage,Keith Sweat Featuring Athena Cage,1996-10-05
-NobodySylvia (r&b),Sylvia,1982-08-28
-NobodySylvia (r&b),Sylvia (r&b),1982-08-28
+NobodySylvia (r&b),Sylvia (r&b) [as sylvia-country],1982-08-28
+NobodySylvia (r&b),Sylvia [as sylvia-country],1982-08-28
 "NoidTyler, The Creator","Tyler, The Creator",2024-11-02
 NokiaDrake,Drake,2025-03-01
 NonstopDrake,Drake,2018-07-14
@@ -5305,7 +5305,7 @@ OthersideRed Hot Chili Peppers,Red Hot Chili Peppers,2000-02-12
 OtisJay Z Kanye West Featuring Otis Redding,Jay Z Kanye West Featuring Otis Redding,2011-08-06
 OuiJeremih,Jeremih,2016-01-23
 Our Day Will ComeFrankie Valli,Frankie Valli,1975-10-18
-Our Day Will ComeRuby And The Romantics,Ruby And The Romantics,1963-02-09
+Our Day Will ComeRuby And The Romantics,Ruby And The Romantics [as the-romantics-ruby],1963-02-09
 Our HouseMadness,Madness,1983-05-07
 Our Lips Are SealedGo-Go's,Go-Go's,1981-08-29
 Our LoveNatalie Cole,Natalie Cole,1978-01-14
@@ -5926,7 +5926,7 @@ SacrificeThe Weeknd,The Weeknd,2022-01-22
 Sad EyesRobert John,Robert John,1979-05-19
 Sad Movies (Make Me Cry)Sue Thompson,Sue Thompson,1961-09-02
 Sad Songs (say So Much)Elton John,Elton John,1984-06-09
-Sad Sweet DreamerSweet Sensation,Sweet Sensation,1975-01-11
+Sad Sweet DreamerSweet Sensation,Sweet Sensation [as sweet-sensation-uk],1975-01-11
 Sad!XXXTENTACION,XXXTENTACION,2018-03-17
 Sadeness Part 1Enigma,Enigma,1991-02-09
 Safe And SoundCapital Cities,Capital Cities,2013-05-18
@@ -8142,7 +8142,7 @@ Wild ThingSenator Bobby Featuring Bill Minkin,Senator Bobby Featuring Bill Minki
 Wild ThingThe Troggs,The Troggs,1966-06-25
 Wild ThingTone-Loc,Tone-Loc,1988-12-03
 Wild ThoughtsDJ Khaled Featuring Rihanna & Bryson Tiller,DJ Khaled Featuring Rihanna & Bryson Tiller,2017-07-08
-Wild WeekendThe Rebels,The Rebels,1962-12-29
+Wild WeekendThe Rebels,The Rebels [as the-rockin-rebels],1962-12-29
 Wild Wild WestWill Smith Featuring Dru Hill & Kool Mo Dee,Will Smith Featuring Dru Hill & Kool Mo Dee,1999-05-22
 Wild WorldCat Stevens,Cat Stevens,1971-02-13
 "Wild, Wild WestThe Escape Club",The Escape Club,1988-08-20

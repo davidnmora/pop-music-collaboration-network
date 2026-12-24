@@ -5,37 +5,37 @@
     "chart_weeks": 3570,
     "chart_weeks_from_second_source": 32,
     "songs_top_n": 8588,
-    "credits": 3743,
+    "credits": 3745,
     "credits_multi_artist": 1228,
     "billed_names": 3384,
-    "artist_ids": 3295,
-    "artists_with_link": 1113,
-    "links": 1668,
-    "collaborative_songs": 1335,
-    "components": 182,
+    "artist_ids": 3304,
+    "artists_with_link": 1107,
+    "links": 1664,
+    "collaborative_songs": 1318,
+    "components": 180,
     "largest_component": 637,
     "two_artist_components": 124,
-    "links_only_own_band": 50,
-    "islands_dropped_single_credit": 84,
-    "artists_dropped_in_islands": 169,
-    "membership_links": 154,
-    "components_with_membership": 165,
-    "links_first_before_1990": 207,
+    "links_only_own_band": 46,
+    "islands_dropped_single_credit": 88,
+    "artists_dropped_in_islands": 177,
+    "membership_links": 150,
+    "components_with_membership": 163,
+    "links_first_before_1990": 203,
     "links_first_from_2000": 1284
   },
   "credit_sources": {
-    "ai adjudicated": 182,
+    "ai adjudicated": 183,
     "ai x2": 445,
     "ai x2 + seed": 715,
     "override": 35,
-    "rule": 2397
+    "rule": 2398
   },
   "roles": {
     "backing act": 60,
     "co-lead": 454,
     "featured": 997,
-    "lead": 1269,
-    "own band": 139,
+    "lead": 1252,
+    "own band": 122,
     "producer/DJ": 103
   },
   "most_connected": [
@@ -300,6 +300,10 @@
     [
       "Surfaces",
       "The Surfaris"
+    ],
+    [
+      "Sweet Sensation",
+      "Sweet Sensation (UK)"
     ],
     [
       "Tin Tin",

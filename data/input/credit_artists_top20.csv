@@ -4643,8 +4643,8 @@ John Denver With Fat City,John Denver,0,lead,override,"Take Me Home, Country Roa
 John Denver With Fat City,Fat City,1,backing act,override,"Take Me Home, Country Roads",1971-04-10,fat-city,0
 John Fogerty,John Fogerty,0,lead,rule,Rock And Roll Girls,1985-03-16,john-fogerty,0
 John Fogerty,John Fogerty,0,lead,rule,The Old Man Down The Road,1984-12-22,john-fogerty,0
-John Fred And The Playboys,John Fred,0,lead,ai adjudicated,Judy In Disguise (With Glasses),1967-11-25,john-fred,0
-John Fred And The Playboys,The Playboys,1,own band,ai adjudicated,Judy In Disguise (With Glasses),1967-11-25,the-playboys,0
+John Fred And The Playboys [as his-playboy-band],John Fred,0,lead,ai adjudicated,Judy In Disguise (With Glasses),1967-11-25,john-fred,0
+John Fred And The Playboys [as his-playboy-band],The Playboys,1,own band,ai adjudicated,Judy In Disguise (With Glasses),1967-11-25,his-playboy-band,0
 John Legend,John Legend,0,lead,rule,All Of Me,2013-09-21,john-legend,0
 John Lennon,John Lennon,0,lead,rule,#9 Dream,1974-12-21,john-lennon,0
 John Lennon,John Lennon,0,lead,rule,(Just Like) Starting Over,1980-11-01,john-lennon,0
@@ -5756,8 +5756,8 @@ Lou Rawls,Lou Rawls,0,lead,rule,Your Good Thing (Is About To End),1969-07-19,lou
 Lou Reed,Lou Reed,0,lead,rule,Walk On The Wild Side,1973-02-17,lou-reed,0
 Loudon Wainwright III,Loudon Wainwright III,0,lead,rule,Dead Skunk,1973-01-27,loudon-wainwright-iii,0
 Louie Louie,Louie Louie,0,lead,rule,Sittin' In The Lap Of Luxury,1990-04-28,louie-louie,0
-Louis Armstrong And The All Stars,Louis Armstrong,0,lead,ai adjudicated,"Hello, Dolly!",1964-02-15,louis-armstrong,0
-Louis Armstrong And The All Stars,The All Stars,1,own band,ai adjudicated,"Hello, Dolly!",1964-02-15,the-all-stars,0
+Louis Armstrong And The All Stars [as his-all-stars],Louis Armstrong,0,lead,ai adjudicated,"Hello, Dolly!",1964-02-15,louis-armstrong,0
+Louis Armstrong And The All Stars [as his-all-stars],The All Stars,1,own band,ai adjudicated,"Hello, Dolly!",1964-02-15,his-all-stars,0
 Louis Prima,Louis Prima,0,lead,rule,Wonderland By Night,1960-11-12,louis-prima,0
 Louis Prima And Keely Smith,Louis Prima,0,lead,ai x2,That Old Black Magic,1958-11-01,louis-prima,0
 Louis Prima And Keely Smith,Keely Smith,1,co-lead,ai x2,That Old Black Magic,1958-11-01,keely-smith,0
@@ -7815,8 +7815,8 @@ Ronny And The Daytonas,Ronny,0,lead,ai adjudicated,G.T.O.,1964-08-01,ronny,0
 Ronny And The Daytonas,The Daytonas,1,own band,ai adjudicated,G.T.O.,1964-08-01,the-daytonas,0
 Rose Royce,Rose Royce,0,lead,rule,Car Wash,1976-10-23,rose-royce,0
 Rose Royce,Rose Royce,0,lead,rule,I Wanna Get Next To You,1977-02-26,rose-royce,0
-Rosie And The Originals,Rosie,0,lead,ai adjudicated,Angel Baby,1960-12-10,rosie,0
-Rosie And The Originals,The Originals,1,own band,ai adjudicated,Angel Baby,1960-12-10,the-originals,0
+Rosie And The Originals [as the-originals-rosie],Rosie,0,lead,ai adjudicated,Angel Baby,1960-12-10,rosie,0
+Rosie And The Originals [as the-originals-rosie],The Originals,1,own band,ai adjudicated,Angel Baby,1960-12-10,the-originals-rosie,0
 Roxette,Roxette,0,lead,rule,Dangerous,1989-12-16,roxette,0
 Roxette,Roxette,0,lead,rule,Dressed For Success,1989-05-27,roxette,0
 Roxette,Roxette,0,lead,rule,Fading Like A Flower (Every Time You Leave),1991-06-15,roxette,0
@@ -7843,10 +7843,10 @@ Roy Orbison And The Candy Men,The Candy Men,1,backing act,override,"Oh, Pretty W
 Royal Philharmonic Orchestra,Royal Philharmonic Orchestra,0,lead,rule,Hooked On Classics,1981-10-31,royal-philharmonic-orchestra,0
 Ruben Studdard,Ruben Studdard,0,lead,rule,Flying Without Wings,2003-06-28,ruben-studdard,0
 Ruben Studdard,Ruben Studdard,0,lead,rule,Sorry 2004,2004-01-03,ruben-studdard,0
-Ruby And The Romantics,Ruby,0,lead,ai adjudicated,My Summer Love,1963-05-18,ruby,0
-Ruby And The Romantics,Ruby,0,lead,ai adjudicated,Our Day Will Come,1963-02-09,ruby,0
-Ruby And The Romantics,The Romantics,1,own band,ai adjudicated,My Summer Love,1963-05-18,the-romantics,0
-Ruby And The Romantics,The Romantics,1,own band,ai adjudicated,Our Day Will Come,1963-02-09,the-romantics,0
+Ruby And The Romantics [as the-romantics-ruby],Ruby,0,lead,ai adjudicated,My Summer Love,1963-05-18,ruby,0
+Ruby And The Romantics [as the-romantics-ruby],Ruby,0,lead,ai adjudicated,Our Day Will Come,1963-02-09,ruby,0
+Ruby And The Romantics [as the-romantics-ruby],The Romantics,1,own band,ai adjudicated,My Summer Love,1963-05-18,the-romantics-ruby,0
+Ruby And The Romantics [as the-romantics-ruby],The Romantics,1,own band,ai adjudicated,Our Day Will Come,1963-02-09,the-romantics-ruby,0
 Ruff Endz,Ruff Endz,0,lead,rule,No More,2000-07-01,ruff-endz,0
 Rufus Featuring Chaka Khan,Rufus,0,lead,ai x2 + seed,Once You Get Started,1975-02-15,rufus,0
 Rufus Featuring Chaka Khan,Rufus,0,lead,ai x2 + seed,Sweet Thing,1976-01-03,rufus,0
@@ -8514,9 +8514,9 @@ Sweet,Sweet,0,lead,rule,Fox On The Run,1975-11-15,the-sweet,0
 Sweet,Sweet,0,lead,rule,Love Is Like Oxygen,1978-02-18,the-sweet,0
 Sweet Sensation,Sweet Sensation,0,lead,rule,If Wishes Came True,1990-06-16,sweet-sensation,0
 Sweet Sensation,Sweet Sensation,0,lead,rule,Love Child,1990-03-17,sweet-sensation,0
-Sweet Sensation,Sweet Sensation,0,lead,rule,Sad Sweet Dreamer,1975-01-11,sweet-sensation,0
 Sweet Sensation (With Romeo J.D.),Sweet Sensation,0,lead,ai x2,Sincerely Yours,1989-02-04,sweet-sensation,0
 Sweet Sensation (With Romeo J.D.),Romeo J.D.,1,co-lead,ai x2,Sincerely Yours,1989-02-04,romeo-j-d,0
+Sweet Sensation [as sweet-sensation-uk],Sweet Sensation,0,lead,rule,Sad Sweet Dreamer,1975-01-11,sweet-sensation-uk,0
 Swing Out Sister,Swing Out Sister,0,lead,rule,Breakout,1987-08-15,swing-out-sister,0
 Swingin' Medallions,Swingin' Medallions,0,lead,rule,Double Shot (Of My Baby's Love),1966-04-23,swingin-medallions,0
 Switchfoot,Switchfoot,0,lead,rule,Dare You To Move,2004-10-02,switchfoot,0
@@ -8525,9 +8525,9 @@ Sybil,Sybil,0,lead,rule,Don't Make Me Over,1989-09-23,sybil,0
 Sylk-E. Fyne Featuring Chill,Sylk-E. Fyne,0,lead,ai x2 + seed,Romeo And Juliet,1998-02-14,sylk-e-fyne,0
 Sylk-E. Fyne Featuring Chill,Chill,1,featured,ai x2 + seed,Romeo And Juliet,1998-02-14,chill,0
 Sylvester,Sylvester,0,lead,rule,Dance (Disco Heat),1978-08-19,sylvester,0
-Sylvia,Sylvia,0,lead,rule,Nobody,1982-08-28,sylvia,0
-Sylvia (r&b),Sylvia,0,lead,ai adjudicated,Nobody,1982-08-28,sylvia,0
 Sylvia (r&b),Sylvia,0,lead,ai adjudicated,Pillow Talk,1973-03-24,sylvia,0
+Sylvia (r&b) [as sylvia-country],Sylvia,0,lead,ai adjudicated,Nobody,1982-08-28,sylvia-country,0
+Sylvia [as sylvia-country],Sylvia,0,lead,rule,Nobody,1982-08-28,sylvia-country,0
 Syndicate Of Sound,Syndicate Of Sound,0,lead,rule,Little Girl,1966-06-04,syndicate-of-sound,0
 T'Pau,T'Pau,0,lead,rule,Heart And Soul,1987-05-02,t-pau,0
 T-Pain,T-Pain,0,lead,rule,I'm Sprung,2005-08-27,t-pain,0
@@ -9522,7 +9522,7 @@ The Ran-Dells,The Ran-Dells,0,lead,rule,Martian Hop,1963-08-03,the-ran-dells,0
 The Rascals,The Rascals,0,lead,rule,A Beautiful Morning,1968-04-13,the-rascals,0
 The Rascals,The Rascals,0,lead,rule,People Got To Be Free,1968-07-20,the-rascals,0
 The Ray Charles Singers,The Ray Charles Singers,0,lead,rule,Love Me With All Your Heart (Cuando Calienta El Sol),1964-04-11,the-ray-charles-singers,0
-The Rebels,The Rebels,0,lead,rule,Wild Weekend,1962-12-29,the-rebels,0
+The Rebels [as the-rockin-rebels],The Rebels,0,lead,rule,Wild Weekend,1962-12-29,the-rockin-rebels,0
 The Reflections,The Reflections,0,lead,rule,(Just Like) Romeo & Juliet,1964-04-11,the-reflections,0
 The Regents,The Regents,0,lead,rule,Barbara-Ann,1961-05-13,the-regents,0
 The Rembrandts,The Rembrandts,0,lead,rule,I'll Be There For You/This House Is Not A Home,1995-09-30,the-rembrandts,0

@@ -2272,8 +2272,8 @@ John Denver,John Denver,0,lead,rule
 John Denver With Fat City,John Denver,0,lead,override
 John Denver With Fat City,Fat City,1,backing act,override
 John Fogerty,John Fogerty,0,lead,rule
-John Fred And The Playboys,John Fred,0,lead,ai adjudicated
-John Fred And The Playboys,The Playboys,1,own band,ai adjudicated
+John Fred And The Playboys [as his-playboy-band],John Fred,0,lead,ai adjudicated
+John Fred And The Playboys [as his-playboy-band],The Playboys,1,own band,ai adjudicated
 John Legend,John Legend,0,lead,rule
 John Lennon,John Lennon,0,lead,rule
 John Lennon Plastic Ono Band,John Lennon,0,lead,override
@@ -2916,8 +2916,8 @@ Lou Rawls,Lou Rawls,0,lead,rule
 Lou Reed,Lou Reed,0,lead,rule
 Loudon Wainwright III,Loudon Wainwright III,0,lead,rule
 Louie Louie,Louie Louie,0,lead,rule
-Louis Armstrong And The All Stars,Louis Armstrong,0,lead,ai adjudicated
-Louis Armstrong And The All Stars,The All Stars,1,own band,ai adjudicated
+Louis Armstrong And The All Stars [as his-all-stars],Louis Armstrong,0,lead,ai adjudicated
+Louis Armstrong And The All Stars [as his-all-stars],The All Stars,1,own band,ai adjudicated
 Louis Prima,Louis Prima,0,lead,rule
 Louis Prima And Keely Smith,Louis Prima,0,lead,ai x2
 Louis Prima And Keely Smith,Keely Smith,1,co-lead,ai x2
@@ -4011,8 +4011,8 @@ Ronnie and The Hi-Lites,The Hi-Lites,1,own band,ai adjudicated
 Ronny And The Daytonas,Ronny,0,lead,ai adjudicated
 Ronny And The Daytonas,The Daytonas,1,own band,ai adjudicated
 Rose Royce,Rose Royce,0,lead,rule
-Rosie And The Originals,Rosie,0,lead,ai adjudicated
-Rosie And The Originals,The Originals,1,own band,ai adjudicated
+Rosie And The Originals [as the-originals-rosie],Rosie,0,lead,ai adjudicated
+Rosie And The Originals [as the-originals-rosie],The Originals,1,own band,ai adjudicated
 Roxette,Roxette,0,lead,rule
 Roy Clark,Roy Clark,0,lead,rule
 Roy Hamilton,Roy Hamilton,0,lead,rule
@@ -4023,8 +4023,8 @@ Roy Orbison And The Candy Men,Roy Orbison,0,lead,override
 Roy Orbison And The Candy Men,The Candy Men,1,backing act,override
 Royal Philharmonic Orchestra,Royal Philharmonic Orchestra,0,lead,rule
 Ruben Studdard,Ruben Studdard,0,lead,rule
-Ruby And The Romantics,Ruby,0,lead,ai adjudicated
-Ruby And The Romantics,The Romantics,1,own band,ai adjudicated
+Ruby And The Romantics [as the-romantics-ruby],Ruby,0,lead,ai adjudicated
+Ruby And The Romantics [as the-romantics-ruby],The Romantics,1,own band,ai adjudicated
 Ruff Endz,Ruff Endz,0,lead,rule
 Rufus Featuring Chaka Khan,Rufus,0,lead,ai x2 + seed
 Rufus Featuring Chaka Khan,Chaka Khan,1,featured,ai x2 + seed
@@ -4367,6 +4367,7 @@ Sweet,Sweet,0,lead,rule
 Sweet Sensation,Sweet Sensation,0,lead,rule
 Sweet Sensation (With Romeo J.D.),Sweet Sensation,0,lead,ai x2
 Sweet Sensation (With Romeo J.D.),Romeo J.D.,1,co-lead,ai x2
+Sweet Sensation [as sweet-sensation-uk],Sweet Sensation,0,lead,rule
 Swing Out Sister,Swing Out Sister,0,lead,rule
 Swingin' Medallions,Swingin' Medallions,0,lead,rule
 Switchfoot,Switchfoot,0,lead,rule
@@ -4374,8 +4375,9 @@ Sybil,Sybil,0,lead,rule
 Sylk-E. Fyne Featuring Chill,Sylk-E. Fyne,0,lead,ai x2 + seed
 Sylk-E. Fyne Featuring Chill,Chill,1,featured,ai x2 + seed
 Sylvester,Sylvester,0,lead,rule
-Sylvia,Sylvia,0,lead,rule
 Sylvia (r&b),Sylvia,0,lead,ai adjudicated
+Sylvia (r&b) [as sylvia-country],Sylvia,0,lead,ai adjudicated
+Sylvia [as sylvia-country],Sylvia,0,lead,rule
 Syndicate Of Sound,Syndicate Of Sound,0,lead,rule
 T'Pau,T'Pau,0,lead,rule
 T-Pain,T-Pain,0,lead,rule
@@ -4784,7 +4786,7 @@ The Raindrops,The Raindrops,0,lead,rule
 The Ran-Dells,The Ran-Dells,0,lead,rule
 The Rascals,The Rascals,0,lead,rule
 The Ray Charles Singers,The Ray Charles Singers,0,lead,rule
-The Rebels,The Rebels,0,lead,rule
+The Rebels [as the-rockin-rebels],The Rebels,0,lead,rule
 The Reflections,The Reflections,0,lead,rule
 The Regents,The Regents,0,lead,rule
 The Rembrandts,The Rembrandts,0,lead,rule
