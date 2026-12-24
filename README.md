@@ -16,7 +16,7 @@ push to `main`). Decisions, settled rules and remaining work are in [PLAN.md](PL
 |---|---|
 | [foundational-billboard-hits-data](https://github.com/davidnmora/foundational-billboard-hits-data) (private) | Builds every dataset: weekly chart, lyrics, love-song labels, artists, images. This repo takes its files with `make receive`. |
 | [pop-love-songs](https://github.com/the-pudding/pop-love-songs) | Consumer. The live Pudding piece, "Is the Love Song Dying?"; its data file comes from `make piece`. |
-| [lyric-viz](https://github.com/davidnmora/lyric-viz) | Consumer. 2023 prototype: one point per lyric line of Top 10 hits (not maintained). |
+| [pop-music-lyric-map](https://github.com/davidnmora/pop-music-lyric-map) | Sibling site: every lyric line of every Top 20 hit on a map. Replaced the archived [lyric-viz](https://github.com/davidnmora/lyric-viz). |
 
 Archived origin (GitHub only): `hot100` (now `charts/` in the data repo), `pop-lyrics` (`lyrics/`), `love-song-labels`
 (`labels/`) and `billboard-lyric-exploration` (the first release's pipeline, 2023-24).
