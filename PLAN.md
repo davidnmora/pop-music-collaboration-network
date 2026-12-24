@@ -82,24 +82,18 @@ detail panel, shareable URLs, an opening sequence, an About dialog and a phone l
 
 Credit splitting, aliases, artist ids and group membership, with their prompts, AI answers and curated tables, are built
 in `foundational-billboard-hits-data/artists/`, from which this repo takes `data/input/` (`make receive`); the data repo
-knows nothing about this one. This repo keeps graph building, layout, report and site. Gender (below) is a TODO
-there, not here.
+knows nothing about this one. This repo keeps graph building, layout, report and site. Gender data comes from there too; showing
+it is a TODO here (below).
 
-## TODO: gender (low priority, in the private data repo)
+## TODO: show gender on the site (low priority)
 
-Not planned for now. Every node is `unknown` and there is no gender filter. The data work (seed table, Wikidata, AI under
-two-pass review) belongs under `artists/` in the private repo; this repo would only receive the column and add the site
-colour and filter. If it is picked up later:
+The data is in: `type`, `gender` and `gender_nonconforming` (with their sources) arrive in `data/input/artists.csv`, and
+`graph.json` nodes carry `type` and `gender`. The values, their meaning and how they were reviewed are documented in the
+data repo's `artists/README.md`; corrections go there. The site does not use them yet. If it is picked up:
 
-
-- Values: female, male, non-binary/other, mixed group, or `unknown`.
-- Labels describe real people, so the bar is public self-identification. Use the seed table
-  (`data/seed/gender_2023.csv`) first, then Wikidata, then AI under the usual two-pass review. Any non-binary/other
-  label, and any change from the seed data, needs a source link. If nothing reliable is found, keep `unknown`.
-- Known seed faults: 12 artists with conflicting rows (Halsey, Jaden Smith, Dawn, Earth, Wind & Fire), 24 recent
-  artists with none (Chappell Roan, Tate McRae).
-- Site: colour by gender in four hues that avoid pink and blue and pass colour-blindness checks; a filter that dims
-  rather than hides; a note that labels reflect what is publicly known at build time.
+- `gender_nonconforming` is in addition to `gender`, so show it as a mark or filter of its own; add it to the nodes then.
+- Colour by gender in hues that avoid pink and blue and pass colour-blindness checks; a filter that dims rather than
+  hides; a note that labels reflect what is publicly known at build time.
 
 ## Out of scope
 
